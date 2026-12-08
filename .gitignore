@@ -1,0 +1,35 @@
+# --- Secrets: NEVER commit. The local .env holds many unrelated credentials. ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# --- Python / uv ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# --- Pipeline outputs that are regenerated or too large to version ---
+logs/
+data/raw/
+data/review/
+
+# --- Site (Astro) build artefacts; site JSON is generated from data/processed at build time ---
+site/node_modules/
+site/dist/
+site/.astro/
+site/src/data/gen/
+site/public/data/
+
+# --- OS / editor noise ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

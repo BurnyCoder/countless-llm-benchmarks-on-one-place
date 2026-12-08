@@ -1,0 +1,6 @@
+# Normalise line endings to LF so generated CSV/JSON is byte-identical on Windows and Linux (CI).
+* text=auto eol=lf
+*.png binary
+*.svg text eol=lf
+*.parquet binary
+*.zip binary

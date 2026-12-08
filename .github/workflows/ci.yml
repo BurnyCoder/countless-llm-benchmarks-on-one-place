@@ -1,0 +1,45 @@
+# CI for pull requests and feature branches: secret scan, lint, offline tests (and site build from M2).
+# Action versions checked 2026-12-08 against each action's latest GitHub release.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]   # main is covered by deploy/refresh workflows; PRs run CI before merge.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  secrets-scan:
+    # gitleaks scans the full history for committed credentials; no license needed for personal repos.
+    # Docs: https://github.com/gitleaks/gitleaks-action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10   # Docs: https://github.com/astral-sh/setup-uv
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Offline tests
+        run: uv run pytest -m "not live"
