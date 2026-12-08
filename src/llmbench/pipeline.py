@@ -55,6 +55,15 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     return 0  # Per-source failures are isolated by design; global gates run in `build`.
 
 
+def cmd_catalog_seed(args: argparse.Namespace) -> int:
+    """Append benchmarks seen in source registries but missing from config/benchmarks.yaml (for review)."""
+    from llmbench.catalog import load_registries, seed_catalog
+
+    p = paths()
+    added = seed_catalog(p["config"] / "benchmarks.yaml", load_registries(p["registry"]))
+    log.info("catalog-seed: %d new entr%s: %s", len(added), "y" if len(added) == 1 else "ies", ", ".join(added) or "-")
+    return 0
+
 
 def _only_arg(p: argparse.ArgumentParser) -> None:
     p.add_argument("--only", help="Comma-separated source ids to run (default: all registered sources).")
@@ -69,6 +78,7 @@ Configure = Callable[[argparse.ArgumentParser], None]
 COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, Configure]] = {
     "info": (cmd_info, "Show environment, settings and secret presence (values are never printed).", _no_args),
     "fetch": (cmd_fetch, "Download, parse and gate all sources into data/sources/ (keeps last-good).", _only_arg),
+    "catalog-seed": (cmd_catalog_seed, "Append unaliased registry benchmarks to config/benchmarks.yaml.", _no_args),
 }
 
 

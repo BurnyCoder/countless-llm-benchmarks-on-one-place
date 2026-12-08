@@ -1,0 +1,511 @@
+# Curated benchmark catalog. Edit by hand; `llmbench catalog-seed` only appends new entries.
+# id -> name, category (see llmbench/catalog.py CATEGORIES), aliases {source_id: [exact raw names]},
+# optional overrides: description, homepage, paper, unit, higher_is_better, chance, ceiling,
+# superseded_by, frozen, notes. Everything else joins from data/registry/<source>_benchmarks.csv.
+adversarial-nli:
+  name: Adversarial NLI
+  category: language-understanding
+  aliases:
+    epoch:
+    - ANLI
+aider-polyglot:
+  name: Aider Polyglot
+  category: software-engineering
+  aliases:
+    epoch:
+    - Aider polyglot
+ale-bench:
+  name: ALE-Bench
+  category: software-engineering
+  aliases:
+    epoch:
+    - ALE-Bench
+algotune:
+  name: AlgoTune
+  category: software-engineering
+  aliases:
+    epoch:
+    - AlgoTune
+apex-agents:
+  name: APEX-Agents
+  category: agent
+  aliases:
+    epoch:
+    - APEX-Agents
+arc-agi:
+  name: ARC-AGI-1
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - ARC-AGI
+arc-agi-2:
+  name: ARC-AGI-2
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - ARC-AGI-2
+arc-ai2:
+  name: ARC AI2
+  category: science
+  aliases:
+    epoch:
+    - ARC AI2
+balrog:
+  name: BALROG
+  category: games
+  aliases:
+    epoch:
+    - Balrog
+bbh:
+  name: BBH
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - BBH
+blueprint-bench-2:
+  name: Blueprint-Bench 2
+  category: multimodal
+  aliases:
+    epoch:
+    - Blueprint-Bench 2
+bool-q:
+  name: BoolQ
+  category: language-understanding
+  aliases:
+    epoch:
+    - BoolQ
+cad-eval:
+  name: CadEval
+  category: multimodal
+  aliases:
+    epoch:
+    - CadEval
+chess-puzzles:
+  name: Chess Puzzles
+  category: games
+  aliases:
+    epoch:
+    - Chess Puzzles
+cl-bench:
+  name: CL-bench
+  category: long-context
+  aliases:
+    epoch:
+    - CL-bench
+cl-bench-life:
+  name: CL-bench Life
+  category: long-context
+  aliases:
+    epoch:
+    - CL-bench Life
+common-sense-qa-2:
+  name: CommonSenseQA 2
+  category: language-understanding
+  aliases:
+    epoch:
+    - CSQA2
+critpt:
+  name: CritPt v1
+  category: science
+  aliases:
+    epoch:
+    - CritPt
+cursorbench:
+  name: CursorBench 4.0
+  category: software-engineering
+  aliases:
+    epoch:
+    - CursorBench
+cybench:
+  name: Cybench
+  category: software-engineering
+  aliases:
+    epoch:
+    - Cybench
+deepresearchbench:
+  name: DeepResearchBench
+  category: long-context
+  aliases:
+    epoch:
+    - DeepResearch Bench
+deepswe:
+  name: DeepSWE v1.1
+  category: software-engineering
+  aliases:
+    epoch:
+    - DeepSWE
+dtbench:
+  name: DTBench
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - DTBench
+ebr-bench:
+  name: Earthborne Rangers (EBR-bench)
+  category: games
+  aliases:
+    epoch:
+    - EBR-bench
+eci:
+  name: Epoch Capabilities Index (ECI)
+  category: composite-index
+  notes: IRT composite of many benchmarks (arXiv 2512.00193); shown, but excluded from analyses.
+  aliases:
+    epoch:
+    - Epoch Capabilities Index
+enigmaeval:
+  name: EnigmaEval
+  category: multimodal
+  aliases:
+    epoch:
+    - EnigmaEval
+exploitbench:
+  name: ExploitBench v0.1
+  category: software-engineering
+  aliases:
+    epoch:
+    - ExploitBench
+fictionlivebench:
+  name: Fiction.liveBench
+  category: long-context
+  aliases:
+    epoch:
+    - Fiction.LiveBench
+frontiercode:
+  name: FrontierCode 1.1
+  category: software-engineering
+  aliases:
+    epoch:
+    - FrontierCode
+frontiermath-erdos:
+  name: FrontierMath Erdős
+  category: mathematics
+  aliases:
+    epoch:
+    - FrontierMath-Erdos
+frontiermath-tier-4-v1:
+  name: FrontierMath Tier 4 (v1, old)
+  category: mathematics
+  aliases:
+    epoch:
+    - FrontierMath-Tier-4-2025-07-01-Private
+frontiermath-tier-4-v2:
+  name: FrontierMath Tier 4 (v2)
+  category: mathematics
+  aliases:
+    epoch:
+    - FrontierMath-Tier-4-v2-Private
+frontiermath-tiers-1-3-v1:
+  name: FrontierMath Tiers 1-3 (v1, old)
+  category: mathematics
+  aliases:
+    epoch:
+    - FrontierMath-2025-02-28-Private
+frontiermath-tiers-1-3-v2:
+  name: FrontierMath Tiers 1-3 (v2)
+  category: mathematics
+  aliases:
+    epoch:
+    - FrontierMath-Tiers-1-3-v2-Private
+frontierswe:
+  name: FrontierSWE (v2)
+  category: software-engineering
+  aliases:
+    epoch:
+    - FrontierSWE
+furniture-assembly:
+  name: Furniture Assembly Benchmark
+  category: multimodal
+  aliases:
+    epoch:
+    - Furniture Assembly
+gbaeval:
+  name: GBAEval
+  category: software-engineering
+  aliases:
+    epoch:
+    - GBAEval
+gdp-pdf:
+  name: GDP.pdf
+  category: multimodal
+  aliases:
+    epoch:
+    - GDP.pdf
+gdpval:
+  name: GDPval
+  category: agent
+  aliases:
+    epoch:
+    - GDPval
+geobench:
+  name: GeoBench
+  category: multimodal
+  aliases:
+    epoch:
+    - GeoBench
+gpqa-diamond:
+  name: GPQA Diamond
+  category: science
+  aliases:
+    epoch:
+    - GPQA diamond
+gsm8k:
+  name: GSM8K
+  category: mathematics
+  aliases:
+    epoch:
+    - GSM8K
+gso:
+  name: GSO
+  category: software-engineering
+  aliases:
+    epoch:
+    - GSO-Bench
+hella-swag:
+  name: HellaSwag
+  category: language-understanding
+  aliases:
+    epoch:
+    - HellaSwag
+hle:
+  name: Humanity's Last Exam
+  category: science
+  aliases:
+    epoch:
+    - HLE
+lambada:
+  name: LAMBADA
+  category: language-understanding
+  aliases:
+    epoch:
+    - LAMBADA
+lech-mazur-writing:
+  name: Lech Mazur Writing
+  category: writing-creativity
+  aliases:
+    epoch:
+    - Lech Mazur Writing
+live-bench:
+  name: LiveBench
+  category: other
+  aliases:
+    epoch:
+    - LiveBench
+lmca:
+  name: LMCA
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - LMCA
+math-level-5:
+  name: MATH Level 5
+  category: mathematics
+  aliases:
+    epoch:
+    - MATH level 5
+metr-time-horizons:
+  name: METR Time Horizons
+  category: software-engineering
+  aliases:
+    epoch:
+    - METR Time Horizons
+mindcube:
+  name: MindCube
+  category: multimodal
+  aliases:
+    epoch:
+    - MindCube
+mirrorcode:
+  name: MirrorCode
+  category: software-engineering
+  aliases:
+    epoch:
+    - MirrorCode
+mmlu:
+  name: MMLU
+  category: world-knowledge
+  aliases:
+    epoch:
+    - MMLU
+mystery-game-puzzles:
+  name: Mystery Game Puzzles
+  category: games
+  aliases:
+    epoch:
+    - Mystery Game Puzzles
+open-book-qa:
+  name: OpenBookQA
+  category: science
+  aliases:
+    epoch:
+    - OpenBookQA
+os-world:
+  name: OSWorld
+  category: computer-use
+  aliases:
+    epoch:
+    - OSWorld
+osworld-2:
+  name: OSWorld 2.0
+  category: computer-use
+  aliases:
+    epoch:
+    - OSWorld 2.0
+otis-mock-aime-2024-2025:
+  name: OTIS Mock AIME 2024-2025
+  category: mathematics
+  aliases:
+    epoch:
+    - OTIS Mock AIME 2024-2025
+piqa:
+  name: PIQA
+  category: language-understanding
+  aliases:
+    epoch:
+    - PIQA
+post-train-bench:
+  name: PostTrainBench v1.1
+  category: software-engineering
+  aliases:
+    epoch:
+    - PostTrainBench
+proofbench:
+  name: ProofBench
+  category: mathematics
+  aliases:
+    epoch:
+    - ProofBench
+rli:
+  name: Remote Labor Index
+  category: agent
+  aliases:
+    epoch:
+    - Remote Labor Index
+scicode:
+  name: SciCode
+  category: science
+  aliases:
+    epoch:
+    - SciCode
+science-qa:
+  name: ScienceQA
+  category: science
+  aliases:
+    epoch:
+    - ScienceQA
+simple-qa-verified:
+  name: SimpleQA Verified
+  category: world-knowledge
+  aliases:
+    epoch:
+    - SimpleQA Verified
+simplebench:
+  name: SimpleBench
+  category: conceptual-reasoning
+  aliases:
+    epoch:
+    - SimpleBench
+spatialviz-bench:
+  name: SpatialViz-Bench
+  category: multimodal
+  aliases:
+    epoch:
+    - SpatialViz-Bench
+spireclimb:
+  name: SpireClimb
+  category: games
+  aliases:
+    epoch:
+    - SpireClimb
+spireclimb-sts1-a20-heart:
+  name: SpireClimb (Slay the Spire 1)
+  category: games
+  aliases:
+    epoch:
+    - SpireClimb (Slay the Spire 1, Ascension 20 Heart)
+spireclimb-sts2-a10:
+  name: SpireClimb (Slay the Spire 2)
+  category: games
+  aliases:
+    epoch:
+    - SpireClimb (Slay the Spire 2, Ascension 10)
+superglue:
+  name: SuperGLUE
+  category: language-understanding
+  aliases:
+    epoch:
+    - SuperGLUE
+surface-evolver-bench:
+  name: Surface Evolver Bench
+  category: science
+  aliases:
+    epoch:
+    - Surface Evolver Bench
+swe-bench-verified:
+  name: SWE-bench Verified
+  category: software-engineering
+  aliases:
+    epoch:
+    - SWE-Bench verified
+terminal-bench:
+  name: Terminal-Bench 2.0
+  category: software-engineering
+  aliases:
+    epoch:
+    - Terminal Bench
+the-agent-company:
+  name: The Agent Company
+  category: agent
+  aliases:
+    epoch:
+    - The Agent Company
+trivia-qa:
+  name: TriviaQA
+  category: world-knowledge
+  aliases:
+    epoch:
+    - TriviaQA
+vending-bench-2:
+  name: Vending-Bench 2
+  category: agent
+  aliases:
+    epoch:
+    - Vending-Bench 2
+video-mme:
+  name: Video-MME
+  category: multimodal
+  aliases:
+    epoch:
+    - VideoMME
+vpct:
+  name: VPCT
+  category: multimodal
+  aliases:
+    epoch:
+    - VPCT
+webdev-arena:
+  name: Text Arena (Coding)
+  category: software-engineering
+  notes: Epoch file webdev_arena_external, retitled by Epoch to 'Text Arena (Coding)' (arena.ai/leaderboard/text/coding);
+    which LMArena HF config it mirrors is checked when the LMArena adapter lands (M4).
+  aliases:
+    epoch:
+    - WebDev Arena
+weirdml:
+  name: WeirdML (v2)
+  category: software-engineering
+  aliases:
+    epoch:
+    - WeirdML
+weirdml-v3:
+  name: WeirdML (v3)
+  category: software-engineering
+  aliases:
+    epoch:
+    - WeirdML v3
+wino-grande:
+  name: WinoGrande
+  category: language-understanding
+  aliases:
+    epoch:
+    - Winogrande
