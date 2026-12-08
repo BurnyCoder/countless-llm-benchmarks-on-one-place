@@ -1,0 +1,27 @@
+# Methodology settings for the llmbench pipeline. Every threshold used anywhere lives here,
+# so the site, report and Hugging Face card can cite exactly what a run used.
+# Loaded and validated by src/llmbench/settings.py (pydantic model `Settings`).
+
+seed: 20261208          # RNG seed for all bootstraps/permutations (date the project started).
+bootstrap_b: 1000       # Bootstrap resamples for 95% / 90% confidence intervals.
+http_timeout_s: 60      # Seconds before a source download is abandoned (source keeps last-good data).
+
+gates:
+  min_row_ratio: 0.70        # A refreshed source must keep >= 70% of its last-good rows (rejects >30% drops).
+  max_benchmarks_lost: 1     # ...and lose at most one benchmark; otherwise last-good is kept.
+  min_cell_ratio: 0.70       # Global: merged headline cells must be >= 70% of the previous build.
+  stale_days: 7              # A source with no successful refresh for 7 days is marked "stale".
+
+conflict_pp: 5.0             # Two independent reports for one model/benchmark differing by > 5 points => conflict flag.
+saturation_margin_pp: 5.0    # Benchmark is "saturated" when the frontier is within 5 points of its ceiling.
+min_pair_n: 15               # Correlations need >= 15 overlapping models (cf. BAT, arXiv 2407.13696, recommends >= 10).
+
+# Benchmark popularity composite weights (M6). Rationale in reports/plan.md and docs/methodology.md:
+# lab adoption is the most direct measure of "currently used"; citations and downloads are noisy proxies.
+popularity_weights:
+  s1_lab_adoption: 0.35
+  s2_coverage: 0.20
+  s3_citations_per_year: 0.20
+  s4_hf_downloads: 0.10
+  s5_github_stars: 0.05
+  recency: 0.10
