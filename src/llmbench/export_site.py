@@ -113,7 +113,7 @@ def matrix_payload(t: Tables) -> dict:
             [
                 clean(r.model_id),
                 clean(r.name),
-                clean(r.org),
+                clean(r.org_name),
                 clean(r.release_date),
                 bool(r.open_weights),
                 int(r.n_benchmarks),
@@ -141,14 +141,24 @@ def matrix_payload(t: Tables) -> dict:
     }
 
 
-def export(t: Tables, status: dict[str, dict], gen_dir: Path, public_dir: Path) -> dict[str, int]:
-    """Write build-time (gen_dir) and runtime (public_dir) JSON; returns file sizes for logging/tests."""
-    names = t.models.set_index("model_id")["name"]
+def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, public_dir: Path) -> dict[str, int]:
+    """Write build-time (gen_dir) and runtime (public_dir) JSON; returns file sizes for logging/tests.
+
+    `method` holds the settings the About page explains (conflict threshold, staleness, effort order), so the
+    site never hard-codes them.
+    """
+    mt = t.models.set_index("model_id")
     bench_meta = t.benchmarks.set_index("id")
-    cells = t.cells.assign(model_name=t.cells["model_id"].map(names))
+    cells = t.cells.assign(  # Model facts the benchmark page needs (names, frontier-over-time x axis).
+        model_name=t.cells["model_id"].map(mt["name"]),
+        org_name=t.cells["model_id"].map(mt["org_name"]),
+        release_date=t.cells["model_id"].map(mt["release_date"]),
+    )
     cell_cols = [
         "model_id",
         "model_name",
+        "org_name",
+        "release_date",
         "value",
         "stderr",
         "ci_low",
@@ -199,7 +209,7 @@ def export(t: Tables, status: dict[str, dict], gen_dir: Path, public_dir: Path) 
     write_json(benchmarks, gen_dir / "benchmarks.json", compact=True)
     write_json(models, gen_dir / "models.json", compact=True)
     write_json(_source_meta(status), gen_dir / "sources.json")
-    write_json(t.summary | {"category_labels": CATEGORIES}, gen_dir / "summary.json")
+    write_json(t.summary | {"category_labels": CATEGORIES, "method": method}, gen_dir / "summary.json")
 
     write_json(matrix_payload(t), public_dir / "matrix.json", compact=True)
     prov_dir = public_dir / "provenance"

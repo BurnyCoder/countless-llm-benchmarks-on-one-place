@@ -72,6 +72,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     from llmbench import export_site, merge, resolve
     from llmbench.catalog import build_catalog, load_curated, load_registries
     from llmbench.fileio import read_json
+    from llmbench.schema import INDEPENDENT_RUN_BY
     from llmbench.validate import global_gate_failures
 
     p, s = paths(), get_settings()
@@ -94,7 +95,14 @@ def cmd_build(args: argparse.Namespace) -> int:
         log.error("build: global gate failed, nothing written (use --force to override): %s", "; ".join(reasons))
         return 1
     merge.write_processed(tables, p["processed"])
-    export_site.export(tables, status, p["site_gen"], p["site_public"])
+    method = {  # Settings the About page explains; exported so the site never hard-codes them.
+        "conflict_pp": s.conflict_pp,
+        "stale_days": s.gates.stale_days,
+        "min_cell_ratio": s.gates.min_cell_ratio,
+        "effort_rank": merge.EFFORT_RANK,
+        "independent_run_by": list(INDEPENDENT_RUN_BY),
+    }
+    export_site.export(tables, status, method, p["site_gen"], p["site_public"])
     log.info("build: %s", {k: v for k, v in tables.summary.items() if k.startswith("n_")})
     return 0
 
