@@ -128,6 +128,16 @@ def load_curated(path: Path) -> list[Benchmark]:
     return entries
 
 
+def _free_id(base: str, source: str, ids: set[str]) -> str:
+    """`base`, else `base-<source>`, else `base-<source>-2`, ...: never an id already taken (no silent merge)."""
+    if base not in ids:
+        return base
+    candidate, n = f"{base}-{source}", 2
+    while candidate in ids:
+        candidate, n = f"{base}-{source}-{n}", n + 1
+    return candidate
+
+
 def auto_entries(registry: pd.DataFrame, taken: set[tuple[str, str]], ids: set[str]) -> list[Benchmark]:
     """Entries for registry benchmarks not yet aliased: id = source slug, category = primary source domain."""
     out: list[Benchmark] = []
@@ -136,8 +146,7 @@ def auto_entries(registry: pd.DataFrame, taken: set[tuple[str, str]], ids: set[s
         key = (r["source_id"], r["raw_benchmark"])
         if key in taken:
             continue
-        base = slugify(_text(r.get("source_slug")) or r["raw_benchmark"])
-        bid = base if base not in ids else f"{base}-{slugify(r['source_id'])}"  # Never merge on a name clash.
+        bid = _free_id(slugify(_text(r.get("source_slug")) or r["raw_benchmark"]), slugify(r["source_id"]), ids)
         primary = (_text(r.get("domains")) or "").split("|")[0]
         out.append(
             Benchmark(

@@ -89,6 +89,16 @@ def test_auto_id_collision_gets_source_suffix():
     assert ids == {"gpqa-diamond", "gpqa-diamond-lmarena"}  # Separate until a human aliases them together.
 
 
+def test_auto_id_never_reuses_a_taken_fallback(tmp_path):
+    taken = {"gpqa-diamond", "gpqa-diamond-epoch"}  # Both the slug and its source-suffixed fallback are curated.
+    assert [e.id for e in auto_entries(registry(GPQA), taken=set(), ids=taken)] == ["gpqa-diamond-epoch-2"]
+    p = write_yaml(tmp_path / "b.yaml", {i: {"name": i, "category": "science", "aliases": {"x": [i]}} for i in taken})
+    assert seed_catalog(p, registry(GPQA)) == ["gpqa-diamond-epoch-2"]
+    assert yaml.safe_load(p.read_text(encoding="utf-8"))["gpqa-diamond-epoch"]["aliases"] == {
+        "x": ["gpqa-diamond-epoch"]
+    }
+
+
 @pytest.mark.parametrize(
     "data, msg",
     [
