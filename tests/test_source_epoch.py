@@ -7,7 +7,7 @@ import zipfile
 
 import pytest
 
-from llmbench.schema import validate_scores
+from llmbench.schema import MODEL_COLUMNS, validate_scores
 from llmbench.sources.epoch import EpochAdapter
 from tests.conftest import FIXTURES
 
@@ -125,5 +125,12 @@ def test_attribution_has_snapshot_date(df):
 
 def test_registry_rows():
     reg = EpochAdapter().registry(FIX)
-    assert {"model_version", "model_group", "date", "organization"} <= set(reg.columns)
-    assert (reg["model_version"] != "").all()
+    assert list(reg.columns) == MODEL_COLUMNS and (reg["source_id"] == "epoch").all()
+    assert (reg["raw_model"] != "").all()
+
+
+def test_variant_suffix_becomes_scaffold():
+    from llmbench.sources.epoch import _variant
+
+    assert _variant("claude-fable-5-fallback_max") == "with fallback"
+    assert _variant("claude-fable-5_max") is None

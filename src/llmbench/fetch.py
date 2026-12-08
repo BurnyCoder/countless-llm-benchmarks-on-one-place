@@ -23,7 +23,7 @@ import pandas as pd
 
 from llmbench.fileio import FLOAT_FORMAT, read_json, write_csv, write_json
 from llmbench.http import Http
-from llmbench.schema import BENCHMARK_COLUMNS, SCORE_COLUMNS, read_scores
+from llmbench.schema import BENCHMARK_COLUMNS, MODEL_COLUMNS, SCORE_COLUMNS, read_scores
 from llmbench.settings import get_settings, load_secrets, paths
 from llmbench.sources import REGISTRY
 from llmbench.sources.base import SourceAdapter, now_iso
@@ -71,6 +71,8 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
         # stale registries while the status claims failure (all-or-nothing per source).
         new = adapter.parse(raw_dir)
         reg = adapter.registry(raw_dir)
+        if reg is not None:
+            reg = reg[MODEL_COLUMNS]
         bench = adapter.benchmarks(raw_dir)
         if bench is not None:
             bench = bench[BENCHMARK_COLUMNS]
@@ -84,7 +86,7 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
             write_csv(new[SCORE_COLUMNS], last_good_path, sort_by=SORT_KEYS)
             log.info("%s: wrote %d rows (previous: %s)", sid, len(new), len(old) if old is not None else "none")
         if reg is not None:
-            write_csv(reg, p["registry"] / f"{sid}_models.csv", sort_by=list(reg.columns[:1]))
+            write_csv(reg, p["registry"] / f"{sid}_models.csv", sort_by=["raw_model"])
         if bench is not None:
             write_csv(bench, p["registry"] / f"{sid}_benchmarks.csv", sort_by=["raw_benchmark"])
         dates = new["source_as_of"].dropna()

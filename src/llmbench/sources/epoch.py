@@ -33,9 +33,9 @@ from pathlib import Path
 import pandas as pd
 
 from llmbench.http import Http
-from llmbench.naming import EFFORTS, parse_model_name
+from llmbench.naming import EFFORTS, label_effort, parse_model_name, pick_effort
 from llmbench.provenance import classify_run_by, host_of, is_permissive
-from llmbench.schema import BENCHMARK_COLUMNS
+from llmbench.schema import BENCHMARK_COLUMNS, MODEL_COLUMNS
 from llmbench.sources.base import SourceAdapter, finalize_rows, now_iso, register
 
 log = logging.getLogger(__name__)
@@ -109,7 +109,10 @@ CI_COLS = (
 )
 SOURCE_COLS = ("Source link", "Source Link", "Source", "Source link (site from table)")
 DATE_COLS = ("Started at", "Run date", "Last updated", "Graded at")
-SCAFFOLD_COLS = ("Agent", "Harness")
+# Epoch names runs of a modified system with a suffix, e.g. "claude-fable-5-fallback_max" = "Claude Fable 5 (with
+# fallback, max)"; label them so they are neither the headline by accident nor a "conflict" with the plain model.
+_VARIANTS = {"-fallback": "with fallback"}
+SCAFFOLD_COLS = ("Agent", "Harness", "Edit format")  # Aider's edit format (diff/whole) is a harness setting.
 EFFORT_COLS = ("Reasoning effort", "Reasoning level")
 VERSION_COLS = ("LiveBench Version", "METR version")
 
@@ -129,6 +132,12 @@ def _num(v: str | None) -> float | None:
         return float(v) if v not in (None, "") else None
     except ValueError:
         return None
+
+
+def _variant(model_version: str) -> str | None:
+    """Scaffold label for a modified-system run named by suffix (see _VARIANTS), else None."""
+    base = model_version.split("_")[0].lower()
+    return next((label for suffix, label in _VARIANTS.items() if base.endswith(suffix)), None)
 
 
 def _domains(v: object) -> list[str]:
@@ -214,10 +223,13 @@ class EpochAdapter(SourceAdapter):
                     break
             model_version = rec["Model version"].strip()
             parsed = parse_model_name(model_version)
-            effort_col = (_first(rec, EFFORT_COLS) or "").lower()
-            effort = effort_col if effort_col in EFFORTS else parsed.effort
-            src_link = _first(rec, SOURCE_COLS, startswith="http")
             meta = models.get(model_version, {})
+            effort_col = (_first(rec, EFFORT_COLS) or "").lower()
+            label = rec.get("Name") or meta.get("display_name")
+            # Effort column, then the model-version suffix, then the label; an explicit level beats "thinking"
+            # (e.g. "claude-opus-4-6_120K" is only "thinking" but its label "Claude Opus 4.6 (120K, Max)" says max).
+            effort = pick_effort(effort_col if effort_col in EFFORTS else None, parsed.effort, label_effort(label))
+            src_link = _first(rec, SOURCE_COLS, startswith="http")
             if external:
                 run_by = classify_run_by(src_link, default="maintainer")
                 evaluator = host_of(src_link) or "official leaderboard (via Epoch AI)"
@@ -239,7 +251,7 @@ class EpochAdapter(SourceAdapter):
                     "upstream_source": (host_of(src_link) or file_upstream) if external else None,
                     "snapshot": parsed.snapshot,
                     "reasoning_effort": effort,
-                    "scaffold": _first(rec, SCAFFOLD_COLS),
+                    "scaffold": _first(rec, SCAFFOLD_COLS) or _variant(model_version),
                     "benchmark_version": _first(rec, VERSION_COLS),
                     "eval_date": (_first(rec, DATE_COLS) or "")[:10] or None,
                     "source_url": src_link or (rec.get("Log viewer") or self.homepage),
@@ -317,10 +329,13 @@ class EpochAdapter(SourceAdapter):
         return finalize_rows(type(self), rows, fetched_at=now_iso())
 
     def registry(self, raw_dir: Path) -> pd.DataFrame:
-        """Epoch model metadata (curated model groups, dates, organisations) for entity resolution."""
+        """Epoch model metadata (curated model groups, dates, organisations) as schema.MODEL_COLUMNS."""
         with zipfile.ZipFile(raw_dir / ZIP_NAME) as z:
             df = _read(z, "model_metadata.csv")
-        return df[df["model_version"].str.strip() != ""].reset_index(drop=True)
+        df = df[df["model_version"].str.strip() != ""].rename(
+            columns={"model_version": "raw_model", "date": "release_date"}
+        )
+        return df.assign(source_id=self.id)[MODEL_COLUMNS].reset_index(drop=True)
 
     def benchmarks(self, raw_dir: Path) -> pd.DataFrame:
         """One row per emitted benchmark: benchmark_metadata.csv joined to the benchmarks.json registry.

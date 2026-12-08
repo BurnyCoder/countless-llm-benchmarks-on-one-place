@@ -85,6 +85,16 @@ BENCHMARK_COLUMNS = [
     "superseded_by",
     "in_composite",  # E.g. Epoch's in_eci flag.
 ]
+# Per-source model registry (data/registry/<source>_models.csv), normalised so resolution is source-agnostic.
+MODEL_COLUMNS = [
+    "source_id",
+    "raw_model",  # Exactly as it appears in that source's score rows.
+    "model_group",  # Source's own grouping of configurations into one model (Epoch: model_group).
+    "display_name",
+    "organization",  # Raw organisation string(s); first listed is the developer.
+    "release_date",
+    "accessibility",  # E.g. "Open weights (unrestricted)", "API access".
+]
 # Columns that together identify a measurement (row_key disambiguates repeated rows within a source).
 ID_FIELDS = (
     "source_id",
