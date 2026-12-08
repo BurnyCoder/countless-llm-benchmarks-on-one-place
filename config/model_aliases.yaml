@@ -1,0 +1,8 @@
+# Reviewed model aliases. Entity resolution never merges names fuzzily: a raw name that its source's registry
+# and exact key lookups cannot place goes to data/processed/unresolved.csv. A human then adds it here.
+#   sources: {source_id: {raw name exactly as in that source: canonical model id}}
+#   global:  {raw name in any source: canonical model id}   (source-scoped entries win)
+#   ignore:  {source_id: [raw names deliberately kept out of the matrix, with a comment why]}
+sources: {}
+global: {}
+ignore: {}

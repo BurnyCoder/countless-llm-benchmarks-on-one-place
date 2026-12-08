@@ -1,0 +1,28 @@
+# Canonical organisation slug -> organisation names as sources spell them (matched case-insensitively).
+# Slugs follow the model-id prefixes of OpenRouter's public model list (https://openrouter.ai/api/v1/models,
+# checked 2026-12-08), so canonical model ids look like `openai/gpt-5`. Meta appears there as both `meta/`
+# (Muse) and `meta-llama/` (Llama); we use `meta` and list `meta-llama` as an alias. Unlisted organisations
+# get a slug of their own name; models with no organisation get `unknown`.
+openai: [OpenAI]
+anthropic: [Anthropic]
+google: [Google DeepMind, Google, DeepMind, Google Research, Google Brain]
+meta: [Meta AI, Meta, meta-llama, Facebook AI Research]
+qwen: [Alibaba, Qwen, Alibaba Cloud]
+deepseek: [DeepSeek]
+x-ai: [xAI]
+mistralai: [Mistral AI, Mistral]
+moonshotai: [Moonshot, Moonshot AI]
+z-ai: [Z.ai (Zhipu AI), Zhipu AI, Z.ai]
+minimax: [MiniMax]
+microsoft: [Microsoft, Microsoft Research]
+amazon: [Amazon]
+nvidia: [Nvidia, NVIDIA]
+cohere: [Cohere, Cohere Labs (formerly Cohere for AI), Cohere Labs]
+bytedance: [ByteDance, ByteDance Seed]
+xiaomi: [Xiaomi Corp, Xiaomi]
+thinkingmachines: [Thinking Machines]
+stepfun: [StepFun]
+tencent: [Tencent]
+baidu: [Baidu]
+reflection: [Reflection]
+recursive: [Recursive]
