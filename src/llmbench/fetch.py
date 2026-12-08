@@ -67,7 +67,13 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
         raw_dir = p["raw"] / sid / datetime.now(UTC).strftime("%Y-%m-%d")  # Gitignored verbatim payloads.
         adapter = adapter_cls(secrets)
         adapter.fetch(raw_dir, http)
+        # Prepare every output before publishing any, so a registry parse error cannot leave new scores next to
+        # stale registries while the status claims failure (all-or-nothing per source).
         new = adapter.parse(raw_dir)
+        reg = adapter.registry(raw_dir)
+        bench = adapter.benchmarks(raw_dir)
+        if bench is not None:
+            bench = bench[BENCHMARK_COLUMNS]
         reasons = source_gate_failures(new, old, s.gates)
         if reasons:
             log.error("%s: rejected by gates (keeping last-good): %s", sid, "; ".join(reasons))
@@ -77,10 +83,10 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
         else:
             write_csv(new[SCORE_COLUMNS], last_good_path, sort_by=SORT_KEYS)
             log.info("%s: wrote %d rows (previous: %s)", sid, len(new), len(old) if old is not None else "none")
-        if (reg := adapter.registry(raw_dir)) is not None:
+        if reg is not None:
             write_csv(reg, p["registry"] / f"{sid}_models.csv", sort_by=list(reg.columns[:1]))
-        if (bench := adapter.benchmarks(raw_dir)) is not None:
-            write_csv(bench[BENCHMARK_COLUMNS], p["registry"] / f"{sid}_benchmarks.csv", sort_by=["raw_benchmark"])
+        if bench is not None:
+            write_csv(bench, p["registry"] / f"{sid}_benchmarks.csv", sort_by=["raw_benchmark"])
         dates = new["source_as_of"].dropna()
         as_of = str(dates.max()) if len(dates) else None  # NaN is not valid JSON; missing -> null.
         return status | {

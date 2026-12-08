@@ -29,10 +29,16 @@ class Dummy(SourceAdapter):
     redistribute = True
     n_rows = 10
     boom = False
+    registry_boom = False
 
     def fetch(self, raw_dir: Path, http) -> None:
         if Dummy.boom:
             raise ConnectionError("upstream down")
+
+    def benchmarks(self, raw_dir: Path) -> pd.DataFrame | None:
+        if Dummy.registry_boom:
+            raise ValueError("malformed registry json")
+        return None
 
     def parse(self, raw_dir: Path) -> pd.DataFrame:
         rows = [
@@ -49,7 +55,7 @@ class Keyed(Dummy):
 
 @pytest.fixture
 def registry(monkeypatch, tmp_root):
-    Dummy.n_rows, Dummy.boom = 10, False
+    Dummy.n_rows, Dummy.boom, Dummy.registry_boom = 10, False, False
     monkeypatch.setattr(fetch_mod, "REGISTRY", {"dummy": Dummy, "keyed": Keyed})
     return tmp_root
 
@@ -74,6 +80,15 @@ def test_failure_keeps_last_good(registry):
     assert (registry / "data" / "sources" / "dummy.csv").read_bytes() == before
     st = status(registry)["dummy"]
     assert st["status"] == "failed" and "upstream down" in st["error"] and st["rows"] == 10  # Last success kept.
+
+
+def test_registry_error_publishes_nothing(registry):
+    fetch_mod.run_fetch()
+    before = (registry / "data" / "sources" / "dummy.csv").read_bytes()
+    Dummy.n_rows, Dummy.registry_boom = 12, True  # New scores pass the gates, but the registry parse fails.
+    fetch_mod.run_fetch()
+    assert (registry / "data" / "sources" / "dummy.csv").read_bytes() == before  # All-or-nothing.
+    assert status(registry)["dummy"]["status"] == "failed"
 
 
 def test_forced_failure_via_env(registry, monkeypatch):
