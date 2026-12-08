@@ -2,7 +2,7 @@
 
 **One website and one open dataset that aggregate the most used, most popular and most useful LLM benchmarks: a models × benchmarks score matrix in which every number links back to who measured it, how, and under which license.**
 
-> Status: under construction (milestone M0 — scaffold). See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md).
+> Status: under construction. Milestones M0–M2 are built: the Epoch AI source, model-name resolution, one headline score per model and benchmark, and the static site. The daily refresh, GitHub Pages deployment and more sources come next. See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
 
 ## Why
 
@@ -23,10 +23,23 @@ they cover only a few benchmarks. See [reports/state-of-the-art-review.md](repor
 ## Quick start
 
 ```bash
-uv sync                      # create .venv and install dependencies
-uv run llmbench info         # check settings and which API keys are present (values are never printed)
-uv run pytest -m "not live"  # run the offline test suite
+uv sync                              # create .venv and install dependencies
+uv run llmbench info                 # check settings and which API keys are present (values are never printed)
+uv run pytest -m "not live"          # run the offline test suite
+uv run llmbench fetch --only epoch   # download Epoch AI's benchmark data (no key needed) into data/sources/
+uv run llmbench build                # resolve names, pick headline scores, write data/processed/ and the site JSON
+cd site && npm ci && npm run dev     # site at http://localhost:4321/countless-llm-benchmarks-on-one-place/
 ```
+
+What `llmbench build` does, in order:
+
+1. Load every source's last good CSV from `data/sources/`.
+2. Map each raw model name to a canonical `org/model` id (`resolve.py`).
+3. Pick one headline score per model and benchmark with a fixed rule that never looks at the value (`merge.py`; rule on the site's About page).
+4. Check the global publish gate (`validate.py`).
+5. Write `data/processed/` and the JSON that the Astro site in `site/` renders (`export_site.py`).
+
+Each step logs to the terminal and to a timestamped file in `logs/`.
 
 API keys go in a local `.env` file, which is gitignored. Copy [.env.example](.env.example) to start.
 

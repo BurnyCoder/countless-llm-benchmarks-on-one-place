@@ -32,3 +32,18 @@ A running log of what we learned (from the literature, from errors, from data) a
 - **Spot-checks catch provenance bugs, not only value bugs.** Every value matched (20/20 on GPQA; 4/4 Aider values against aider.chat itself). The check still exposed inconsistent `upstream_source` keys within one mirror file, which would have split mirror deduplication. Lesson: when spot-checking, look at every column used downstream, not just `value`.
 - **Benchmark metadata already exists upstream.** Epoch's site loads a machine-readable registry, `https://epoch.ai/data/benchmarks.json` (107 entries: titles, short descriptions, links, domains). Joining it by file stem replaced a plan to hand-write about 85 descriptions, which would have been error-prone and would go stale. It also surfaced a rename: Epoch's `webdev_arena` file is now titled "Text Arena (Coding)".
 - **Categories from an external rule.** Epoch's 13 `domains` became the category taxonomy, with the first-listed domain as primary. This replaced the invented "13 categories" placeholder in the plan and removed researcher freedom ahead of H2 (preregistration Amendment 1).
+
+## From entity resolution, merging and the site (M2, 2026-12-09)
+
+- **Conflict flags are a debugging instrument.** Hypothesis: the 63 conflict cells of the first build were real disagreements between evaluators. Test: open the raw rows behind each flagged cell. Result: mostly falsified. Most flags came from configuration differences the parser had not captured:
+  - Aider's edit format;
+  - thinking budgets (1K/8K/16K);
+  - Epoch's "with fallback" runs;
+  - efforts written only in the display label ("(120K, Max)").
+
+  After those fixes, 24 remain. They are either genuinely different numbers for one configuration (GSM8K from different papers, two HELM rows) or upstream model groupings worth reviewing. The lesson: a flag with a precise definition, inspected row by row, finds parser gaps faster than unit tests written in advance.
+- **Upstream link fields can mean different things for different rows.** Epoch's `homepage_link` is the benchmark's homepage for creator- and Epoch-run benchmarks, but the score source for "model-developer" entries (ANLI → the Phi-3 report, GSM8K → HELM). Found while checking the catalog page for ANLI. Lesson: before showing a field under a label, check what it holds per row type.
+- **Label vocabulary should be mined, not guessed.** Before writing the label-effort parser, every parenthetical in Epoch's display names was counted (227 distinct). The parser was written against that list ("no thinking", "non-reasoning", "adaptive reasoning, max effort", "x-high"). Word boundaries matter: without them "low" matches "follow". A heredoc turned `\b` into a backspace character on the first try, which the tests caught.
+- **Hash-seed nondeterminism is testable cheaply.** Running two builds in separate processes with different `PYTHONHASHSEED` values and comparing every output byte (about 20 s) tests "rebuild = no diff" directly, without auditing every set or dict iteration by hand.
+- **Keep client bundles free of page data.** Astro bundles whatever a browser script imports. The number formatter lives in a JSON-free module (`site/src/lib/format.ts`); importing it from `data.ts` would have pulled about 3.5 MB of page JSON into the matrix bundle.
+- **"Self-reported" was the wrong word.** 625 of the 641 non-independent headline cells have an *unknown* evaluator; only 16 are developer reports. The site therefore says "not independently run (self-reported or evaluator unknown)".

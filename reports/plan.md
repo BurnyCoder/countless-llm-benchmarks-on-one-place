@@ -1,5 +1,12 @@
 # Plan (approved 2026-12-08): "Countless LLM Benchmarks on One Place": an auto-refreshed LLM benchmark aggregator
 
+## Status (updated 2026-12-09)
+- M0 and M1 are merged; M2 is implemented and in review (details and verification in `reports/progress.md`).
+- Deviations from the plan, so far:
+  - Missing matrix cells are blank, not hatched (texture is reserved for accessibility).
+  - Merges keep their commits (merge commits, not squash), so stacked branches stay consistent.
+  - The golden alias set is smaller than the ~60 cases planned; it will be extended in M4.
+
 ## Context
 The user wants the most used, most popular and most useful LLM benchmarks collected on one site. The project folder is empty; this is a new repo.
 
@@ -138,7 +145,7 @@ Housekeeping files:
 - `/analysis`, `/report`, `/sources` (license, attribution, status, staleness and resolution rate per source), `/about` (methodology, how to cite, takedown policy), `/data` (CSV/JSON downloads and the HF link).
 
 **Charts, avoiding graph crimes:**
-- Matrix colour is the within-benchmark percentile, in a single-hue colourblind-safe palette. Missing cells are blank and hatched, never zero.
+- Matrix colour is the within-benchmark percentile, in a single-hue colourblind-safe palette. Missing cells are blank, never zero (hatching dropped in M2: the dataviz guidance reserves texture for accessibility).
 - Self-reported scores are marked with an asterisk and italics.
 - The correlation heatmap uses a diverging scale fixed at −1..1. Pairs with n < 15 are left blank, and n is shown on hover.
 - The saturation chart uses small multiples by category.
@@ -222,7 +229,7 @@ Before any analysis runs, `reports/preregistration.md` gets committed and pushed
 - a duplicated benchmark gives leave-one-out τ = 1.
 
 ## Milestones
-Each milestone runs: feature branch → tests written first → PR → CI green → squash-merge. Then update `progress.md` and `plan.md`, add a review in `reports/reviews/`, and add `experiments/` entries for the analysis runs.
+Each milestone runs: feature branch → tests written first → PR → CI green → merge (merge commit since M1, to keep stacked branches consistent). Then update `progress.md` and `plan.md`, add a review in `reports/reviews/`, and add `experiments/` entries for the analysis runs.
 
 | # | Scope | Verification |
 |---|---|---|
