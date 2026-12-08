@@ -388,7 +388,10 @@ class EpochAdapter(SourceAdapter):
             "title": entry.get("title") or name,
             "short_description": (entry.get("short_description") or "").strip() or None,
             "page_url": f"{SITE}{page}" if page else None,
-            "homepage": entry.get("homepage_link"),
+            # For "model-developer" entries Epoch's homepage_link is where the *scores* came from (ANLI -> the Phi-3
+            # report, GSM8K -> HELM; 19 entries checked 2026-12-09), not the benchmark's home. Each score row keeps
+            # that link as source_url, so it is dropped here; papers are curated in config/benchmarks.yaml.
+            "homepage": entry.get("homepage_link") if entry.get("evaluator") != "model-developer" else None,
             "paper": entry.get("paper_link"),
             "creator": entry.get("creator"),
             "domains": "|".join(_domains(entry.get("domains"))) or None,

@@ -134,3 +134,15 @@ def test_variant_suffix_becomes_scaffold():
 
     assert _variant("claude-fable-5-fallback_max") == "with fallback"
     assert _variant("claude-fable-5_max") is None
+
+
+def test_developer_reported_homepage_link_is_not_a_homepage(tmp_path):
+    import json
+
+    shutil.copy(FIX / "benchmark_data.zip", tmp_path / "benchmark_data.zip")
+    reg = json.loads((FIX / "benchmarks.json").read_text(encoding="utf-8"))
+    entry = next(e for e in reg.values() if e.get("homepage_link"))
+    entry["evaluator"] = "model-developer"  # Epoch: the link then names where the scores came from.
+    (tmp_path / "benchmarks.json").write_text(json.dumps(reg), encoding="utf-8")
+    b = EpochAdapter({}).benchmarks(tmp_path).set_index("source_slug")
+    assert b.loc[entry["slug"], "homepage"] is None

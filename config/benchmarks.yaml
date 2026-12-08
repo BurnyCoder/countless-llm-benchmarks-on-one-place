@@ -5,6 +5,7 @@
 adversarial-nli:
   name: Adversarial NLI
   category: language-understanding
+  paper: https://arxiv.org/abs/1910.14599  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - ANLI
@@ -47,6 +48,7 @@ arc-agi-2:
 arc-ai2:
   name: ARC AI2
   category: science
+  paper: https://arxiv.org/abs/1803.05457  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - ARC AI2
@@ -59,6 +61,7 @@ balrog:
 bbh:
   name: BBH
   category: conceptual-reasoning
+  paper: https://arxiv.org/abs/2210.09261  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - BBH
@@ -71,6 +74,7 @@ blueprint-bench-2:
 bool-q:
   name: BoolQ
   category: language-understanding
+  paper: https://arxiv.org/abs/1905.10044  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - BoolQ
@@ -101,6 +105,7 @@ cl-bench-life:
 common-sense-qa-2:
   name: CommonSenseQA 2
   category: language-understanding
+  paper: https://arxiv.org/abs/2201.05320  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - CSQA2
@@ -119,6 +124,7 @@ cursorbench:
 cybench:
   name: Cybench
   category: software-engineering
+  paper: https://arxiv.org/abs/2408.08926  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - Cybench
@@ -252,6 +258,7 @@ gpqa-diamond:
 gsm8k:
   name: GSM8K
   category: mathematics
+  paper: https://arxiv.org/abs/2110.14168  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - GSM8K
@@ -264,6 +271,7 @@ gso:
 hella-swag:
   name: HellaSwag
   category: language-understanding
+  paper: https://arxiv.org/abs/1905.07830  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - HellaSwag
@@ -276,6 +284,7 @@ hle:
 lambada:
   name: LAMBADA
   category: language-understanding
+  paper: https://arxiv.org/abs/1606.06031  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - LAMBADA
@@ -288,6 +297,7 @@ lech-mazur-writing:
 live-bench:
   name: LiveBench
   category: other
+  paper: https://arxiv.org/abs/2406.19314  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - LiveBench
@@ -324,6 +334,7 @@ mirrorcode:
 mmlu:
   name: MMLU
   category: world-knowledge
+  paper: https://arxiv.org/abs/2009.03300  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - MMLU
@@ -336,6 +347,7 @@ mystery-game-puzzles:
 open-book-qa:
   name: OpenBookQA
   category: science
+  paper: https://arxiv.org/abs/1809.02789  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - OpenBookQA
@@ -360,6 +372,7 @@ otis-mock-aime-2024-2025:
 piqa:
   name: PIQA
   category: language-understanding
+  paper: https://arxiv.org/abs/1911.11641  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - PIQA
@@ -390,6 +403,7 @@ scicode:
 science-qa:
   name: ScienceQA
   category: science
+  paper: https://arxiv.org/abs/2209.09513  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - ScienceQA
@@ -432,6 +446,7 @@ spireclimb-sts2-a10:
 superglue:
   name: SuperGLUE
   category: language-understanding
+  paper: https://arxiv.org/abs/1905.00537  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - SuperGLUE
@@ -462,6 +477,7 @@ the-agent-company:
 trivia-qa:
   name: TriviaQA
   category: world-knowledge
+  paper: https://arxiv.org/abs/1705.03551  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - TriviaQA
@@ -506,6 +522,7 @@ weirdml-v3:
 wino-grande:
   name: WinoGrande
   category: language-understanding
+  paper: https://arxiv.org/abs/1907.10641  # Title checked via arXiv API 2026-12-09.
   aliases:
     epoch:
     - Winogrande
