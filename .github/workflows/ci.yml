@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10   # Docs: https://github.com/astral-sh/setup-uv
+      - uses: astral-sh/setup-uv@v10.4.2   # Docs: https://github.com/astral-sh/setup-uv
         with:
           enable-cache: true
       - name: Install (locked)
