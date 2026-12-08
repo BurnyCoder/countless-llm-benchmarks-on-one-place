@@ -109,7 +109,7 @@ Housekeeping files:
   - Also stores `pct_within` (percentile within the benchmark), `headroom_frac`, `n_reports`, `conflict` and `self_report_only`.
 - **models**: id, display name, org, family, `release_date` (+ which source supplied it), open_weights, params, OpenRouter slug, known names.
 - **benchmarks**: id (each version gets its own ID), name, family, category, description, metric, unit, `higher_is_better`, `chance`, `ceiling`, the links, `superseded_by`, quality flag (from Epoch Benchmark Reviews), aliases, and generated fields (saturated, frontier, n_models).
-  - Categories: 13, plus `composite-index` for AA indices and ECI. Composite indices are kept out of all analyses.
+  - Categories: Epoch AI's 13 benchmark domains (primary = first listed), plus `human-preference`, `factuality` and `composite-index` (AA indices, ECI). Composite indices are kept out of all analyses. See preregistration Amendment 1.
 - **sources**: static metadata lives on the adapter class, so it is defined once: license, attribution template, terms URL, tier, cadence, `run_by`, `redistribute`. Runtime status goes to `status/sources.json`.
 - **popularity**: signals S1–S5, recency, per-signal percentiles, composite score, rank.
 - **model_usage**: OpenRouter token rankings. Labelled as usage, never as quality.

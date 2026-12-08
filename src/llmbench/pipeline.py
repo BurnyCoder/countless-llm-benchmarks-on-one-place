@@ -43,9 +43,42 @@ def cmd_info(args: argparse.Namespace) -> int:
     return 0
 
 
-# Registry of sub-commands: name -> (handler, help text). Later milestones add fetch/build/etc.
-COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str]] = {
-    "info": (cmd_info, "Show environment, settings and secret presence (values are never printed)."),
+def cmd_fetch(args: argparse.Namespace) -> int:
+    """Phase 1: download + parse + gate every source (failures keep last-good data)."""
+    from llmbench.fetch import run_fetch  # Lazy import keeps `--help` fast.
+
+    only = {s.strip() for s in args.only.split(",")} if args.only else None
+    status = run_fetch(only)
+    for sid, st in sorted(status.items()):
+        if only is None or sid in only:
+            log.info("source %-12s %-9s rows=%s %s", sid, st.get("status"), st.get("rows"), st.get("error") or "")
+    return 0  # Per-source failures are isolated by design; global gates run in `build`.
+
+
+def cmd_catalog_seed(args: argparse.Namespace) -> int:
+    """Append benchmarks seen in source registries but missing from config/benchmarks.yaml (for review)."""
+    from llmbench.catalog import load_registries, seed_catalog
+
+    p = paths()
+    added = seed_catalog(p["config"] / "benchmarks.yaml", load_registries(p["registry"]))
+    log.info("catalog-seed: %d new entr%s: %s", len(added), "y" if len(added) == 1 else "ies", ", ".join(added) or "-")
+    return 0
+
+
+def _only_arg(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--only", help="Comma-separated source ids to run (default: all registered sources).")
+
+
+def _no_args(p: argparse.ArgumentParser) -> None:
+    """Sub-command without options."""
+
+
+# Registry of sub-commands: name -> (handler, help text, argument configurator).
+Configure = Callable[[argparse.ArgumentParser], None]
+COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, Configure]] = {
+    "info": (cmd_info, "Show environment, settings and secret presence (values are never printed).", _no_args),
+    "fetch": (cmd_fetch, "Download, parse and gate all sources into data/sources/ (keeps last-good).", _only_arg),
+    "catalog-seed": (cmd_catalog_seed, "Append unaliased registry benchmarks to config/benchmarks.yaml.", _no_args),
 }
 
 
@@ -58,8 +91,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--version", action="version", version=f"llmbench {__version__}")
     parser.add_argument("-v", "--verbose", action="store_true", help="Enable DEBUG logging.")
     sub = parser.add_subparsers(dest="command", required=True, metavar="<command>")
-    for name, (_handler, help_text) in COMMANDS.items():
-        sub.add_parser(name, help=help_text, description=help_text)
+    for name, (_handler, help_text, configure) in COMMANDS.items():
+        configure(sub.add_parser(name, help=help_text, description=help_text))
     return parser
 
 
@@ -68,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     log_path = setup_logging(args.command, paths()["logs"], logging.DEBUG if args.verbose else logging.INFO)
     log.info("command=%s log=%s", args.command, log_path)
-    handler, _ = COMMANDS[args.command]
+    handler, _, _ = COMMANDS[args.command]
     return handler(args)
 
 

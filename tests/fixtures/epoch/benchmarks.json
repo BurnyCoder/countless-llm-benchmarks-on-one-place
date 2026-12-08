@@ -1,0 +1,134 @@
+{
+ "eci": {
+  "added_date": "2026-03-23",
+  "id": "eci",
+  "title": "Epoch Capabilities Index (ECI)",
+  "slug": "eci",
+  "creator": "Epoch AI",
+  "evaluator": "epoch-ai",
+  "category": "Miscellaneous",
+  "non_percentage_score": true,
+  "short_description": "An index aggregating many different benchmarks into a single, general capability scale.\n"
+ },
+ "gpqa-diamond": {
+  "added_date": "2025-08-21",
+  "id": "GPQA diamond",
+  "title": "GPQA Diamond",
+  "evaluator": "epoch-ai",
+  "category": "Math and science",
+  "slug": "gpqa-diamond",
+  "short_description": "A challenging multiple-choice question set in biology, chemistry, and physics, authored by PhD-level experts.\n",
+  "domains": [
+   "Science"
+  ],
+  "creator": "NYU",
+  "paper_link": "https://arxiv.org/abs/2311.12022"
+ },
+ "aider-polyglot": {
+  "added_date": "2025-08-21",
+  "id": "aider_polyglot",
+  "title": "Aider Polyglot",
+  "evaluator": "benchmark-creator",
+  "category": "Coding",
+  "domains": [
+   "Software engineering"
+  ],
+  "slug": "aider-polyglot",
+  "short_description": "A benchmark that evaluates models’ performance on a set of challenging programming problems from Exercism, an online programming education platform. \n",
+  "creator": "Aider",
+  "homepage_link": "https://aider.chat/docs/leaderboards/"
+ },
+ "terminalbench": {
+  "added_date": "2025-08-21",
+  "id": "terminalbench",
+  "title": "Terminal-Bench 2.0",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "domains": [
+   "Software engineering"
+  ],
+  "slug": "terminal-bench",
+  "homepage_link": "https://www.tbench.ai/?version=2.0",
+  "short_description": "A benchmark of tasks which require a model to complete tasks using a computer terminal, testing its ability to understand and employ the programs available to it.\n"
+ },
+ "metr-time-horizons": {
+  "added_date": "2025-08-21",
+  "id": "metr_time_horizons",
+  "title": "METR Time Horizons",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "domains": [
+   "Software engineering",
+   "Long context"
+  ],
+  "slug": "metr-time-horizons",
+  "non_percentage_score": true,
+  "score_unit": "minutes",
+  "short_description": "Durations of the longest task that models can complete correctly more often than not, across a set of software engineering and related tasks.\n"
+ },
+ "hle": {
+  "added_date": "2026-02-20",
+  "id": "hle",
+  "title": "Humanity's Last Exam",
+  "evaluator": "benchmark-creator",
+  "category": "Math and science",
+  "domains": [
+   "Science"
+  ],
+  "slug": "hle",
+  "homepage_link": "https://scale.com/leaderboard/humanitys_last_exam",
+  "short_description": "A set of 2,500 expert-authored questions spanning over 100 academic subjects, designed to test the limits of frontier AI models on problems that require deep, specialized knowledge.\n"
+ },
+ "webdev-arena": {
+  "added_date": "2025-08-21",
+  "id": "webdev_arena",
+  "title": "Text Arena (Coding)",
+  "evaluator": "benchmark-creator",
+  "category": "Coding",
+  "domains": [
+   "Software engineering"
+  ],
+  "slug": "webdev-arena",
+  "homepage_link": "https://arena.ai/leaderboard/text/coding",
+  "non_percentage_score": true,
+  "score_unit": "integer",
+  "short_description": "A platform where users vote on which of two anonymous models do a better job producing websites according to the user’s requests. Previously known as WebDev Arena, now a subset of [Text Arena](https://arena.ai/leaderboard/text).\n"
+ },
+ "live-bench": {
+  "added_date": "2025-10-27",
+  "id": "live_bench",
+  "title": "LiveBench",
+  "evaluator": "model-developer",
+  "domains": [
+   "Other"
+  ],
+  "slug": "live-bench",
+  "short_description": "A dynamic, broad-coverage benchmark of real-world tasks updated in periodic releases and scored with standardized judging protocols.\n"
+ },
+ "mmlu": {
+  "added_date": "2025-10-27",
+  "id": "mmlu",
+  "title": "MMLU",
+  "evaluator": "model-developer",
+  "domains": [
+   "World knowledge"
+  ],
+  "slug": "mmlu",
+  "homepage_link": "https://crfm.stanford.edu/helm/lite/latest",
+  "short_description": "A multi-task exam-style benchmark covering dozens of academic and professional subjects to test breadth of knowledge and problem solving.\n"
+ },
+ "forecastbench": {
+  "added_date": "2026-06-22",
+  "id": "forecastbench",
+  "title": "ForecastBench",
+  "evaluator": "benchmark-creator",
+  "category": "Miscellaneous",
+  "non_percentage_score": true,
+  "domains": [
+   "Long context"
+  ],
+  "slug": "forecastbench",
+  "homepage_link": "https://www.forecastbench.org/leaderboards/",
+  "short_description": "A dynamic, continuously updated benchmark of AI forecasting ability on real-world future events, with direct comparison to human superforecasters and the general public.\n"
+ }
+}

@@ -38,7 +38,7 @@ Each question is grounded in prior work; see [literature-review.md](literature-r
 - Chance and ceiling are stored per benchmark in `config/benchmarks.yaml`, fixed before the analysis. Missing ceiling → 100; missing chance → 0.
 - This follows the logit practice of Ruan et al. ([2405.10938](https://arxiv.org/abs/2405.10938)) and [arXiv 2606.24020](https://arxiv.org/abs/2606.24020).
 
-**Categories** for H2 are assigned in `config/benchmarks.yaml` from benchmark descriptions, before any correlations are computed.
+**Categories** for H2 are assigned in `config/benchmarks.yaml` before any correlations are computed, by the rule in Amendment 1 (§7).
 
 **Statistical defaults.**
 - Seed 20261208.
@@ -120,3 +120,18 @@ These are reported but not tested:
 - **Circularity.** Popularity signal S2 (coverage) depends on which sources we ingest, and H4's core set depends on popularity.
 - **Entity resolution.** Matching errors would add noise. They are mitigated by reviewed aliases, collision detection and conflict flags (`docs/entity-resolution.md`).
 - **Time confound.** Newer models are better on everything, so correlations are inflated. This is addressed by the H2 sensitivity check.
+
+## 7. Amendments
+
+### Amendment 1 (2026-12-08): category rule, before any analysis
+
+No correlation, factor or ranking analysis had been run when this amendment was written. At that point the only data in the repository was the Epoch AI fetch, and it had been used solely for parsing spot-checks (`reports/progress.md`).
+
+- **What changes.** §2 said categories would be assigned "from benchmark descriptions". The rule is now mechanical and external: a benchmark's category is the **first domain Epoch AI lists for it** in its benchmark registry (`domains` in [epoch.ai/data/benchmarks.json](https://epoch.ai/data/benchmarks.json), retrieved 2026-12-08), slugified. Epoch uses 13 domains: agent, software engineering, multimodal, games, science, long context, mathematics, conceptual reasoning, world knowledge, language understanding, computer use, writing & creativity, other.
+- **Additions** for benchmarks that Epoch's vocabulary does not cover:
+  - `human-preference`: general-purpose pairwise-vote arenas. Domain-specific arenas keep their domain.
+  - `factuality`: hallucination and faithfulness leaderboards.
+  - `composite-index`: ECI and the AA indices, excluded from all analyses as before.
+- **Overrides.** The only hand override at the time of writing is ECI → `composite-index`. Every later override is recorded in `config/benchmarks.yaml` (`notes`) and listed in the technical report.
+- **Why.** A rule set by a third party, applied before results exist, removes the freedom to choose categories that favour H2. The previous wording left that freedom open, as did the "13 categories" placeholder in `plan.md`.
+- **Implementation.** `llmbench/catalog.py` (`CATEGORIES`, `auto_entries`), with tests in `tests/test_catalog.py`.

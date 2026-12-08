@@ -1,0 +1,24 @@
+{
+  "epoch": {
+    "as_of": "2026-12-08",
+    "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
+    "cadence": "daily",
+    "data_url": "https://epoch.ai/data/benchmark_data.zip",
+    "default_run_by": "third_party",
+    "error": null,
+    "homepage": "https://epoch.ai/benchmarks",
+    "id": "epoch",
+    "last_attempt": "2026-12-08T22:45:11Z",
+    "last_success": "2026-12-08T22:45:11Z",
+    "license": "CC-BY-4.0",
+    "n_benchmarks": 84,
+    "n_models": 1311,
+    "name": "Epoch AI Benchmarking Hub",
+    "redistribute": true,
+    "requires_env": [],
+    "rows": 7447,
+    "status": "ok",
+    "terms_url": "https://epoch.ai/benchmarks/use-this-data",
+    "tier": "A"
+  }
+}
