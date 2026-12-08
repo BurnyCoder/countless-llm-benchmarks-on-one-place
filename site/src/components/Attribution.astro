@@ -1,0 +1,22 @@
+---
+// Attribution lines for the sources whose data a page shows (licence terms require them, e.g. CC BY 4.0).
+// The text comes from each adapter's attribution template (src/llmbench/sources/*.py), filled with its as-of date.
+import type { Source } from '../lib/data';
+
+interface Props {
+  sources: Source[];
+}
+const { sources } = Astro.props;
+---
+
+{
+  sources.length > 0 && (
+    <ul class="small muted">
+      {sources.map((s) => (
+        <li>
+          {s.attribution} · licence <a href={s.terms_url}>{s.license}</a>
+        </li>
+      ))}
+    </ul>
+  )
+}

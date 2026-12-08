@@ -1,0 +1,62 @@
+---
+// Page shell: header navigation, main slot, footer with data attribution for every source.
+// Global context: all internal links go through url() so the site works under the GitHub Pages /<repo>/ base.
+import '../styles/global.css';
+import Attribution from '../components/Attribution.astro';
+import { sources, summary, url } from '../lib/data';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'LLM benchmark scores from many leaderboards in one place, with per-score provenance.' } =
+  Astro.props;
+const here = Astro.url.pathname;
+const nav = [
+  ['/matrix/', 'Matrix'],
+  ['/benchmarks/', 'Benchmarks'],
+  ['/models/', 'Models'],
+  ['/sources/', 'Sources'],
+  ['/about/', 'About'],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · Countless LLM Benchmarks</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url('/')}>Countless LLM Benchmarks</a>
+        <nav class="site-nav" aria-label="Main">
+          {
+            nav.map(([path, label]) => (
+              <a href={url(path)} aria-current={here.startsWith(url(path)) ? 'page' : undefined}>
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Data as of {summary.as_of}. Scores are copied from the sources below; follow each score's provenance to the original.</p>
+        <Attribution sources={sources} />
+        <p>
+          Code: MIT. Catalog and analysis: CC BY 4.0.
+          <a href="https://github.com/BurnyCoder/countless-llm-benchmarks-on-one-place">Source on GitHub</a> ·
+          <a href={url('/about/#takedown')}>Corrections and takedown</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

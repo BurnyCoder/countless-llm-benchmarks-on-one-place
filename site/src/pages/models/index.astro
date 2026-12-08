@@ -1,0 +1,64 @@
+---
+// Model index: every canonical model with its coverage; a small client-side filter narrows the list.
+import Base from '../../layouts/Base.astro';
+import { modelUrl, models, summary, url } from '../../lib/data';
+
+const rows = [...models]
+  .filter((m) => m.n_benchmarks > 0)
+  .sort((a, b) => (b.release_date ?? '').localeCompare(a.release_date ?? '') || a.name.localeCompare(b.name));
+---
+
+<Base title="Models" description="Every model with benchmark scores, newest first.">
+  <h1>Models</h1>
+  <p class="lede">
+    {summary.n_models} models with at least one score, newest first. A model here is a canonical entry that groups the
+    names different leaderboards use for it (<a href={url('/about/#models')}>how names are matched</a>).
+  </p>
+  <div class="controls">
+    <label>Filter <input type="search" id="model-filter" placeholder="name or organization" /></label>
+    <span id="model-count" class="small muted" aria-live="polite"></span>
+  </div>
+  <div class="table-scroll">
+    <table class="data" id="model-table">
+      <thead>
+        <tr>
+          <th>Model</th><th>Organization</th><th>Released</th><th>Weights</th>
+          <th class="num">Benchmarks</th><th class="num">Independent</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((m) => (
+            <tr data-q={`${m.name} ${m.org_name ?? ''} ${m.known_names ?? ''}`.toLowerCase()}>
+              <td><a href={modelUrl(m.model_id)}>{m.name}</a></td>
+              <td>{m.org_name}</td>
+              <td>{m.release_date}</td>
+              <td>{m.open_weights === true ? 'open' : m.open_weights === false ? 'closed' : ''}</td>
+              <td class="num">{m.n_benchmarks}</td>
+              <td class="num">{m.n_independent}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</Base>
+
+<script>
+  // Filter rows by a substring of name, organization or any known alias (no network, no framework).
+  const input = document.getElementById('model-filter') as HTMLInputElement;
+  const count = document.getElementById('model-count')!;
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#model-table tbody tr')];
+  const apply = () => {
+    const q = input.value.trim().toLowerCase();
+    let n = 0;
+    for (const r of rows) {
+      const show = !q || (r.dataset.q ?? '').includes(q);
+      r.hidden = !show;
+      n += Number(show);
+    }
+    count.textContent = `${n} of ${rows.length} models`;
+  };
+  input.addEventListener('input', apply);
+  apply();
+</script>

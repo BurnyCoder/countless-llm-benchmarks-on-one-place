@@ -1,0 +1,75 @@
+---
+// Home page: what the site is, generated headline counts, entry points into the matrix, catalog and models.
+import Base from '../layouts/Base.astro';
+import { benchmarks, benchmarkUrl, categoryLabel, modelUrl, models, sources, summary, url } from '../lib/data';
+
+const recent = [...models]
+  .filter((m) => m.release_date && m.n_benchmarks >= 3)
+  .sort((a, b) => b.release_date!.localeCompare(a.release_date!))
+  .slice(0, 10);
+const covered = benchmarks
+  .filter((b) => b.category !== 'composite-index') // Composite indices are aggregates, not benchmarks.
+  .sort((a, b) => b.n_models - a.n_models)
+  .slice(0, 10);
+const cats = Object.entries(summary.categories).sort((a, b) => categoryLabel(a[0]).localeCompare(categoryLabel(b[0])));
+const tiles = [
+  [summary.n_models, 'models'],
+  [
+    summary.n_benchmarks,
+    summary.categories['composite-index']
+      ? `benchmarks (incl. ${summary.categories['composite-index']} composite index)`
+      : 'benchmarks',
+  ],
+  [summary.n_scores, 'score reports'],
+  [summary.n_cells, 'model × benchmark scores'],
+  [summary.n_sources, summary.n_sources === 1 ? 'data source' : 'data sources'],
+] as const;
+---
+
+<Base title="Home">
+  <h1>Countless LLM Benchmarks on One Place</h1>
+  <p class="lede">
+    Language models are compared on dozens of benchmarks, published on many separate leaderboards. This site copies
+    their scores into one table: every model against every benchmark, with a page per benchmark explaining what it
+    measures. Each score keeps its provenance: who ran it, with which settings, when, and under which licence.
+  </p>
+  <div class="tiles">
+    {tiles.map(([n, label]) => <div class="tile"><div class="num">{n.toLocaleString('en-US')}</div><div class="lbl">{label}</div></div>)}
+  </div>
+  <p>
+    <a href={url('/matrix/')}><strong>Open the score matrix →</strong></a> ·
+    <a href={url('/benchmarks/')}>Browse benchmarks</a> · <a href={url('/models/')}>Browse models</a> ·
+    <a href={url('/about/')}>How it works</a>
+  </p>
+  <p class="small muted">
+    Scores are reported numbers, not re-run by this project. {summary.n_self_report_only_cells.toLocaleString('en-US')} of
+    the {summary.n_cells.toLocaleString('en-US')} headline scores were not run independently (self-reported by the model
+    developer, or the evaluator is unknown); they are marked in italics everywhere. Data as of {summary.as_of}.
+  </p>
+
+  <h2>Categories</h2>
+  <p class="small">
+    {cats.map(([slug, n], i) => <>{i > 0 && ' · '}<a href={`${url('/benchmarks/')}#${slug}`}>{categoryLabel(slug)}</a> ({n})</>)}
+  </p>
+
+  <div class="tiles" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); align-items: start">
+    <section class="card">
+      <h2 style="margin-top:0">Recently released models</h2>
+      <ul>
+        {recent.map((m) => <li><a href={modelUrl(m.model_id)}>{m.name}</a> <span class="muted small">{m.org_name} · {m.release_date} · {m.n_benchmarks} benchmarks</span></li>)}
+      </ul>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0">Benchmarks with the most models</h2>
+      <ul>
+        {covered.map((b) => <li><a href={benchmarkUrl(b.id)}>{b.name}</a> <span class="muted small">{categoryLabel(b.category)} · {b.n_models} models</span></li>)}
+      </ul>
+    </section>
+  </div>
+
+  <h2>Sources</h2>
+  <ul>
+    {sources.map((s) => <li><a href={s.homepage}>{s.name}</a> <span class="muted small">· {s.status} · data as of {s.as_of} · {s.license}</span></li>)}
+  </ul>
+  <p class="small"><a href={url('/sources/')}>Source status and licences →</a></p>
+</Base>

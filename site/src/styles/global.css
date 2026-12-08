@@ -1,0 +1,168 @@
+/* Site-wide styles.
+ *
+ * Global context: colours follow the dataviz skill's validated reference palette (single-hue blue sequential ramp
+ * for magnitude, categorical slot 1 for the one highlighted series, recessive grey chrome) with selected dark-mode
+ * steps rather than an automatic inversion. Matrix cells are binned into 7 classes of the within-benchmark
+ * percentile; missing cells stay blank (never coloured as zero).
+ */
+
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.1);
+  --link: #1b64be;
+  --series-1: #257de0; /* Highlighted series (frontier, model dots). */
+  --muted-mark: #c2c2c2; /* De-emphasised marks (all non-frontier models). */
+  --warn-bg: #fff4d6;
+  --warn-ink: #6b4a00;
+  --bad-bg: #fde4e4;
+  --bad-ink: #8a1f1f;
+  --ok-bg: #e2f5e5;
+  --ok-ink: #006c10;
+  /* Sequential ramp, low -> high percentile (reference blue steps 100..700). */
+  --q0: #cce3fd;
+  --q1: #9dc8f7;
+  --q2: #6aabf1;
+  --q3: #338ced;
+  --q4: #2370cd;
+  --q5: #1757ac;
+  --q6: #0e3d7e;
+  --q-ink-light: #191919; /* Text on the light steps (q0-q3). */
+  --q-ink-dark: #ffffff; /* Text on the dark steps (q4-q6). */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255, 255, 255, 0.1);
+    --link: #84b9f3;
+    --series-1: #338ced;
+    --muted-mark: #5a5a5a;
+    --warn-bg: #3a2f10;
+    --warn-ink: #f5d48a;
+    --bad-bg: #3d1a1a;
+    --bad-ink: #f3a5a5;
+    --ok-bg: #12301a;
+    --ok-ink: #53c556;
+    /* Dark surface: low values sit near the surface (dark), high values are bright. */
+    --q0: #0e3d7e;
+    --q1: #0f4a96;
+    --q2: #1b64be;
+    --q3: #257de0;
+    --q4: #519ced;
+    --q5: #84b9f3;
+    --q6: #b6d5f8;
+    --q-ink-light: #ffffff; /* Text on q0-q2 in dark mode. */
+    --q-ink-dark: #0b0b0b; /* Text on q3-q6 in dark mode. */
+  }
+}
+
+* { box-sizing: border-box; }
+html { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--page); color: var(--text-primary); }
+body { margin: 0; line-height: 1.5; }
+a { color: var(--link); }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: 1.9rem; margin: 0.2em 0 0.4em; }
+h2 { font-size: 1.35rem; margin-top: 2rem; }
+code { font-size: 0.92em; }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 1.25rem; }
+.site-header { background: var(--surface-1); border-bottom: 1px solid var(--border); }
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; padding-top: 0.7rem; padding-bottom: 0.7rem; }
+.brand { font-weight: 700; color: var(--text-primary); text-decoration: none; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
+.site-nav a { color: var(--text-secondary); text-decoration: none; }
+.site-nav a[aria-current='page'], .site-nav a:hover { color: var(--text-primary); text-decoration: underline; }
+main.wrap { padding-top: 1.25rem; padding-bottom: 3rem; }
+.site-footer { border-top: 1px solid var(--border); color: var(--text-secondary); font-size: 0.88rem; padding: 1.25rem 0 2rem; }
+
+.lede { font-size: 1.08rem; max-width: 72ch; }
+.muted { color: var(--text-secondary); }
+.small { font-size: 0.88rem; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; }
+
+/* Stat tiles: proportional figures (dataviz: tabular-nums only for aligned columns). */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.75rem; margin: 1.25rem 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; }
+.tile .num { font-size: 1.9rem; font-weight: 650; }
+.tile .lbl { color: var(--text-secondary); font-size: 0.9rem; }
+
+/* Data tables. */
+table.data { border-collapse: collapse; width: 100%; background: var(--surface-1); font-size: 0.92rem; }
+table.data th, table.data td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--grid); text-align: left; vertical-align: top; }
+table.data th { color: var(--text-secondary); font-weight: 600; position: sticky; top: 0; background: var(--surface-1); }
+table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
+
+/* Badges: text label always present, colour only reinforces it. */
+.badge { display: inline-block; font-size: 0.75rem; line-height: 1.4; padding: 0 0.45em; border-radius: 4px; border: 1px solid var(--border); color: var(--text-secondary); white-space: nowrap; }
+.badge.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+.badge.bad { background: var(--bad-bg); color: var(--bad-ink); border-color: transparent; }
+.badge.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+.not-indep { font-style: italic; } /* Self-reported / unknown evaluator: italic + asterisk. */
+.not-indep::after { content: '*'; }
+
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; margin: 1rem 0; }
+dl.facts dt { color: var(--text-secondary); }
+dl.facts dd { margin: 0; }
+
+/* Controls row (one filter row above everything it scopes). */
+.controls { display: flex; flex-wrap: wrap; gap: 0.6rem 1.2rem; align-items: center; margin: 0.75rem 0; }
+.controls label { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; }
+.controls input[type='search'], .controls select, .controls input[type='number'] {
+  font: inherit; padding: 0.25rem 0.4rem; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: var(--text-primary);
+}
+.controls input[type='number'] { width: 4.5em; }
+
+/* Matrix colour classes (within-benchmark percentile in 7 bins). */
+.mx { display: block; width: 100%; height: 100%; padding: 2px 4px; text-align: right; font-variant-numeric: tabular-nums; font-size: 0.8rem; }
+.q0 { background: var(--q0); color: var(--q-ink-light); }
+.q1 { background: var(--q1); color: var(--q-ink-light); }
+.q2 { background: var(--q2); color: var(--q-ink-light); }
+.q3 { background: var(--q3); color: var(--q-ink-light); }
+.q4 { background: var(--q4); color: var(--q-ink-dark); }
+.q5 { background: var(--q5); color: var(--q-ink-dark); }
+.q6 { background: var(--q6); color: var(--q-ink-dark); }
+@media (prefers-color-scheme: dark) {
+  .q3 { color: var(--q-ink-dark); }
+}
+.mx.conflict { box-shadow: inset 0 0 0 2px var(--bad-ink); }
+
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; font-size: 0.85rem; color: var(--text-secondary); }
+.ramp { display: inline-flex; align-items: center; gap: 2px; }
+.ramp span { width: 22px; height: 12px; border-radius: 2px; }
+.key-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 0.3em; vertical-align: -1px; }
+
+.chart { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; overflow-x: auto; }
+.chart figcaption { color: var(--text-secondary); font-size: 0.85rem; margin-top: 0.4rem; }
+
+dialog.prov { max-width: min(1100px, 95vw); border: 1px solid var(--border); border-radius: 10px; background: var(--surface-1); color: var(--text-primary); padding: 1rem 1.25rem; }
+dialog.prov::backdrop { background: rgba(0, 0, 0, 0.35); }
+dialog.prov header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+button { font: inherit; cursor: pointer; padding: 0.25rem 0.7rem; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface-1); color: var(--text-primary); }
+
+/* Tabulator theme overrides (tabulator_simple base) so the grid follows the site surfaces in light and dark mode. */
+.tabulator { background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; }
+.tabulator .tabulator-tableholder, .tabulator-row, .tabulator-row.tabulator-row-even, .tabulator-row .tabulator-frozen {
+  background: var(--surface-1); color: var(--text-primary);
+}
+.tabulator .tabulator-header, .tabulator .tabulator-header .tabulator-col { background: var(--surface-1); color: var(--text-secondary); border-color: var(--grid); }
+.tabulator-row .tabulator-cell { border-color: var(--grid); }
+.tabulator-row.tabulator-selectable:hover, .tabulator-row:hover { background: var(--page); }
+.tabulator .tabulator-cell.mx-col { padding: 0; cursor: pointer; }
+.tabulator-popup-container.tabulator-tooltip, .tabulator-tooltip {
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px;
+  padding: 0.4rem 0.6rem; font-size: 0.82rem; min-width: 260px; max-width: 360px; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}

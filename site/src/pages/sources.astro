@@ -1,0 +1,73 @@
+---
+// Source health and licensing: one row per adapter, generated from data/status/sources.json via the build JSON.
+import Base from '../layouts/Base.astro';
+import { sources, summary } from '../lib/data';
+
+const DAY_MS = 86_400_000;
+const builtAt = Date.now(); // Staleness is judged when the site is built (daily refresh), against the configured limit.
+const rows = sources.map((s) => {
+  const age = s.last_success ? (builtAt - Date.parse(s.last_success)) / DAY_MS : null;
+  const stale = age === null || age > summary.method.stale_days;
+  return { ...s, age, stale };
+});
+const methods = Object.entries(summary.resolution_methods).sort((a, b) => b[1] - a[1]);
+const resolved = methods.reduce((n, [, k]) => n + k, 0);
+---
+
+<Base title="Sources" description="Where the scores come from, their licences and refresh status.">
+  <h1>Sources</h1>
+  <p class="lede">
+    Each source is fetched by its own adapter. If a fetch fails or its data fails the quality checks, the last good copy
+    is kept and the source is marked below. A source is <em>stale</em> when it has not refreshed successfully for more
+    than {summary.method.stale_days} days.
+  </p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Source</th><th>Status</th><th>Data as of</th><th>Last success</th><th class="num">Rows</th>
+          <th class="num">Models</th><th class="num">Benchmarks</th><th>Licence</th><th>Refresh</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          rows.map((s) => (
+            <tr>
+              <td><a href={s.homepage}>{s.name}</a></td>
+              <td>
+                <span class={`badge ${s.status === 'ok' && !s.stale ? 'ok' : s.status === 'ok' ? 'warn' : 'bad'}`}>
+                  {s.status}{s.stale ? ', stale' : ''}
+                </span>
+                {s.error && <div class="small muted">{s.error}</div>}
+              </td>
+              <td>{s.as_of}</td>
+              <td>{s.last_success}</td>
+              <td class="num">{s.rows?.toLocaleString('en-US')}</td>
+              <td class="num">{s.n_models}</td>
+              <td class="num">{s.n_benchmarks}</td>
+              <td><a href={s.terms_url}>{s.license}</a>{!s.redistribute && <div class="small muted">shown here, not redistributed in the dataset</div>}</td>
+              <td>{s.cadence}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted">
+    "Models" counts the distinct model names in the source; the site groups them into {summary.n_models} canonical models.
+  </p>
+
+  <h2>Attribution</h2>
+  <ul>{rows.map((s) => <li>{s.attribution}</li>)}</ul>
+  <p class="small muted">
+    Scores that a source compiled from other leaderboards keep those leaderboards' terms; each score's licence and
+    original link are listed in its provenance (click a matrix cell).
+  </p>
+
+  <h2>Model name matching</h2>
+  <p>
+    {resolved.toLocaleString('en-US')} distinct (source, model name) pairs were matched to canonical models;
+    {summary.n_unresolved_names} could not be matched unambiguously and are left out of the matrix.
+  </p>
+  <ul class="small">{methods.map(([m, n]) => <li><code>{m}</code>: {n.toLocaleString('en-US')}</li>)}</ul>
+</Base>

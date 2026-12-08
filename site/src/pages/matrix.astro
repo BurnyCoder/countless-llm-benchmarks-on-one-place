@@ -1,0 +1,67 @@
+---
+// Models x benchmarks matrix: one headline score per cell, coloured by within-benchmark percentile.
+// The grid itself is rendered in the browser (src/scripts/matrix.ts) from public/data/matrix.json; clicking a cell
+// lazy-loads public/data/provenance/<benchmark>.json and lists every report behind that cell.
+import Base from '../layouts/Base.astro';
+import { summary, url } from '../lib/data';
+
+const categories = Object.entries(summary.categories)
+  .map(([slug, n]) => ({ slug, n, label: summary.category_labels[slug] ?? slug }))
+  .sort((a, b) => a.label.localeCompare(b.label));
+---
+
+<Base title="Matrix" description="Every model against every benchmark, one headline score per cell.">
+  <h1>Score matrix</h1>
+  <p class="lede">
+    Rows are models, columns are benchmarks; each cell is one <a href={url('/about/#headline')}>headline score</a>.
+    Colour shows where the score falls among all models scored on that benchmark (its percentile), so columns with
+    different units can be compared at a glance. Click a cell to see every report behind it.
+  </p>
+
+  <div id="matrix-app" data-matrix={url('/data/matrix.json')} data-prov={url('/data/provenance/')} data-models={url('/models/')} data-benchmarks={url('/benchmarks/')}>
+    <div class="controls" role="group" aria-label="Matrix filters">
+      <label>Model <input type="search" id="f-search" placeholder="name or org" /></label>
+      <label>
+        Category
+        <select id="f-category">
+          <option value="">All categories</option>
+          {categories.map((c) => <option value={c.slug}>{c.label} ({c.n})</option>)}
+        </select>
+      </label>
+      <label>Min. benchmarks per model <input type="number" id="f-min" min="1" value="5" /></label>
+      <label><input type="checkbox" id="f-all-bench" /> All benchmarks (default: the 40 with most models)</label>
+      <label><input type="checkbox" id="f-indep" /> Independent runs only</label>
+      <label><input type="checkbox" id="f-pct" /> Show percentiles instead of scores</label>
+    </div>
+    <div class="legend" aria-label="Colour legend">
+      <span>Percentile within benchmark:</span>
+      <span>0</span>
+      <span class="ramp" aria-hidden="true">
+        <span class="q0"></span><span class="q1"></span><span class="q2"></span><span class="q3"></span><span
+          class="q4"></span><span class="q5"></span><span class="q6"></span>
+      </span>
+      <span>100</span>
+      <span>· blank = no score</span>
+      <span>· <span class="not-indep">italic</span> = not independently run (self-reported or evaluator unknown)</span>
+      <span>· red outline = independent reports of one configuration disagree by &gt; {summary.method.conflict_pp} points</span>
+    </div>
+    <p id="matrix-status" class="small muted" aria-live="polite">Loading matrix…</p>
+    <div id="matrix"></div>
+  </div>
+
+  <dialog class="prov" id="prov">
+    <header>
+      <h2 id="prov-title" style="margin:0">Provenance</h2>
+      <button id="prov-close" type="button">Close</button>
+    </header>
+    <p class="small muted">
+      Every report for this model and benchmark. The headline row is the one the matrix shows (rule on the About page).
+    </p>
+    <div class="table-scroll" id="prov-body"></div>
+  </dialog>
+</Base>
+
+<script>
+  import { initMatrix } from '../scripts/matrix';
+  initMatrix();
+</script>

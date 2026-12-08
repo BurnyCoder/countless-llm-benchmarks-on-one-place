@@ -1,0 +1,94 @@
+---
+// One page per canonical model: identity, known names, percentile profile across categories and every headline score.
+import Base from '../../../layouts/Base.astro';
+import Attribution from '../../../components/Attribution.astro';
+import { benchmarkUrl, categoryLabel, fmt, models, RUN_BY_LABEL, sourcesFor, summary, url } from '../../../lib/data';
+import type { Model } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return models.map((m) => ({ params: { org: m.org_slug, model: m.slug }, props: { m } }));
+}
+
+const { m } = Astro.props as { m: Model };
+const cells = [...m.cells].sort(
+  (a, b) => categoryLabel(a.category).localeCompare(categoryLabel(b.category)) || b.pct_within - a.pct_within,
+);
+const pctJson = JSON.stringify(
+  cells.map((c) => ({
+    c: categoryLabel(c.category).replace(/ \(.*\)$/, ''), // Short axis label: drop the parenthetical note.
+    p: c.pct_within,
+    b: c.benchmark_name ?? c.benchmark_id,
+    s: `${fmt(c.value, c.unit)}${c.unit === 'percent' ? '%' : ''}`,
+  })),
+).replace(/</g, '\\u003c');
+const names = (m.known_names ?? '').split('|').filter(Boolean);
+---
+
+<Base title={m.name} description={`${m.name} (${m.org_name ?? m.org}): scores on ${m.n_benchmarks} benchmarks.`}>
+  <p class="small muted"><a href={url('/models/')}>Models</a> · {m.org_name ?? m.org}</p>
+  <h1>{m.name}</h1>
+  <dl class="facts">
+    <dt>Organization</dt><dd>{m.org_name ?? m.org}</dd>
+    {m.release_date && <><dt>Released</dt><dd>{m.release_date}</dd></>}
+    {m.open_weights !== null && <><dt>Weights</dt><dd>{m.open_weights ? 'open' : 'closed (API or none)'}</dd></>}
+    <dt>Benchmarks scored</dt><dd>{m.n_benchmarks} ({m.n_independent} independently run)</dd>
+    <dt>Canonical id</dt><dd><code>{m.model_id}</code></dd>
+    {names.length > 0 && <><dt>Names in sources</dt><dd class="small">{names.join(', ')}</dd></>}
+  </dl>
+
+  {
+    cells.length > 0 && (
+      <figure class="chart">
+        <div id="percentiles" />
+        <figcaption>
+          Each dot is one benchmark: where this model's headline score ranks among all models scored on it
+          (100 = best). Percentiles depend on which other models a benchmark covers, so compare within a benchmark,
+          not across. Exact values are in the table below.
+        </figcaption>
+      </figure>
+    )
+  }
+  <script type="application/json" id="percentile-data" set:html={pctJson} />
+
+  <h2>Scores</h2>
+  <p class="small muted">
+    <span class="not-indep">Italic</span> = not independently run (self-reported or evaluator unknown).
+  </p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Category</th><th>Benchmark</th><th class="num">Score</th><th class="num">± SE</th><th class="num">Pctl</th>
+          <th>Run by</th><th>Effort</th><th>Scaffold</th><th>Eval date</th><th class="num">Reports</th><th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          cells.map((c) => (
+            <tr>
+              <td>{categoryLabel(c.category)}</td>
+              <td><a href={benchmarkUrl(c.benchmark_id)} class={c.self_report_only ? 'not-indep' : undefined}>{c.benchmark_name ?? c.benchmark_id}</a></td>
+              <td class="num">{fmt(c.value, c.unit)}{c.unit === 'percent' ? '%' : ''}</td>
+              <td class="num">{fmt(c.stderr, c.unit)}</td>
+              <td class="num">{c.pct_within.toFixed(0)}</td>
+              <td>{RUN_BY_LABEL[c.run_by] ?? c.run_by}</td>
+              <td>{c.reasoning_effort}</td>
+              <td>{c.scaffold}</td>
+              <td>{c.eval_date}</td>
+              <td class="num">{c.n_reports}</td>
+              <td>{c.conflict && <span class="badge bad" title={`Independent reports differ by more than ${summary.method.conflict_pp} points`}>conflict</span>}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Data sources</h2>
+  <Attribution sources={sourcesFor(cells.map((c) => c.source_id))} />
+</Base>
+
+<script>
+  import { drawPercentiles } from '../../../scripts/charts';
+  drawPercentiles();
+</script>

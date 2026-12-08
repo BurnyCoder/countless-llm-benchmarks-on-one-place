@@ -1,0 +1,60 @@
+---
+// Benchmark catalog: every benchmark with at least one score, grouped by category.
+import Base from '../../layouts/Base.astro';
+import { benchmarks, benchmarkUrl, categoryLabel, fmt, modelById, modelUrl, summary } from '../../lib/data';
+
+const scored = benchmarks.filter((b) => b.n_models > 0);
+const groups = [...new Set(scored.map((b) => b.category))]
+  .map((slug) => ({
+    slug,
+    label: categoryLabel(slug),
+    items: scored.filter((b) => b.category === slug).sort((a, b) => b.n_models - a.n_models || a.name.localeCompare(b.name)),
+  }))
+  .sort((a, b) => a.label.localeCompare(b.label));
+---
+
+<Base title="Benchmarks" description="Catalog of LLM benchmarks with their best scores and coverage.">
+  <h1>Benchmarks</h1>
+  <p class="lede">
+    {summary.n_benchmarks} benchmarks with scores, in {groups.length} categories. Each links to a page with its
+    description, chance level and ceiling, the frontier over time and the full leaderboard.
+  </p>
+  <nav class="small" aria-label="Categories">
+    {groups.map((g, i) => <>{i > 0 && ' · '}<a href={`#${g.slug}`}>{g.label}</a> ({g.items.length})</>)}
+  </nav>
+  {
+    groups.map((g) => (
+      <section id={g.slug}>
+        <h2>{g.label}</h2>
+        <div class="table-scroll">
+          <table class="data">
+            <thead>
+              <tr>
+                <th>Benchmark</th><th>Metric</th><th class="num">Models</th><th class="num">Best</th><th>Best model</th>
+                <th class="num">Chance</th><th class="num">Ceiling</th><th>Latest eval</th>
+              </tr>
+            </thead>
+            <tbody>
+              {g.items.map((b) => (
+                <tr>
+                  <td>
+                    <a href={benchmarkUrl(b.id)}>{b.name}</a>
+                    {b.superseded_by && <span class="badge">superseded</span>}
+                    {b.category === 'composite-index' && <span class="badge">composite index</span>}
+                  </td>
+                  <td>{b.unit}, {b.higher_is_better ? 'higher' : 'lower'} better</td>
+                  <td class="num">{b.n_models}</td>
+                  <td class="num">{fmt(b.frontier_value, b.unit)}</td>
+                  <td>{b.frontier_model && <a href={modelUrl(b.frontier_model)}>{modelById.get(b.frontier_model)?.name ?? b.frontier_model}</a>}</td>
+                  <td class="num">{fmt(b.chance, b.unit)}</td>
+                  <td class="num">{fmt(b.ceiling, b.unit)}</td>
+                  <td>{b.last_eval_date}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    ))
+  }
+</Base>
