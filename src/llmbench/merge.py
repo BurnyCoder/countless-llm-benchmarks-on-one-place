@@ -1,0 +1,326 @@
+"""Merge resolved score rows into the models x benchmarks matrix and the model/benchmark tables.
+
+Global context:
+    After resolution every score row has a model_id and a benchmark_id, but one (model, benchmark) pair can
+    have many rows: several sources, efforts, scaffolds, dates. The site's matrix shows one *headline* score
+    per pair and keeps the others one click away (provenance), so the rule choosing the headline must be
+    fixed in advance and must not look at the score itself (plan "Core schema", cells).
+
+Local explanation:
+    Headline rule, in order: independent run (maintainer / third party) over self-reported or unknown;
+    highest reasoning effort (EFFORT_RANK, thinking budget breaks ties within "thinking"); latest eval date;
+    latest source snapshot; smallest score_id (determinism). Picking the *highest score* instead would bias
+    every cell upward (max of noisy measurements), so it is deliberately not used.
+    Flags: self_report_only (no independent row), conflict (independent rows with the headline's effort and
+    scaffold differ by more than conflict_pp percentage points). Derived: pct_within (percentile of the
+    value among the benchmark's headline cells, direction-aware) and headroom_frac
+    ((ceiling - value) / (ceiling - chance), percent benchmarks with known chance and ceiling only).
+"""
+
+from __future__ import annotations
+
+import logging
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from llmbench.catalog import Benchmark, alias_index
+from llmbench.fileio import write_csv, write_json
+from llmbench.naming import parse_model_name
+from llmbench.resolve import Resolution
+from llmbench.schema import INDEPENDENT_RUN_BY, SCORE_COLUMNS, read_scores
+
+log = logging.getLogger(__name__)
+
+# Higher = more reasoning. "thinking" (extended thinking with an unstated or token-budgeted level) sits between
+# medium and high; "unknown"/missing rank lowest so an explicitly stated configuration is preferred.
+EFFORT_RANK: dict[str, float] = {
+    "none": 0,
+    "minimal": 1,
+    "low": 2,
+    "medium": 3,
+    "thinking": 3.5,
+    "high": 4,
+    "xhigh": 5,
+    "max": 6,
+}
+CELL_COLUMNS = [
+    "model_id",
+    "benchmark_id",
+    "value",
+    "unit",
+    "stderr",
+    "ci_low",
+    "ci_high",
+    "score_id",
+    "source_id",
+    "run_by",
+    "reasoning_effort",
+    "scaffold",
+    "eval_date",
+    "n_reports",
+    "n_sources",
+    "self_report_only",
+    "conflict",
+    "pct_within",
+    "headroom_frac",
+]
+BENCHMARK_TABLE_COLUMNS = [
+    "id",
+    "name",
+    "category",
+    "curated",
+    "description",
+    "page_url",
+    "homepage",
+    "paper",
+    "creator",
+    "domains",
+    "unit",
+    "higher_is_better",
+    "chance",
+    "ceiling",
+    "release_date",
+    "superseded_by",
+    "in_composite",
+    "frozen",
+    "notes",
+    "sources",
+    "n_models",
+    "n_scores",
+    "frontier_value",
+    "frontier_model",
+    "last_eval_date",
+]
+
+
+def attach_ids(scores: pd.DataFrame, resolution: pd.DataFrame, aliases: dict[tuple[str, str], str]) -> pd.DataFrame:
+    """Add model_id (resolution table) and benchmark_id (exact catalog aliases); drop rows without either."""
+    df = scores.merge(resolution[["source_id", "raw_model", "model_id"]], on=["source_id", "raw_model"], how="left")
+    df["benchmark_id"] = [aliases.get(k) for k in zip(df["source_id"], df["raw_benchmark"], strict=True)]
+    missing_model, missing_bench = df["model_id"].isna(), df["benchmark_id"].isna()
+    if missing_model.any() or missing_bench.any():
+        log.warning(
+            "merge: dropped %d rows without model id, %d without benchmark id (unmapped: %s)",
+            missing_model.sum(),
+            missing_bench.sum(),
+            sorted(set(df.loc[missing_bench, "raw_benchmark"]))[:10],
+        )
+    return df[~missing_model & ~missing_bench].reset_index(drop=True)
+
+
+def _rank_keys(df: pd.DataFrame) -> pd.DataFrame:
+    """Columns the headline rule sorts on (all descending except score_id)."""
+    budgets = {r: parse_model_name(r).budget or 0 for r in df["raw_model"].unique()}
+    return pd.DataFrame(
+        {
+            "_indep": df["run_by"].isin(INDEPENDENT_RUN_BY).astype(int),
+            "_effort": df["reasoning_effort"].map(EFFORT_RANK).fillna(-1.0),
+            "_budget": df["raw_model"].map(budgets),
+            "_plain": df["scaffold"].isna().astype(int),  # Unmodified model (no scaffold/variant) wins ties.
+            "_date": df["eval_date"].fillna("").astype(str),  # "" sorts first ascending -> last descending.
+            "_asof": df["source_as_of"].fillna("").astype(str),
+        },
+        index=df.index,
+    )
+
+
+def headline_cells(scores: pd.DataFrame, benchmarks: pd.DataFrame, conflict_pp: float) -> pd.DataFrame:
+    """One row per (model_id, benchmark_id) chosen by the headline rule, with flags and derived columns."""
+    df = pd.concat([scores, _rank_keys(scores)], axis=1)
+    df = df.sort_values(
+        ["model_id", "benchmark_id", "_indep", "_effort", "_budget", "_plain", "_date", "_asof", "score_id"],
+        ascending=[True, True, False, False, False, False, False, False, True],
+        kind="mergesort",
+    )
+    g = df.groupby(["model_id", "benchmark_id"], sort=False)
+    head = g.head(1).copy()
+    head["n_reports"] = g.size().values
+    head["n_sources"] = g["source_id"].nunique().values
+    head["self_report_only"] = g["_indep"].max().values == 0
+    head["conflict"] = _conflicts(df, head, conflict_pp)
+    meta = benchmarks.set_index("id")
+    hib = head["benchmark_id"].map(meta["higher_is_better"]).fillna(True).astype(bool)
+    signed = head["value"].where(hib, -head["value"])
+    head["pct_within"] = (signed.groupby(head["benchmark_id"]).rank(pct=True, method="average") * 100).round(1)
+    chance = pd.to_numeric(head["benchmark_id"].map(meta["chance"]), errors="coerce")
+    ceiling = pd.to_numeric(head["benchmark_id"].map(meta["ceiling"]), errors="coerce")
+    ok = (head["unit"] == "percent") & chance.notna() & ceiling.notna() & (ceiling > chance)
+    head["headroom_frac"] = np.where(ok, (ceiling - head["value"]) / (ceiling - chance), np.nan)
+    return head[CELL_COLUMNS].reset_index(drop=True)
+
+
+def _conflicts(df: pd.DataFrame, head: pd.DataFrame, conflict_pp: float) -> np.ndarray:
+    """True where independent rows sharing the headline's effort, budget and scaffold spread more than conflict_pp."""
+    cfg = ["model_id", "benchmark_id", "reasoning_effort", "_budget", "scaffold"]
+    ind = df[(df["_indep"] == 1) & (df["unit"] == "percent")].fillna({"reasoning_effort": "", "scaffold": ""})
+    spread = ind.groupby(cfg)["value"].agg(lambda v: v.max() - v.min())
+    keys = head[cfg].fillna({"reasoning_effort": "", "scaffold": ""})
+    idx = pd.MultiIndex.from_frame(keys)
+    return (spread.reindex(idx).fillna(0.0) > conflict_pp).to_numpy()
+
+
+def benchmark_table(
+    catalog: list[Benchmark],
+    registry: pd.DataFrame,
+    cells: pd.DataFrame,
+    scores: pd.DataFrame,
+    aliases: dict[tuple[str, str], str],
+) -> pd.DataFrame:
+    """Catalog entries joined to their source registry rows (first alias wins), overrides applied, plus stats."""
+    reg = {(r["source_id"], r["raw_benchmark"]): r for r in registry.to_dict("records")}
+    best = cells.sort_values("pct_within", ascending=False, kind="mergesort").drop_duplicates("benchmark_id")
+    best = best.set_index("benchmark_id")
+    n_models = cells.groupby("benchmark_id")["model_id"].nunique()
+    n_scores = scores.groupby("benchmark_id").size()
+    srcs = scores.groupby("benchmark_id")["source_id"].agg(lambda s: "|".join(sorted(set(s))))
+    last = scores.groupby("benchmark_id")["eval_date"].max()
+    unit_mode = cells.groupby("benchmark_id")["unit"].agg(lambda s: s.mode().iloc[0])
+    out = []
+    for b in catalog:
+        src, raw = next(((s, n) for s, names in b.aliases.items() for n in names if (s, n) in reg), (None, None))
+        r = reg.get((src, raw), {})
+        sup_raw = r.get("superseded_by")
+        row = {
+            "id": b.id,
+            "name": b.name,
+            "category": b.category,
+            "curated": b.curated,
+            "description": b.description or r.get("short_description"),
+            "page_url": r.get("page_url"),
+            "homepage": b.homepage or r.get("homepage"),
+            "paper": b.paper or r.get("paper"),
+            "creator": r.get("creator"),
+            "domains": r.get("domains"),
+            "unit": b.unit or r.get("unit") or unit_mode.get(b.id),
+            "higher_is_better": b.higher_is_better
+            if b.higher_is_better is not None
+            else _bool(r.get("higher_is_better"), True),
+            "chance": b.chance if b.chance is not None else _num(r.get("chance")),
+            "ceiling": b.ceiling if b.ceiling is not None else _num(r.get("ceiling")),
+            "release_date": r.get("release_date"),
+            "superseded_by": b.superseded_by or (aliases.get((src, sup_raw)) if sup_raw else None),
+            "in_composite": _bool(r.get("in_composite"), None),
+            "frozen": b.frozen,
+            "notes": b.notes,
+            "sources": srcs.get(b.id),
+            "n_models": int(n_models.get(b.id, 0)),
+            "n_scores": int(n_scores.get(b.id, 0)),
+            "frontier_value": best["value"].get(b.id),
+            "frontier_model": best["model_id"].get(b.id),
+            "last_eval_date": last.get(b.id),
+        }
+        out.append(row)
+    return pd.DataFrame(out, columns=BENCHMARK_TABLE_COLUMNS).sort_values("id", kind="mergesort").reset_index(drop=True)
+
+
+def model_table(models: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
+    """Canonical models with coverage counts (benchmarks scored, independent cells, sources)."""
+    g = cells.groupby("model_id")
+    stats = pd.DataFrame(
+        {
+            "n_benchmarks": g["benchmark_id"].nunique(),
+            "n_independent": g["self_report_only"].agg(lambda s: int((~s).sum())),
+            "sources": g["source_id"].agg(lambda s: "|".join(sorted(set(s)))),
+        }
+    )
+    out = models.merge(stats, left_on="model_id", right_index=True, how="left")
+    out["n_benchmarks"] = out["n_benchmarks"].fillna(0).astype(int)
+    out["n_independent"] = out["n_independent"].fillna(0).astype(int)
+    return out.sort_values("model_id", kind="mergesort").reset_index(drop=True)
+
+
+@dataclass
+class Tables:
+    """Everything one build produces (written to data/processed/ and exported to the site)."""
+
+    scores: pd.DataFrame  # Resolved score rows (all reports, with model_id/benchmark_id).
+    cells: pd.DataFrame
+    models: pd.DataFrame
+    benchmarks: pd.DataFrame
+    resolution: pd.DataFrame
+    unresolved: pd.DataFrame
+    summary: dict
+
+
+def load_scores(sources_dir: Path) -> pd.DataFrame:
+    """All committed last-good source CSVs (data/sources/*.csv) concatenated."""
+    frames = [read_scores(p) for p in sorted(sources_dir.glob("*.csv"))]
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=SCORE_COLUMNS)
+
+
+def build_tables(
+    raw_scores: pd.DataFrame,
+    bench_registry: pd.DataFrame,
+    catalog: list[Benchmark],
+    res: Resolution,
+    conflict_pp: float,
+) -> Tables:
+    """Resolve ids onto scores, pick headline cells, build model/benchmark tables and the summary."""
+    aliases = alias_index(catalog)
+    scores = attach_ids(raw_scores, res.table, aliases)
+    by_id = {b.id: b for b in catalog}
+    # Pass 1: benchmark metadata (direction, chance, ceiling) for the headline step; pass 2 adds cell stats.
+    meta = benchmark_table(catalog, bench_registry, pd.DataFrame(columns=CELL_COLUMNS), scores, aliases)
+    cells = headline_cells(scores, meta[["id", "higher_is_better", "chance", "ceiling"]], conflict_pp)
+    bench = benchmark_table(catalog, bench_registry, cells, scores, aliases)
+    models = model_table(res.models, cells)
+    scored = bench[bench["n_models"] > 0]
+    summary = {
+        "as_of": str(scores["source_as_of"].dropna().max()) if len(scores) else None,
+        "n_scores": len(scores),
+        "n_cells": len(cells),
+        "n_models": int(cells["model_id"].nunique()),
+        "n_benchmarks": len(scored),
+        "n_benchmarks_catalog": len(bench),
+        "n_sources": int(scores["source_id"].nunique()),
+        "n_self_report_only_cells": int(cells["self_report_only"].sum()),
+        "n_conflict_cells": int(cells["conflict"].sum()),
+        "n_unresolved_names": len(res.unresolved),
+        "resolution_methods": {k: int(v) for k, v in res.table["method"].value_counts().sort_index().items()},
+        "categories": {k: int(v) for k, v in scored["category"].value_counts().sort_index().items()},
+        "sources": {
+            sid: {
+                "rows": len(g),
+                "as_of": str(g["source_as_of"].dropna().max()) if g["source_as_of"].notna().any() else None,
+            }
+            for sid, g in scores.groupby("source_id")
+        },
+        "uncurated_benchmarks": sorted(b for b in scored["id"] if not by_id[b].curated),
+    }
+    log.info(
+        "merge: %d scores -> %d cells over %d models x %d benchmarks",
+        len(scores),
+        len(cells),
+        summary["n_models"],
+        summary["n_benchmarks"],
+    )
+    return Tables(scores, cells, models, bench, res.table, res.unresolved, summary)
+
+
+def write_processed(t: Tables, out: Path) -> None:
+    """Write the committed build outputs (deterministic: sorted rows, fixed float format, no timestamps)."""
+    write_csv(t.cells, out / "cells.csv", sort_by=["benchmark_id", "model_id"])
+    write_csv(t.models, out / "models.csv", sort_by=["model_id"])
+    write_csv(t.benchmarks, out / "benchmarks.csv", sort_by=["id"])
+    write_csv(t.resolution, out / "resolution.csv", sort_by=["source_id", "raw_model"])
+    write_csv(t.unresolved, out / "unresolved.csv", sort_by=["source_id", "raw_model"])
+    write_json(t.summary, out / "summary.json")
+
+
+def _num(v: object) -> float | None:
+    try:
+        f = float(v)  # type: ignore[arg-type]
+    except TypeError, ValueError:
+        return None
+    return None if np.isnan(f) else f
+
+
+def _bool(v: object, default: bool | None) -> bool | None:
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, str) and v.strip().lower() in ("true", "false"):
+        return v.strip().lower() == "true"
+    return default

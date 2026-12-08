@@ -65,6 +65,44 @@ def cmd_catalog_seed(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build(args: argparse.Namespace) -> int:
+    """Phases 2-4 + export: resolve models, merge headline cells, global gate, write data/processed + site JSON."""
+    from datetime import UTC, datetime
+
+    from llmbench import export_site, merge, resolve
+    from llmbench.catalog import build_catalog, load_curated, load_registries
+    from llmbench.fileio import read_json
+    from llmbench.validate import global_gate_failures
+
+    p, s = paths(), get_settings()
+    scores = merge.load_scores(p["sources"])
+    models_reg = load_registries(p["registry"], kind="models")
+    bench_reg = load_registries(p["registry"])
+    catalog = build_catalog(load_curated(p["config"] / "benchmarks.yaml"), bench_reg)
+    res = resolve.resolve(
+        scores,
+        models_reg,
+        resolve.load_org_map(p["config"] / "orgs.yaml"),
+        resolve.Aliases.load(p["config"] / "model_aliases.yaml"),
+    )
+    tables = merge.build_tables(scores, bench_reg, catalog, res, s.conflict_pp)
+    status_path, summary_path = p["status"] / "sources.json", p["processed"] / "summary.json"
+    status = read_json(status_path) if status_path.is_file() else {}
+    previous = read_json(summary_path) if summary_path.is_file() else None
+    reasons = global_gate_failures(tables.summary["n_cells"], previous, status, s.gates, datetime.now(UTC))
+    if reasons and not args.force:
+        log.error("build: global gate failed, nothing written (use --force to override): %s", "; ".join(reasons))
+        return 1
+    merge.write_processed(tables, p["processed"])
+    export_site.export(tables, status, p["site_gen"], p["site_public"])
+    log.info("build: %s", {k: v for k, v in tables.summary.items() if k.startswith("n_")})
+    return 0
+
+
+def _force_arg(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--force", action="store_true", help="Write outputs even if the global gate fails.")
+
+
 def _only_arg(p: argparse.ArgumentParser) -> None:
     p.add_argument("--only", help="Comma-separated source ids to run (default: all registered sources).")
 
@@ -79,6 +117,7 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, Configure]] 
     "info": (cmd_info, "Show environment, settings and secret presence (values are never printed).", _no_args),
     "fetch": (cmd_fetch, "Download, parse and gate all sources into data/sources/ (keeps last-good).", _only_arg),
     "catalog-seed": (cmd_catalog_seed, "Append unaliased registry benchmarks to config/benchmarks.yaml.", _no_args),
+    "build": (cmd_build, "Resolve, merge and export: data/processed/ plus the site's JSON.", _force_arg),
 }
 
 

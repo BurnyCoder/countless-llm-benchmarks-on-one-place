@@ -29,7 +29,7 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from llmbench.fileio import _atomic_write_text
-from llmbench.schema import BENCHMARK_COLUMNS, Unit
+from llmbench.schema import BENCHMARK_COLUMNS, MODEL_COLUMNS, Unit
 
 log = logging.getLogger(__name__)
 
@@ -175,13 +175,14 @@ def alias_index(catalog: list[Benchmark]) -> dict[tuple[str, str], str]:
     return {(s, n): e.id for e in catalog for s, names in e.aliases.items() for n in names}
 
 
-def load_registries(registry_dir: Path) -> pd.DataFrame:
-    """All data/registry/<source>_benchmarks.csv files concatenated (empty frame if none)."""
+def load_registries(registry_dir: Path, kind: str = "benchmarks") -> pd.DataFrame:
+    """All data/registry/<source>_<kind>.csv files concatenated (kind: benchmarks | models)."""
     frames = [
         pd.read_csv(p, dtype=str, keep_default_na=False).replace("", None)
-        for p in sorted(registry_dir.glob("*_benchmarks.csv"))
+        for p in sorted(registry_dir.glob(f"*_{kind}.csv"))
     ]
-    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=BENCHMARK_COLUMNS)
+    cols = BENCHMARK_COLUMNS if kind == "benchmarks" else MODEL_COLUMNS
+    return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=cols)
 
 
 def seed_catalog(path: Path, registry: pd.DataFrame) -> list[str]:

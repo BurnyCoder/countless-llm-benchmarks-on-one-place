@@ -13,6 +13,8 @@ Local explanation:
 
 from __future__ import annotations
 
+from datetime import datetime, timedelta
+
 import pandas as pd
 
 from llmbench.schema import validate_scores
@@ -30,4 +32,29 @@ def source_gate_failures(new: pd.DataFrame, old: pd.DataFrame | None, gates: Gat
         lost = set(old["raw_benchmark"]) - set(new["raw_benchmark"])
         if len(lost) > gates.max_benchmarks_lost:
             reasons.append(f"{len(lost)} benchmarks disappeared: {sorted(lost)[:5]}")
+    return reasons
+
+
+def global_gate_failures(
+    n_cells: int, previous: dict | None, status: dict[str, dict], gates: GateSettings, now: datetime
+) -> list[str]:
+    """Reasons not to publish a build (empty => publish): too few cells, or no fresh tier-A source.
+
+    `previous` is the last committed data/processed/summary.json; `status` is data/status/sources.json.
+    """
+    reasons = []
+    if n_cells == 0:
+        reasons.append("build produced 0 headline cells")
+    prev = (previous or {}).get("n_cells") or 0
+    if prev and n_cells < gates.min_cell_ratio * prev:
+        reasons.append(f"headline cells dropped {prev} -> {n_cells} (< {gates.min_cell_ratio:.0%} of previous build)")
+    fresh = [
+        sid
+        for sid, st in status.items()
+        if st.get("tier") == "A"
+        and st.get("last_success")
+        and now - datetime.fromisoformat(st["last_success"].replace("Z", "+00:00")) <= timedelta(days=gates.stale_days)
+    ]
+    if status and not fresh:
+        reasons.append(f"no tier-A source succeeded in the last {gates.stale_days} days")
     return reasons
