@@ -15,6 +15,7 @@ import pandas as pd
 import pytest
 import yaml
 
+from llmbench.naming import parse_model_name, snapshots_compatible
 from llmbench.schema import read_scores
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +32,35 @@ def test_top_100_lmarena_text_models_are_resolved_or_ignored():
     ignored = set((aliases.get("ignore") or {}).get("lmarena") or [])
     missing = sorted(set(text.raw_model) - placed - ignored)
     assert len(missing) <= 5, missing
+    # "Placed" alone would pass a resolver that mints a model for every name (review M4 #5). At the review 9 of
+    # 100 were models no registry lists (new ERNIE, preview and beta releases); far more means matching broke.
+    methods = res_methods("lmarena").reindex(text.raw_model).value_counts()
+    assert methods.get("new", 0) <= 15, methods.to_dict()
+
+
+def res_methods(source: str) -> pd.Series:
+    r = pd.read_csv(ROOT / "data" / "processed" / "resolution.csv")
+    return r[r.source_id == source].set_index("raw_model")["method"]
+
+
+def test_names_matched_by_key_share_a_model_only_with_compatible_dates():
+    # Review M4 #1: within one source and benchmark, two names on one model must not be different releases. Curated
+    # mappings (registry, group, alias) are exempt: Epoch's own groups may hold several dated versions on purpose.
+    res = pd.read_csv(ROOT / "data" / "processed" / "resolution.csv")
+    res = res[res.method.isin(["key", "new"])]
+    bad = []
+    for src in sorted(res.source_id.unique()):
+        p = ROOT / "data" / "sources" / f"{src}.csv"
+        if not p.is_file():
+            continue
+        rows = read_scores(p)[["raw_model", "raw_benchmark"]].drop_duplicates()
+        rows = rows.merge(res[res.source_id == src], on="raw_model")
+        for (_, _), g in rows.groupby(["model_id", "raw_benchmark"]):
+            snaps = [parse_model_name(n).snapshot for n in g.raw_model.unique()]
+            dated = [x for x in snaps if x]
+            if any(not snapshots_compatible(a, b) for a in dated for b in dated) or (dated and None in snaps):
+                bad.append((src, *g.iloc[0][["model_id", "raw_benchmark"]], sorted(g.raw_model.unique())))
+    assert not bad, bad[:10]
 
 
 def test_every_headline_cell_has_a_known_model_and_benchmark():

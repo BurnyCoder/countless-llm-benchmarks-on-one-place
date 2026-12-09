@@ -90,9 +90,11 @@ def test_exact_key_then_base_key():
 
 
 def test_ambiguous_base_key_is_unresolved_not_guessed():
-    # "gpt-4-turbo-0125" strips to base key gpt-4-turbo... only one group has that exact key, but a dated
-    # snapshot that matches no exact key and whose base key spans two groups must not be assigned.
+    # A dated name whose base key spans two groups: a group whose known versions fit the date decides; when no
+    # group states a fitting date and one is silent, nothing is guessed.
+    fit = resolve(scores({"raw_model": "gpt-4-turbo-0409", "source_id": "o"}), REG, ORGS, Aliases()).table
     r = resolve(scores({"raw_model": "gpt-4-turbo-2024-01-25", "source_id": "other"}), REG, ORGS, Aliases())
+    assert fit.iloc[0].model_id == "openai/gpt-4-turbo-apr-2024"  # "0409" fits 2024-04-09 only.
     assert r.table.empty and r.unresolved.iloc[0].reason == "ambiguous"
     assert set(r.unresolved.iloc[0].candidates.split("|")) == {
         "openai/gpt-4-turbo-nov-2023",
@@ -213,3 +215,26 @@ def test_listing_never_joins_by_base_key_and_lends_its_org():
     t = resolve(s, registry, ORGS | {"mistral ai": "mistralai"}, Aliases()).table.set_index("raw_model")["model_id"]
     assert t["mistralai/ministral-3b-2512"] == "mistralai/ministral-3-3b-2512"  # Not the 2024 "Ministral 3B".
     assert t["chutes/Qwen3-Next-80B-A3B-Instruct"] == "qwen/qwen3-next-80b-a3b-instruct"  # Org from the listing.
+
+
+def test_dated_releases_never_pool_and_undated_sibling_is_not_guessed():
+    # Review M4 #1, as seen on LMArena: one source lists several releases of one name.
+    registry = reg(
+        {"raw_model": "qwen-max-2025-01-25", "model_group": "Qwen2.5-Max", "organization": "Alibaba"},
+        {"raw_model": "c4ai-command-r-plus-08-2024", "model_group": "Command R+", "organization": "Cohere"},
+    )
+    s = scores(
+        {"source_id": "arena", "raw_model": "Qwen-Max (0919)", "raw_org": "Alibaba"},  # Sep 2024: not Qwen2.5-Max.
+        {"source_id": "arena", "raw_model": "Qwen2.5-Max", "raw_org": "Alibaba"},
+        {"source_id": "arena", "raw_model": "Command R+ (08-2024)", "raw_org": "Cohere"},  # Fits the group's version.
+        {"source_id": "arena", "raw_model": "Command R+", "raw_org": "Cohere"},  # The earlier, undated release.
+        {"source_id": "arena", "raw_model": "ERNIE-5.0-Preview (1022)", "raw_org": "Baidu"},
+        {"source_id": "arena", "raw_model": "ERNIE-5.0-Preview (1203)", "raw_org": "Baidu"},
+    )
+    orgs = ORGS | {"alibaba": "qwen", "cohere": "cohere", "baidu": "baidu"}
+    res = resolve(s, registry, orgs, Aliases())
+    t = res.table.set_index("raw_model")["model_id"]
+    assert t["Qwen2.5-Max"] == "qwen/qwen2-5-max" != t["Qwen-Max (0919)"]
+    assert t["Command R+ (08-2024)"] == "cohere/command-r-plus" and "Command R+" not in t.index
+    assert res.unresolved.set_index("raw_model").loc["Command R+", "reason"] == "dated-sibling"
+    assert t["ERNIE-5.0-Preview (1022)"] != t["ERNIE-5.0-Preview (1203)"]  # New ids keep the snapshot.
