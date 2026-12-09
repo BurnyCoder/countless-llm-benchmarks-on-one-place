@@ -1,0 +1,105 @@
+# Daily data refresh: fetch every source, build, test, commit changed data to main, then deploy the site.
+# A failing source keeps its last good data (fetch.py); a failing global gate makes `llmbench refresh` exit
+# non-zero, so nothing is committed and nothing is deployed. Committing straight to main is the one deliberate
+# exception to "every change through a PR": a bot cannot review its own data, and the gates do that job.
+# Scheduled workflows in public repos stop after 60 days without repository activity; the daily status commit
+# (dates in data/status/sources.json) keeps the repo active.
+# Docs: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows#schedule
+#       https://docs.github.com/en/actions/sharing-automations/reusing-workflows
+# Action versions checked 2026-12-09 against each action's latest GitHub release.
+name: refresh
+
+on:
+  schedule:
+    - cron: "23 4 * * *"   # 04:23 UTC daily; off the hour, when GitHub's scheduler is less loaded.
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Comma-separated source ids to fetch (empty = all)
+        type: string
+        required: false
+        default: ""
+      force_fail:
+        description: Source ids to fail on purpose (tests that last-good data survives)
+        type: string
+        required: false
+        default: ""
+      accept_drop:
+        description: Accept a reviewed change that the gates reject (llmbench refresh --force)
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # Push the data commit.
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Fetch and build
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          LLMBENCH_FORCE_FAIL: ${{ inputs.force_fail }}
+          ONLY: ${{ inputs.only }}
+          ACCEPT_DROP: ${{ inputs.accept_drop }}
+        run: |
+          args=()
+          if [ -n "$ONLY" ]; then args+=(--only "$ONLY"); fi
+          if [ "$ACCEPT_DROP" = "true" ]; then args+=(--force); fi
+          uv run llmbench refresh "${args[@]}"
+      - name: Offline tests (code and data invariants)
+        run: uv run pytest -m "not live" -q
+      - name: Job summary
+        if: always()
+        run: uv run llmbench status >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep logs and raw payloads
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: refresh-${{ github.run_id }}
+          path: |
+            logs/
+            data/raw/
+          retention-days: 14
+          if-no-files-found: ignore
+      - name: Commit changed data
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data reports
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No data change; nothing committed." >> "$GITHUB_STEP_SUMMARY"
+          else
+            git commit -m "data: daily refresh $(date -u +%F)"
+            git pull --rebase origin main   # A merge may have landed during the run; never force-push.
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.refresh.outputs.sha }}
