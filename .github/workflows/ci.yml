@@ -1,11 +1,9 @@
-# CI for pull requests and feature branches: secret scan, lint, offline tests (and site build from M2).
+# CI for pull requests and feature branches: secret scan, lint, offline tests, offline data + site build.
 # Action versions checked 2026-12-08 against each action's latest GitHub release.
 name: ci
 
 on:
-  pull_request:
-  push:
-    branches-ignore: [main]   # main is covered by deploy/refresh workflows; PRs run CI before merge.
+  pull_request:       # Every change reaches main through a PR; a push trigger as well would run CI twice per PR.
   workflow_dispatch:
 
 permissions:
@@ -43,3 +41,36 @@ jobs:
           uv run ruff format --check .
       - name: Offline tests
         run: uv run pytest -m "not live"
+
+  site:
+    # Offline end-to-end: rebuild data/processed + site JSON from the committed source CSVs, then type-check and
+    # build the Astro site. --force skips the freshness gate, which guards publishing, not pull-request checks.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Build data (offline, committed inputs)
+        run: uv run llmbench build --force
+      - name: Committed outputs are up to date
+        # Modified or new files under data/processed mean someone forgot to commit `llmbench build` output.
+        run: |
+          git status --porcelain -- data/processed
+          test -z "$(git status --porcelain -- data/processed)"
+      - uses: actions/setup-node@v7   # Docs: https://github.com/actions/setup-node
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install site dependencies (locked)
+        working-directory: site
+        run: npm ci
+      - name: Type-check site
+        working-directory: site
+        run: npm run check
+      - name: Build site
+        working-directory: site
+        run: npm run build

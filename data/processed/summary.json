@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-08",
+  "categories": {
+    "agent": 5,
+    "composite-index": 1,
+    "computer-use": 2,
+    "conceptual-reasoning": 6,
+    "games": 7,
+    "language-understanding": 8,
+    "long-context": 4,
+    "mathematics": 9,
+    "multimodal": 10,
+    "other": 1,
+    "science": 8,
+    "software-engineering": 19,
+    "world-knowledge": 3,
+    "writing-creativity": 1
+  },
+  "n_benchmarks": 84,
+  "n_benchmarks_catalog": 84,
+  "n_cells": 5022,
+  "n_conflict_cells": 23,
+  "n_models": 541,
+  "n_not_independent_cells": 680,
+  "n_scores": 7447,
+  "n_sources": 1,
+  "n_tie_broken_cells": 231,
+  "n_unresolved_names": 0,
+  "resolution_methods": {
+    "group": 226,
+    "key": 2,
+    "registry": 1083
+  },
+  "sources": {
+    "epoch": {
+      "as_of": "2026-12-08",
+      "rows": 7447
+    }
+  },
+  "uncurated_benchmarks": []
+}

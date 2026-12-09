@@ -119,3 +119,22 @@ def test_disabled_source(registry, monkeypatch):
     monkeypatch.setenv("LLMBENCH_DISABLE", "dummy")
     fetch_mod.run_fetch()
     assert status(registry)["dummy"]["status"] == "disabled"
+
+
+def test_offline_reparses_latest_raw_dir_and_keeps_last_success(registry):
+    fetch_mod.run_fetch(only={"dummy"})
+    first = status(registry)["dummy"]["last_success"]
+    for day in ("2026-12-01", "2026-12-07"):
+        (registry / "data" / "raw" / "dummy" / day).mkdir(parents=True, exist_ok=True)
+    (registry / "data" / "raw" / "dummy" / "inspect").mkdir()  # Not a dated payload: ignored.
+    assert fetch_mod._latest_raw_dir(registry / "data" / "raw" / "dummy").name == "2026-12-07"
+    Dummy.boom = True  # Offline mode never calls fetch(), so a dead upstream does not matter.
+    Dummy.n_rows = 12
+    fetch_mod.run_fetch(only={"dummy"}, offline=True)
+    st = status(registry)["dummy"]
+    assert st["status"] == "ok" and st["rows"] == 12 and st["last_success"] == first
+
+
+def test_offline_without_raw_payload_fails_and_keeps_last_good(registry):
+    fetch_mod.run_fetch(only={"dummy"}, offline=True)
+    assert status(registry)["dummy"]["status"] == "failed"

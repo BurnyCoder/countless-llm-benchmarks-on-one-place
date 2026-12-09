@@ -17,6 +17,12 @@ from llmbench.provenance import classify_run_by, host_of, is_permissive
         ("https://crfm.stanford.edu/helm/", "maintainer", "third_party"),
         ("https://arxiv.org/abs/2402.01234", "maintainer", "unknown"),
         ("https://arcprize.org/leaderboard", "maintainer", "maintainer"),
+        ("https://www.jmlr.org/papers/volume24/22-1144/22-1144.pdf", "maintainer", "unknown"),  # PaLM paper.
+        ("https://proceedings.neurips.cc/paper/2023/x.pdf", "maintainer", "unknown"),
+        ("https://storage.googleapis.com/deepmind-media/gemini/gemini_v1_5_report.pdf", "maintainer", "developer"),
+        ("https://storage.googleapis.com/other-bucket/x.pdf", "unknown", "unknown"),
+        ("https://inflection.ai/blog/inflection-1", "maintainer", "developer"),
+        ("https://livebench.ai/", "unknown", "maintainer"),
         ("", "maintainer", "maintainer"),
         (None, "third_party", "third_party"),
         ("not a url", "maintainer", "maintainer"),

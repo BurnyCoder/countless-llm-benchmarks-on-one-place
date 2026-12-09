@@ -35,6 +35,11 @@ _PAREN_EFFORT = re.compile(rf"\s*\((?:thinking\s+)?(?P<effort>{_EFFORT_ALT})\)\s
 _SNAPSHOT = re.compile(
     r"[-_](?P<snap>20\d{2}-\d{2}-\d{2}|20\d{6}|\d{2}-20\d{2}|2[4-9](?:0[1-9]|1[0-2])|0[1-9][0-3]\d|1[0-2][0-3]\d)$"
 )
+# Epoch thinking-budget suffix: `claude-sonnet-4-6_60K` = extended thinking with a 60k-token budget. Only the
+# underscore form (Epoch's configuration separator) so context variants like `gpt-4-32k` stay part of the name.
+_BUDGET = re.compile(r"_(?P<k>\d+)k$", re.I)
+# Hugging Face transformers-format suffix (`meta-llama/Llama-2-70b-hf`): same weights, not a different model.
+_HF_SUFFIX = re.compile(r"-hf$", re.I)
 
 
 @dataclass(frozen=True)
@@ -46,6 +51,46 @@ class ParsedName:
     snapshot: str | None  # Raw snapshot token, e.g. "2025-08-07"; None if absent.
     provider: str | None  # Hosting provider prefix (fireworks, hfendpoint, openai...), if any.
     pro: bool = False  # True for Epoch's `_pro<effort>` suffix (separate "Pro" product).
+    budget: int | None = None  # Thinking-token budget from an Epoch `_32K` suffix (effort is then "thinking").
+
+
+# Effort words inside a display label's parentheses, e.g. "Claude Opus 4.6 (120K, Max)", "DeepSeek-V3.2 (Thinking)",
+# "Claude Fable 5 (Adaptive Reasoning, Max Effort)", "DeepSeek V4 Pro (Non-reasoning)" (vocabulary mined from all 291
+# distinct parentheticals in Epoch labels, 2026-12-09). Levels and negations must fill a whole comma/semicolon/slash
+# separated token, so "(low latency)", "(Max tokens 64K)" or "(Cut-off 2024)" state no effort.
+_LEVEL = r"(extra[ -]?high|x-?high|none|minimal|low|medium|high|max)"
+_MODE = r"(?:effort|reasoning|thinking)"
+_LABEL_LEVEL = re.compile(rf"^(?:{_LEVEL}(?: {_MODE})?|{_MODE} {_LEVEL})$", re.I)
+_LABEL_NONE = re.compile(
+    r"^(?:non[- ]?(?:thinking|reasoning)|no[ -](?:thinking|reasoning)|(?:thinking|reasoning)[ -](?:off|disabled)|off)"
+    r"(?: mode)?$",
+    re.I,
+)
+_LABEL_THINKING = re.compile(r"\b(thinking|reasoning|adaptive)\b", re.I)
+_SPECIFIC = {"none", "minimal", "low", "medium", "high", "xhigh", "max"}
+
+
+def _level(token: str) -> str | None:
+    """Canonical effort level of one label token ("Xhigh Effort" -> "xhigh", "Extra High" -> "xhigh"), else None."""
+    m = _LABEL_LEVEL.match(token)
+    word = (m.group(1) or m.group(2)).lower() if m else None
+    return re.sub(r"^(extra[ -]?|x-?)high$", "xhigh", word) if word else None
+
+
+def label_effort(label: str | None) -> str | None:
+    """Effort stated in a label's parentheses: an explicit level, else "none" (reasoning off), else "thinking"."""
+    tokens = [t.strip() for p in re.findall(r"\(([^)]*)\)", label or "") for t in re.split(r"[,;/]", p)]
+    if level := next((lv for t in tokens if (lv := _level(t))), None):
+        return level
+    if any(_LABEL_NONE.match(t) for t in tokens):
+        return "none"
+    return "thinking" if any(_LABEL_THINKING.search(t) for t in tokens) else None
+
+
+def pick_effort(*candidates: str | None) -> str | None:
+    """First explicit level among the candidates, else "thinking" if any says so, else the first stated ("unknown")."""
+    stated = [c for c in candidates if c]
+    return next((c for c in stated if c in _SPECIFIC), "thinking" if "thinking" in stated else next(iter(stated), None))
 
 
 def name_key(text: str) -> str:
@@ -61,20 +106,28 @@ def name_key(text: str) -> str:
     return s.strip("-")
 
 
+def strip_provider(raw: str) -> tuple[str | None, str]:
+    """Remove one hosting-provider prefix (`chutes/`, `accounts/fireworks/models/`); returns (provider, rest)."""
+    s = raw.strip()
+    if m := _PROVIDER_PREFIX.match(s):
+        return (m.group("acct") or m.group("p") or "hfendpoint").lower(), s[m.end() :]
+    return None, s
+
+
 def parse_model_name(raw: str) -> ParsedName:
     """Split a raw model name into (key, effort, snapshot, provider). Never raises on odd input."""
-    s = raw.strip()
-    provider = None
-    if m := _PROVIDER_PREFIX.match(s):  # Strip one hosting/provider prefix.
-        provider = (m.group("acct") or m.group("p") or "hfendpoint").lower()
-        s = s[m.end() :]
-    effort, pro = None, False
+    provider, s = strip_provider(raw)
+    effort, pro, budget = None, False, None
     if m := _EPOCH_EFFORT.search(s):  # Epoch convention: model_version + "_" + effort.
         effort, pro = m.group("effort").lower(), bool(m.group("pro"))
         s = s[: m.start()]
     elif m := _PAREN_EFFORT.search(s):  # Display-name convention: "Name (High)".
         effort = m.group("effort").lower()
         s = s[: m.start()]
+    elif m := _BUDGET.search(s):  # Epoch thinking budget: `_32K`.
+        effort, budget = "thinking", int(m.group("k")) * 1000
+        s = s[: m.start()]
+    s = _HF_SUFFIX.sub("", s)
     snapshot = None
     if m := _SNAPSHOT.search(s):  # Trailing dated snapshot.
         snapshot = m.group("snap")
@@ -82,4 +135,4 @@ def parse_model_name(raw: str) -> ParsedName:
     key = name_key(s)
     if pro:  # `gpt-6-astra_promax` is GPT-6 Astra **Pro** at max effort -> distinct product key.
         key = f"{key}-pro"
-    return ParsedName(key=key, effort=effort, snapshot=snapshot, provider=provider, pro=pro)
+    return ParsedName(key=key, effort=effort, snapshot=snapshot, provider=provider, pro=pro, budget=budget)

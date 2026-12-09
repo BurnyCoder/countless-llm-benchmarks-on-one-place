@@ -9,9 +9,10 @@ Global context:
     (reports/preregistration.md §2; reports/literature-review.md §5).
 
 Local explanation:
-    Host lists are explicit and conservative. arXiv links are ambiguous (benchmark paper vs a model
-    developer's tech report), so they map to "unknown" rather than guessing. Hosts not listed fall
-    back to the adapter's per-file default.
+    Host lists are explicit and conservative. Paper venues (arXiv, JMLR, OpenReview, ...) are ambiguous
+    (benchmark paper vs a model developer's tech report), so they map to "unknown" rather than guessing.
+    Hosts not listed fall back to the adapter's default, which for Epoch comes from its registry's
+    per-benchmark `evaluator` field.
 """
 
 from __future__ import annotations
@@ -44,6 +45,25 @@ DEVELOPER_HOSTS = (
     "cohere.com",
     "ai21.com",
     "01.ai",
+    "inflection.ai",
+)
+# Benchmark leaderboards whose maintainers run every listed model themselves (checked per host; leaderboards that
+# collect numbers from papers, e.g. scienceqa.github.io, do not qualify).
+MAINTAINER_HOSTS = (
+    "livebench.ai",  # LiveBench authors evaluate all models with their own harness (arXiv 2406.19314, §4).
+)
+# Developer documents on shared hosts, matched as host + path prefix (e.g. the Gemini 1.5 technical report).
+DEVELOPER_URL_PREFIXES = ("storage.googleapis.com/deepmind-media/",)
+# Paper venues: a paper may be the benchmark's own or a developer's report with other labs' models as baselines,
+# so the host alone does not say who ran the evaluation (review 2026-12-09, finding 1).
+PAPER_HOSTS = (
+    "arxiv.org",
+    "jmlr.org",
+    "openreview.net",
+    "aclanthology.org",
+    "proceedings.neurips.cc",
+    "papers.nips.cc",
+    "proceedings.mlr.press",
 )
 # Independent third-party evaluators that run models themselves.
 THIRD_PARTY_HOSTS = (
@@ -84,11 +104,14 @@ def classify_run_by(url: str | None, default: str) -> str:
     host = host_of(url)
     if host is None:
         return default
-    if _matches(host, DEVELOPER_HOSTS):
+    path = host + urlparse(str(url)).path
+    if _matches(host, DEVELOPER_HOSTS) or path.startswith(DEVELOPER_URL_PREFIXES):
         return "developer"
     if _matches(host, THIRD_PARTY_HOSTS):
         return "third_party"
-    if host == "arxiv.org" or host.endswith(".arxiv.org"):
+    if _matches(host, MAINTAINER_HOSTS):
+        return "maintainer"
+    if _matches(host, PAPER_HOSTS):
         return "unknown"  # Could be a benchmark paper or a developer tech report.
     return default
 

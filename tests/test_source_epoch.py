@@ -7,7 +7,8 @@ import zipfile
 
 import pytest
 
-from llmbench.schema import validate_scores
+from llmbench.schema import MODEL_COLUMNS, validate_scores
+from llmbench.sources import epoch
 from llmbench.sources.epoch import EpochAdapter
 from tests.conftest import FIXTURES
 
@@ -125,5 +126,42 @@ def test_attribution_has_snapshot_date(df):
 
 def test_registry_rows():
     reg = EpochAdapter().registry(FIX)
-    assert {"model_version", "model_group", "date", "organization"} <= set(reg.columns)
-    assert (reg["model_version"] != "").all()
+    assert list(reg.columns) == MODEL_COLUMNS and (reg["source_id"] == "epoch").all()
+    assert (reg["raw_model"] != "").all()
+
+
+def test_variant_suffix_becomes_scaffold():
+    from llmbench.sources.epoch import _variant
+
+    assert _variant("claude-fable-5-fallback_max") == "with fallback"
+    assert _variant("claude-fable-5_max") is None
+
+
+def test_developer_reported_homepage_link_is_not_a_homepage(tmp_path):
+    import json
+
+    shutil.copy(FIX / "benchmark_data.zip", tmp_path / "benchmark_data.zip")
+    reg = json.loads((FIX / "benchmarks.json").read_text(encoding="utf-8"))
+    entry = next(e for e in reg.values() if e.get("homepage_link"))
+    entry["evaluator"] = "model-developer"  # Epoch: the link then names where the scores came from.
+    (tmp_path / "benchmarks.json").write_text(json.dumps(reg), encoding="utf-8")
+    b = EpochAdapter({}).benchmarks(tmp_path).set_index("source_slug")
+    assert b.loc[entry["slug"], "homepage"] is None
+
+
+@pytest.mark.parametrize(
+    ("entry", "expected"),
+    [
+        ({"evaluator": "benchmark-creator", "homepage_link": "https://arcprize.org/"}, "maintainer"),
+        (
+            {"evaluator": "benchmark-creator", "homepage_link": "https://artificialanalysis.ai/evaluations/scicode"},
+            "third_party",
+        ),  # SciCode: the leaderboard Epoch mirrors is run by Artificial Analysis.
+        ({"evaluator": None, "homepage_link": "https://artificialanalysis.ai/evaluations/critpt"}, "third_party"),
+        ({"evaluator": "model-developer", "homepage_link": None}, "unknown"),  # Numbers compiled from papers.
+        ({"evaluator": "epoch-ai"}, "third_party"),
+        ({}, "unknown"),  # No registry entry: never assume a maintainer ran it.
+    ],
+)
+def test_default_run_by_comes_from_registry_evaluator(entry, expected):
+    assert epoch._default_run_by(entry) == expected

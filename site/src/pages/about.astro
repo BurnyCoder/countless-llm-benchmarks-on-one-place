@@ -1,0 +1,100 @@
+---
+// Methodology, in plain words first and precise terms second. Every threshold shown is read from the build's method
+// settings (config/settings.yaml via `llmbench build`), never typed into this page.
+import Base from '../layouts/Base.astro';
+import { RUN_BY_LABEL, summary, url } from '../lib/data';
+
+const mth = summary.method;
+// Effort order from the build settings, with "not stated" placed at its configured rank.
+const efforts = [...Object.entries(mth.effort_rank), ['not stated', mth.unstated_rank] as [string, number]]
+  .sort((a, b) => b[1] - a[1])
+  .map(([e]) => e);
+const indep = mth.independent_run_by.map((r) => RUN_BY_LABEL[r] ?? r);
+---
+
+<Base title="About" description="How scores are collected, matched and chosen.">
+  <h1>About and methodology</h1>
+  <p class="lede">
+    This project copies published benchmark scores for language models from public leaderboards and puts them side by
+    side. It does not run models itself. The code and the processed data are open:
+    <a href="https://github.com/BurnyCoder/countless-llm-benchmarks-on-one-place">GitHub repository</a>.
+  </p>
+
+  <h2 id="pipeline">What happens on each refresh</h2>
+  <ol>
+    <li><strong>Fetch.</strong> Each source adapter downloads the source's published data and parses it into one row per reported score, keeping who ran it, the settings and the licence.</li>
+    <li><strong>Check.</strong> A refresh that loses many rows or benchmarks, has values outside the unit's range, or fails to parse is rejected and the last good copy is kept.</li>
+    <li><strong>Match names.</strong> Model names from each source are mapped to canonical models (below). Benchmarks are matched only by exact (source, name) pairs listed in the catalog file <code>config/benchmarks.yaml</code>.</li>
+    <li><strong>Choose headline scores.</strong> One score per model and benchmark is shown in the matrix (below); all others stay in the provenance.</li>
+    <li><strong>Publish.</strong> The build is published only if it keeps at least {Math.round(mth.min_cell_ratio * 100)}% of the previous build's scores and a main source refreshed within {mth.stale_days} days.</li>
+  </ol>
+
+  <h2 id="headline">How the headline score is chosen</h2>
+  <p>
+    A model often has several scores on one benchmark: from different evaluators, reasoning settings or dates. The
+    matrix shows one, picked by a fixed rule that never looks at the score itself, because picking the highest of
+    several noisy measurements would inflate every cell. In order:
+  </p>
+  <ol>
+    <li>An <strong>independent</strong> run beats one reported by the model's developer or by an unknown evaluator. Independent means: {indep.join(' or ')}.</li>
+    <li>Then the <strong>highest reasoning effort</strong>: {efforts.join(' > ')}. An effort the source does not state is usually the provider's default, so it ranks above an explicit "none" (reasoning switched off). For extended-thinking runs with a token budget, the larger budget wins.</li>
+    <li>Then a run of the <strong>plain model</strong> beats one with a named scaffold or variant.</li>
+    <li>Then the <strong>latest evaluation date</strong>, then the latest source snapshot, then a fixed id (so rebuilds are identical). When that last step decides between different values, the cell is marked as a tie ({summary.n_tie_broken_cells.toLocaleString('en-US')} of {summary.n_cells.toLocaleString('en-US')} cells).</li>
+  </ol>
+
+  <h2 id="run-by">Who ran an evaluation</h2>
+  <p>
+    Mirrored leaderboard rows usually cite where each score came from. The host of that link decides: a model
+    developer's own site means developer-reported; an independent evaluator's site (Epoch AI, Artificial Analysis, HELM,
+    and others listed in the code) means third party; a leaderboard whose maintainers run every model themselves means
+    maintainer. Paper venues (arXiv, JMLR, OpenReview, NeurIPS, ACL Anthology) stay "unknown", because a paper may be
+    the benchmark's own or a developer's report. Rows without a usable link take the default from Epoch AI's benchmark
+    registry: benchmark-creator leaderboards count as maintainer-run, pages compiled from model developers' reports
+    count as unknown. Who ran each score is listed in its provenance.
+  </p>
+
+  <h2 id="flags">Marks and flags</h2>
+  <dl class="facts">
+    <dt><span class="not-indep">Italic</span>, hollow dot</dt>
+    <dd>No independent run exists for that model and benchmark: the score was reported by the model's developer, or the source does not say who ran it. Tables and the matrix use italics with an asterisk; charts draw a hollow dot.</dd>
+    <dt><span class="badge bad">conflict</span></dt>
+    <dd>Independent reports for the same model, benchmark, reasoning effort, thinking budget and scaffold differ by more than {mth.conflict_pp} percentage points (percent-scored benchmarks only). Usually different benchmark versions, prompts or subsets: check the provenance.</dd>
+    <dt><span class="badge">tie</span>, <span class="tie">dotted underline</span></dt>
+    <dd>Two or more reports tie on every step of the headline rule but give different values, so the fixed id decided which one is shown. Both are in the provenance.</dd>
+    <dt>Percentile</dt>
+    <dd>The model's rank among all models with a headline score on that benchmark, divided by their number, times 100 (best = 100; ties share their average rank; direction-aware for lower-is-better metrics). It makes columns with different units comparable by colour, but it depends on which models a benchmark happens to cover.</dd>
+    <dt>Blank cell</dt>
+    <dd>No score was found. Blank never means zero.</dd>
+  </dl>
+
+  <h2 id="models">How model names are matched</h2>
+  <p>
+    The same model appears under many names ("claude-3-7-sonnet-20250219", "Claude 3.7 Sonnet (16K thinking)"). Names
+    are mapped to a canonical model in this order: a reviewed alias list; the source's own model registry; the model
+    group a source assigns; an exact normalized name including the snapshot date; the normalized name without the date.
+    If a name matches more than one model it is reported as unresolved and left out, and there is no fuzzy matching, so
+    two different models are never merged by similarity. The canonical grouping currently follows Epoch AI's model
+    groups, including their choices (for example, a chat-tuned and a base checkpoint can share one group).
+    Reasoning effort, snapshot date and scaffold are kept as separate fields, never folded into the model.
+  </p>
+
+  <h2 id="limits">Limitations</h2>
+  <ul>
+    <li>Scores are copied as published. Different sources may use different prompts, subsets or versions under one benchmark name; the conflict flag catches only large disagreements.</li>
+    <li>Coverage is uneven: popular models and benchmarks have many scores, others few. Percentiles and "best score" depend on that coverage.</li>
+    <li>{summary.n_sources === 1 ? 'Only one source is ingested so far; more leaderboards are being added.' : `${summary.n_sources} sources are ingested.`}</li>
+  </ul>
+
+  <h2 id="cite">How to cite and licensing</h2>
+  <p>
+    Cite the original source of any score you use (its link is in the score's provenance) and, for the compilation,
+    this repository with the data date ({summary.as_of}). Code is MIT-licensed; the catalog and analysis are CC BY 4.0;
+    scores keep their sources' licences, listed on the <a href={url('/sources/')}>Sources</a> page.
+  </p>
+  <h2 id="takedown">Corrections and takedown</h2>
+  <p>
+    Found a wrong score, a wrong name match, or data that should not be here? Open an issue on
+    <a href="https://github.com/BurnyCoder/countless-llm-benchmarks-on-one-place/issues">GitHub</a>. Data a rights holder
+    asks us to remove is taken out at the next refresh.
+  </p>
+</Base>

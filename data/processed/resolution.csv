@@ -1,0 +1,1312 @@
+source_id,raw_model,model_id,method
+epoch,Aria,unknown/aria,registry
+epoch,Baichuan 2-7B,baichuan/baichuan-2-7b,group
+epoch,Baichuan-13B-Base,baichuan/baichuan-1-13b,registry
+epoch,Baichuan-2-13B-Base,baichuan/baichuan2-13b,registry
+epoch,Baichuan-2-7B-Base,baichuan/baichuan-2-7b,registry
+epoch,Baichuan-7B,baichuan/baichuan1-7b,registry
+epoch,Baichuan2-13B,baichuan/baichuan2-13b,group
+epoch,Baichuan2-13B-Chat,unknown/baichuan2-13b-chat,registry
+epoch,Beam 1.0,reflection/beam-1-0,group
+epoch,ByteVideoLLM-14B,unknown/bytevideollm-14b,registry
+epoch,Cerebras-GPT-13B,cerebras-systems/cerebras-gpt-13b,registry
+epoch,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,unknown/chat-uni-vi-7b-v1-5-100k-sg-wv,registry
+epoch,Chat-UniVi-7B-v1.5,unknown/chat-univi-7b-v1-5,key
+epoch,Chinchilla (70B),google/chinchilla,registry
+epoch,Claude 2,anthropic/claude-2,group
+epoch,Claude 3 Haiku,anthropic/claude-3-haiku,group
+epoch,Claude 3 Opus,anthropic/claude-3-opus,group
+epoch,Claude 3 Sonnet,anthropic/claude-3-sonnet,group
+epoch,Claude 3.5 Haiku,anthropic/claude-3-5-haiku,group
+epoch,Claude 3.5 Sonnet,anthropic/claude-3-5-sonnet,group
+epoch,Claude 3.5 Sonnet (October 2024),anthropic/claude-3-5-sonnet-october-2024,group
+epoch,Claude 3.7 Sonnet,anthropic/claude-3-7-sonnet,group
+epoch,Claude Fable 5,anthropic/claude-fable-5,group
+epoch,Claude Fable 5.1,anthropic/claude-fable-5-1,group
+epoch,Claude Fable 5.2,anthropic/claude-fable-5-2,group
+epoch,Claude Haiku 4.5,anthropic/claude-haiku-4-5,group
+epoch,Claude Haiku 5.5,anthropic/claude-haiku-5-5,group
+epoch,Claude Instant,anthropic/claude-instant,group
+epoch,Claude Opus 4,anthropic/claude-opus-4,group
+epoch,Claude Opus 4.1,anthropic/claude-opus-4-1,group
+epoch,Claude Opus 4.5,anthropic/claude-opus-4-5,group
+epoch,Claude Opus 4.6,anthropic/claude-opus-4-6,group
+epoch,Claude Opus 4.7,anthropic/claude-opus-4-7,group
+epoch,Claude Opus 4.8,anthropic/claude-opus-4-8,group
+epoch,Claude Opus 5,anthropic/claude-opus-5,group
+epoch,Claude Opus 5.5,anthropic/claude-opus-5-5,group
+epoch,Claude Sonnet 4,anthropic/claude-sonnet-4,group
+epoch,Claude Sonnet 4.5,anthropic/claude-sonnet-4-5,group
+epoch,Claude Sonnet 4.6,anthropic/claude-sonnet-4-6,group
+epoch,Claude Sonnet 5,anthropic/claude-sonnet-5,group
+epoch,Claude Sonnet 5.5,anthropic/claude-sonnet-5-5,group
+epoch,CodeQwen1.5-7B,unknown/codeqwen1-5-7b,registry
+epoch,Composer 2.5,cursor/composer-2-5,registry
+epoch,DeepSeek Coder 33B,deepseek/deepseek-coder-33b,group
+epoch,DeepSeek Coder 6.7B,deepseek/deepseek-coder-6-7b,group
+epoch,DeepSeek V4 Flash 0731,deepseek/deepseek-v4-flash-0731,group
+epoch,DeepSeek V4 Pro 0813,deepseek/deepseek-v4-pro-0813,group
+epoch,DeepSeek V4.1 Flash,deepseek/deepseek-v4-1-flash,group
+epoch,DeepSeek V4.1 Flash 1017,deepseek/deepseek-v4-1-flash-1017,group
+epoch,DeepSeek-Coder-V2-Base,deepseek/deepseek-coder-v2-236b,registry
+epoch,DeepSeek-Coder-V2-Instruct,deepseek/deepseek-coder-v2-236b,registry
+epoch,DeepSeek-Coder-V2-Lite-Base,unknown/deepseek-coder-v2-lite-base,registry
+epoch,DeepSeek-Coder-V2-Lite-Instruct,unknown/deepseek-coder-v2-lite-instruct,registry
+epoch,DeepSeek-R1,deepseek/deepseek-r1,registry
+epoch,DeepSeek-R1 (May 2025),deepseek/deepseek-r1-may-2025,group
+epoch,DeepSeek-R1-0528,deepseek/deepseek-r1-may-2025,registry
+epoch,DeepSeek-R1-Distill-Llama-70B,deepseek/deepseek-r1-distill-llama-70b,registry
+epoch,DeepSeek-R1-Distill-Qwen-1.5B,deepseek/deepseek-r1-distill-qwen-1-5b,registry
+epoch,DeepSeek-R1-Distill-Qwen-14B,deepseek/deepseek-r1-distill-qwen-14b,registry
+epoch,DeepSeek-R1-Distill-Qwen-32B,deepseek/deepseek-r1-distill-qwen-32b,registry
+epoch,DeepSeek-V2,deepseek/deepseek-v2-moe-236b-may-2024,registry
+epoch,"DeepSeek-V2 (MoE-236B, May 2024)",deepseek/deepseek-v2-moe-236b-may-2024,group
+epoch,DeepSeek-V2.5,deepseek/deepseek-v2-5-sep-2024,registry
+epoch,DeepSeek-V3,deepseek/deepseek-v3,registry
+epoch,DeepSeek-V3 (Mar 2025),deepseek/deepseek-v3-mar-2025,group
+epoch,DeepSeek-V3-0324,deepseek/deepseek-v3-mar-2025,registry
+epoch,DeepSeek-V3-Base,deepseek/deepseek-v3,registry
+epoch,DeepSeek-V3.1,deepseek/deepseek-v3-1,registry
+epoch,DeepSeek-V3.1-Terminus,deepseek/deepseek-v3-1-terminus,registry
+epoch,DeepSeek-V3.1_thinking,deepseek/deepseek-v3-1,registry
+epoch,DeepSeek-V3.2,deepseek/deepseek-v3-2,group
+epoch,DeepSeek-V3.2-Exp,deepseek/deepseek-v3-2-exp,registry
+epoch,DeepSeek-V3.2-Exp_high,deepseek/deepseek-v3-2-exp,registry
+epoch,DeepSeek-V3.2-Exp_thinking,deepseek/deepseek-v3-2-exp,registry
+epoch,DeepSeek-V3.2-Exp_unknown,deepseek/deepseek-v3-2-exp,registry
+epoch,DeepSeek-V3.2-Speciale,deepseek/deepseek-v3-2-speciale,registry
+epoch,DeepSeek-V4-Flash,deepseek/deepseek-v4-flash,group
+epoch,DeepSeek-V4-Pro,deepseek/deepseek-v4-pro,group
+epoch,Dolly 2.0-12b,databricks/dolly-2-0-12b,group
+epoch,Doubao Seed 1.8,bytedance/doubao-seed-1-8,group
+epoch,Dracarys2-72B-Instruct,unknown/dracarys2-72b-instruct,registry
+epoch,Dracarys2-Llama-3.1-70B-Instruct,unknown/dracarys2-llama-3-1-70b-instruct,registry
+epoch,Ergo,amazon/amazon-ergo,registry
+epoch,Eurus-2-7B-PRIME,tsinghua-university/eurus-2-7b-prime,registry
+epoch,Falcon 2 11B,technology-innovation-institute/falcon-2-11b,group
+epoch,Falcon-180B,technology-innovation-institute/falcon-180b,group
+epoch,Falcon-40B,technology-innovation-institute/falcon-40b,group
+epoch,Falcon-7B,technology-innovation-institute/falcon-7b,group
+epoch,GLM-4.5-Air,z-ai/glm-4-5-air,registry
+epoch,GLM-4.7,z-ai/glm-4-7,group
+epoch,GLM-5,z-ai/glm-5,group
+epoch,GLM-5.1,z-ai/glm-5-1,group
+epoch,GLM-5.2,z-ai/glm-5-2,group
+epoch,GLM-5.3,z-ai/glm-5-3,group
+epoch,GLM-5.3-Flash,z-ai/glm-5-3-flash,group
+epoch,GLaM (MoE),google/glam,registry
+epoch,GPT-3.5 Turbo (Jan 2024),openai/gpt-3-5-turbo-jan-2024,group
+epoch,GPT-3.5 Turbo (Jun 2023),openai/gpt-3-5-turbo-jun-2023,group
+epoch,GPT-3.5 Turbo (Nov 2023),openai/gpt-3-5-turbo-nov-2023,group
+epoch,GPT-4 (Jun 2023),openai/gpt-4-jun-2023,group
+epoch,GPT-4 (Mar 2023),openai/gpt-4-mar-2023,group
+epoch,GPT-4 Turbo (Apr 2024),openai/gpt-4-turbo-apr-2024,group
+epoch,GPT-4 Turbo (Nov 2023),openai/gpt-4-turbo-nov-2023,group
+epoch,GPT-4.1,openai/gpt-4-1,group
+epoch,GPT-4.1 mini,openai/gpt-4-1-mini,group
+epoch,GPT-4.1 nano,openai/gpt-4-1-nano,group
+epoch,GPT-4.5,openai/gpt-4-5,group
+epoch,GPT-4o (Aug 2024),openai/gpt-4o-aug-2024,group
+epoch,GPT-4o (May 2024),openai/gpt-4o-may-2024,group
+epoch,GPT-4o (Nov 2024),openai/gpt-4o-nov-2024,group
+epoch,GPT-4o mini,openai/gpt-4o-mini,group
+epoch,GPT-5,openai/gpt-5,group
+epoch,GPT-5 Pro,openai/gpt-5-pro,group
+epoch,GPT-5 mini,openai/gpt-5-mini,group
+epoch,GPT-5 nano,openai/gpt-5-nano,group
+epoch,GPT-5.1,openai/gpt-5-1,group
+epoch,GPT-5.2,openai/gpt-5-2,group
+epoch,GPT-5.2 Pro,openai/gpt-5-2-pro,group
+epoch,GPT-5.4,openai/gpt-5-4,group
+epoch,GPT-5.4 Mini,openai/gpt-5-4-mini,group
+epoch,GPT-5.4 Nano,openai/gpt-5-4-nano,group
+epoch,GPT-5.4 Pro,openai/gpt-5-4-pro,group
+epoch,GPT-5.5,openai/gpt-5-5,group
+epoch,GPT-5.5 Pro,openai/gpt-5-5-pro,group
+epoch,GPT-5.6 Luna,openai/gpt-5-6-luna,group
+epoch,GPT-5.6 Sol,openai/gpt-5-6-sol,group
+epoch,GPT-5.6 Terra,openai/gpt-5-6-terra,group
+epoch,GPT-6 Astra,openai/gpt-6-astra,group
+epoch,GPT-6 Luna,openai/gpt-6-luna,group
+epoch,GPT-6 Sol,openai/gpt-6-sol,group
+epoch,GPT-6.1 Sol,openai/gpt-6-1-sol,group
+epoch,GPT-6.1 Terra,openai/gpt-6-1-terra,group
+epoch,GPT-6.2 Astra,openai/gpt-6-2-astra,group
+epoch,GPT-6.2 Sol,openai/gpt-6-2-sol,group
+epoch,Gemini 1.5 Flash (May 2024),google/gemini-1-5-flash-may-2024,group
+epoch,Gemini 1.5 Flash (Sep 2024),google/gemini-1-5-flash-sep-2024,group
+epoch,Gemini 1.5 Pro (May 2024),google/gemini-1-5-pro-may-2024,group
+epoch,Gemini 1.5 Pro (Sept 2024),google/gemini-1-5-pro-sept-2024,group
+epoch,Gemini 2.0 Flash (Feb 2025),google/gemini-2-0-flash-feb-2025,group
+epoch,Gemini 2.0 Flash Thinking (Jan 2025),google/gemini-2-0-flash-thinking-jan-2025,group
+epoch,Gemini 2.0 Pro,google/gemini-2-0-pro,group
+epoch,Gemini 2.5 Flash (Apr 2025),google/gemini-2-5-flash-apr-2025,group
+epoch,Gemini 2.5 Flash (Jun 2025),google/gemini-2-5-flash-jun-2025,group
+epoch,Gemini 2.5 Flash (May 2025),google/gemini-2-5-flash-may-2025,group
+epoch,Gemini 2.5 Flash (Sep 2025),google/gemini-2-5-flash-sep-2025,group
+epoch,Gemini 2.5 Flash-Lite (Jun 2025),google/gemini-2-5-flash-lite-jun-2025,group
+epoch,Gemini 2.5 Pro (Jun 2025),google/gemini-2-5-pro-jun-2025,group
+epoch,Gemini 2.5 Pro (Mar 2025),google/gemini-2-5-pro-mar-2025,group
+epoch,Gemini 2.5 Pro (May 2025),google/gemini-2-5-pro-may-2025,group
+epoch,Gemini 3 Flash,google/gemini-3-flash,group
+epoch,Gemini 3 Pro,google/gemini-3-pro,group
+epoch,Gemini 3.1 Flash-Lite,google/gemini-3-1-flash-lite,group
+epoch,Gemini 3.1 Pro,google/gemini-3-1-pro,group
+epoch,Gemini 3.5 Flash,google/gemini-3-5-flash,group
+epoch,Gemini 3.5 Flash-Lite,google/gemini-3-5-flash-lite,group
+epoch,Gemini 3.6 Flash,google/gemini-3-6-flash,group
+epoch,Gemini 3.7 Flash,google/gemini-3-7-flash,group
+epoch,Gemini 3.8 Flash,google/gemini-3-8-flash,group
+epoch,Gemini 4 Argon,google/gemini-4-argon,group
+epoch,Gemini 4 Carbon,google/gemini-4-carbon,group
+epoch,Gemini 4 Hydrogen,google/gemini-4-hydrogen,group
+epoch,Gemini 4 Neon,google/gemini-4-neon,group
+epoch,Gemma 2 27B,google/gemma-2-27b,group
+epoch,Gemma 2 9B,google/gemma-2-9b,group
+epoch,Gemma 2B,google/gemma-2b,group
+epoch,Gemma 3 27B,google/gemma-3-27b,group
+epoch,Gemma 4 26B A4B,google/gemma-4-26b-a4b,group
+epoch,Gemma 4 31B IT,google/gemma-4-31b-it,group
+epoch,Gemma 7B,google/gemma-7b,group
+epoch,Gopher (280B),google/gopher-280b,registry
+epoch,Grok 3,x-ai/grok-3,group
+epoch,Grok 4,x-ai/grok-4,group
+epoch,Grok 4 Fast,x-ai/grok-4-fast,group
+epoch,Grok 4.20,x-ai/grok-4-20,group
+epoch,Grok 4.3 Beta,x-ai/grok-4-3-beta,group
+epoch,Grok 4.5,x-ai/grok-4-5,group
+epoch,Grok 4.6,x-ai/grok-4-6,group
+epoch,Grok 4.7,x-ai/grok-4-7,group
+epoch,Grok-2 (Dec 2024),x-ai/grok-2-dec-2024,group
+epoch,Grok-3 mini,x-ai/grok-3-mini,group
+epoch,Hermes-2-Theta-Llama-3-70B,nous-research/hermes-2-theta-llama-3-70b,registry
+epoch,INTELLECT-1,prime-intellect/intellect-1,group
+epoch,INTELLECT-1-Instruct,prime-intellect/intellect-1,registry
+epoch,Inflection-1,inflection-ai/inflection-1,registry
+epoch,Inkling,thinkingmachines/inkling,registry
+epoch,Inkling 2 Mini,thinkingmachines/inkling-2-mini,group
+epoch,Inkling-Small,thinkingmachines/inkling-small,group
+epoch,Inkling_high,thinkingmachines/inkling,registry
+epoch,Inkling_xhigh,thinkingmachines/inkling,registry
+epoch,InternVL-Chat-V1-5,unknown/internvl-chat-v1-5,registry
+epoch,InternVL-Chat-ViT-6B-Vicuna-13B,unknown/internvl-chat-vit-6b-vicuna-13b,registry
+epoch,InternVL-Chat-ViT-6B-Vicuna-7B,unknown/internvl-chat-vit-6b-vicuna-7b,registry
+epoch,InternVL2-40B,shanghai-ai-lab/internvl2-40b,registry
+epoch,InternVL2_5-78B,shanghai-ai-lab/internvl2-5-78b,registry
+epoch,Kimi K2 (Jul 2025),moonshotai/kimi-k2-jul-2025,group
+epoch,Kimi K2 Thinking,moonshotai/kimi-k2-thinking,group
+epoch,Kimi K2.5,moonshotai/kimi-k2-5,group
+epoch,Kimi K2.6,moonshotai/kimi-k2-6,group
+epoch,Kimi K2.7 Code,moonshotai/kimi-k2-7-code,group
+epoch,Kimi K3,moonshotai/kimi-k3,group
+epoch,Kimi K3.1 Pro,moonshotai/kimi-k3-1-pro,group
+epoch,Kimi-K2-Instruct,moonshotai/kimi-k2-jul-2025,registry
+epoch,Kimi-K2-Instruct-0905,moonshotai/kimi-k2-sep-2025,registry
+epoch,LLaMA-13B,meta/llama-13b,registry
+epoch,LLaMA-33B,meta/llama-33b,registry
+epoch,LLaMA-65B,meta/llama-65b,registry
+epoch,LLaMA-7B,meta/llama-7b,registry
+epoch,LLaVA-OneVision 72B,unknown/llava-onevision-72b,registry
+epoch,LLaVA-Video-72B-Qwen2,unknown/llava-video-72b-qwen2,registry
+epoch,LLaVA-Video-7B-Qwen2,unknown/llava-video-7b-qwen2,registry
+epoch,LLaVA-Video-7B-Qwen2-TPO,unknown/llava-video-7b-qwen2-tpo,registry
+epoch,LinVT,unknown/linvt,registry
+epoch,LiveCC-7B-Instruct,unknown/livecc-7b-instruct,registry
+epoch,Llama 2-13B,meta/llama-2-13b,group
+epoch,Llama 2-34B,meta/llama-2-34b,group
+epoch,Llama 2-70B,meta/llama-2-70b,group
+epoch,Llama 2-7B,meta/llama-2-7b,group
+epoch,Llama 3-70B,meta/llama-3-70b,group
+epoch,Llama 3-8B,meta/llama-3-8b,group
+epoch,Llama 3.1-405B,meta/llama-3-1-405b,group
+epoch,Llama 3.1-70B,meta/llama-3-1-70b,group
+epoch,Llama 3.1-8B,meta/llama-3-1-8b,group
+epoch,Llama 3.2 90B,meta/llama-3-2-90b,group
+epoch,Llama 3.3 70B,meta/llama-3-3-70b,group
+epoch,Llama 4 Maverick,meta/llama-4-maverick,group
+epoch,Llama 4 Scout,meta/llama-4-scout,group
+epoch,Llama-2-13b,meta/llama-2-13b,registry
+epoch,Llama-2-13b-chat,meta/llama-2-13b,registry
+epoch,Llama-2-34b,meta/llama-2-34b,registry
+epoch,Llama-2-70b-chat,meta/llama-2-70b,registry
+epoch,Llama-2-70b-chat-hf,meta/llama-2-70b,registry
+epoch,Llama-2-70b-hf,meta/llama-2-70b,key
+epoch,Llama-2-7b,meta/llama-2-7b,registry
+epoch,Llama-3.1-405B,meta/llama-3-1-405b,registry
+epoch,Llama-3.1-405B-Instruct,meta/llama-3-1-405b,registry
+epoch,Llama-3.1-70B-Instruct,meta/llama-3-1-70b,registry
+epoch,Llama-3.1-8B-Instruct,meta/llama-3-1-8b,registry
+epoch,Llama-3.1-Tulu-3-70B-DPO,allen-institute-for-ai/tulu-3-tülu-3-70b,registry
+epoch,Llama-3.2-11B-Vision-Instruct,meta/llama-3-2-11b,registry
+epoch,Llama-3.2-1B-Instruct,meta/llama-3-2-1b,registry
+epoch,Llama-3.2-3B-Instruct,meta/llama-3-2-3b,registry
+epoch,Llama-3.2-90B-Vision-Instruct,meta/llama-3-2-90b,registry
+epoch,Llama-3.3-70B-Instruct,meta/llama-3-3-70b,registry
+epoch,Llama-4-Maverick-17B-128E-Instruct,meta/llama-4-maverick,registry
+epoch,Llama-4-Maverick-17B-128E-Instruct-FP8,meta/llama-4-maverick,registry
+epoch,Llama-4-Scout-17B-16E-Instruct,meta/llama-4-scout,registry
+epoch,LongVA-7B,unknown/longva-7b,registry
+epoch,MM1-3B-Chat,unknown/mm1-3b-chat,registry
+epoch,MM1-7B-Chat,unknown/mm1-7b-chat,registry
+epoch,MPT-30B,mosaicml/mpt-30b,group
+epoch,MPT-7B,mosaicml/mpt-7b,group
+epoch,Megatron-Turing NLG 530B,microsoft/megatron-turing-nlg-530b,registry
+epoch,Meta-Llama-3-70B,meta/llama-3-70b,registry
+epoch,Meta-Llama-3-70B-Instruct,meta/llama-3-70b,registry
+epoch,Meta-Llama-3-8B,meta/llama-3-8b,registry
+epoch,Meta-Llama-3-8B-Instruct,meta/llama-3-8b,registry
+epoch,MiniCPM-V-2_6,unknown/minicpm-v-2-6,registry
+epoch,MiniCPM-o-2_6,unknown/minicpm-o-2-6,registry
+epoch,MiniMax-M1-80k,minimax/minimax-m1-80k,registry
+epoch,MiniMax-M2,minimax/minimax-m2,registry
+epoch,MiniMax-M2.1,minimax/minimax-m2-1,registry
+epoch,MiniMax-M2.5,minimax/minimax-m2-5,registry
+epoch,MiniMax-M2.7,minimax/minimax-m2-7,registry
+epoch,MiniMax-M3,minimax/minimax-m3,registry
+epoch,MiniMax-M3_none,minimax/minimax-m3,registry
+epoch,Mistral 7B v0.1,mistralai/mistral-7b-v0-1,group
+epoch,Mistral Large,mistralai/mistral-large,group
+epoch,Mistral Large 2 (Jul 2024),mistralai/mistral-large-2-jul-2024,group
+epoch,Mistral Large 4,mistralai/mistral-large-4,group
+epoch,Mistral Large 4 Preview,mistralai/mistral-large-4-preview,group
+epoch,Mistral Medium 3,mistralai/mistral-medium-3,group
+epoch,Mistral Medium 3.5,mistralai/mistral-medium-3-5,group
+epoch,Mistral NeMo,mistralai/mistral-nemo,group
+epoch,Mistral-7B-Instruct-v0.1,mistralai/mistral-7b-v0-1,registry
+epoch,Mistral-7B-Instruct-v0.2,mistralai/mistral-7b-v0-2,registry
+epoch,Mistral-7B-Instruct-v0.3,mistralai/mistral-7b-v0-3,registry
+epoch,Mistral-7B-v0.1,mistralai/mistral-7b-v0-1,registry
+epoch,Mistral-Nemo-Base-2407,mistralai/mistral-nemo,registry
+epoch,Mistral-Nemo-Instruct-2407,mistralai/mistral-nemo,registry
+epoch,Mixtral 8x22B,mistralai/mixtral-8x22b,group
+epoch,Mixtral 8x7B,mistralai/mixtral-8x7b,group
+epoch,Mixtral-8x22B-Instruct-v0.1,mistralai/mixtral-8x22b,registry
+epoch,Mixtral-8x22B-v0.1,mistralai/mixtral-8x22b,registry
+epoch,Mixtral-8x7B-Instruct-v0.1,mistralai/mixtral-8x7b,registry
+epoch,Mixtral-8x7B-v0.1,mistralai/mixtral-8x7b,registry
+epoch,Muse Ember,meta/muse-ember,group
+epoch,Muse Spark,meta/muse-spark,group
+epoch,Muse Spark 1.1,meta/muse-spark-1-1,group
+epoch,Muse Spark 1.2,meta/muse-spark-1-2,group
+epoch,Muse Spark 1.3,meta/muse-spark-1-3,group
+epoch,Muse Spark Open,meta/muse-spark-open,group
+epoch,Muse Wonder,meta/muse-wonder,group
+epoch,Muse-Spark-Open-816B-A42B_high,meta/muse-spark-open,registry
+epoch,Muse-Spark-Open-816B-A42B_low,meta/muse-spark-open,registry
+epoch,Muse-Spark-Open-816B-A42B_medium,meta/muse-spark-open,registry
+epoch,Muse-Spark-Open-816B-A42B_unknown,meta/muse-spark-open,registry
+epoch,Muse-Spark-Open-816B-A42B_xhigh,meta/muse-spark-open,registry
+epoch,NVILA-8B,nvidia/nvila-8b,registry
+epoch,Nemotron 3 Ultra,nvidia/nemotron-3-ultra,group
+epoch,Nemotron-4 15B,nvidia/nemotron-4-15b,registry
+epoch,OLMo-2-1124-13B-Instruct,allen-institute-for-ai/olmo-2-furious-13b,registry
+epoch,Oryx-1.5-32B,unknown/oryx-1-5-32b,registry
+epoch,PaLM 2-L,unknown/palm-2-l,registry
+epoch,PaLM 2-M,unknown/palm-2-m,registry
+epoch,PaLM 2-S,unknown/palm-2-s,registry
+epoch,PaLM 540B,google/palm-540b,registry
+epoch,PaLM 62B,unknown/palm-62b,registry
+epoch,Phi-1.5,microsoft/phi-1-5,group
+epoch,Phi-2,microsoft/phi-2,group
+epoch,Phi-3-medium-128k-instruct,microsoft/phi-3-medium-14b,registry
+epoch,Phi-3-mini-4k-instruct,microsoft/phi-3-mini-3-8b,registry
+epoch,Phi-3-small-8k-instruct,microsoft/phi-3-small-7-4b,registry
+epoch,Phi-3.5-MoE-instruct,microsoft/phi-3-5-moe,registry
+epoch,Phi-3.5-mini-instruct,microsoft/phi-3-5-mini,registry
+epoch,Phi-3.5-vision-instruct,unknown/phi-3-5-vision-instruct,registry
+epoch,Phi-4,microsoft/phi-4,group
+epoch,Phi-4-mini-instruct,microsoft/phi-4-mini,registry
+epoch,Pixtral-12B-2409,mistralai/pixtral-12b,registry
+epoch,QwQ-32B,qwen/qwq-32b,registry
+epoch,QwQ-32B (16K thinking),qwen/qwq-32b,registry
+epoch,QwQ-32B-Preview,qwen/qwq-32b-preview,registry
+epoch,Qwen 3.5 Flash (hosted 35B-A3B),qwen/qwen-3-5-flash-hosted-35b-a3b,group
+epoch,Qwen 3.5 Plus (hosted 397B-A17B),qwen/qwen-3-5-plus-hosted-397b-a17b,group
+epoch,Qwen 3.6 35B-A3B,qwen/qwen-3-6-35b-a3b,group
+epoch,Qwen 3.6 Flash,qwen/qwen-3-6-flash,group
+epoch,Qwen 3.6 Max (Preview),qwen/qwen-3-6-max-preview,group
+epoch,Qwen 3.6 Plus,qwen/qwen-3-6-plus,group
+epoch,Qwen 3.8 27B,qwen/qwen-3-8-27b,group
+epoch,Qwen 3.8 Max,qwen/qwen-3-8-max,group
+epoch,Qwen-14B,qwen/qwen-14b,registry
+epoch,Qwen-14B-Chat,qwen/qwen-14b,registry
+epoch,Qwen-1_8B,unknown/qwen-1-8b,registry
+epoch,Qwen-7B,qwen/qwen-7b,registry
+epoch,Qwen-VL-Chat,unknown/qwen-vl-chat,registry
+epoch,Qwen-VL-Max,unknown/qwen-vl-max,registry
+epoch,Qwen/Qwen3-235B-A22B-Thinking-2507,qwen/qwen3-235b-a22b-thinking-jul-2025,registry
+epoch,Qwen1.5-7B,qwen/qwen1-5-7b,registry
+epoch,Qwen2-72B,qwen/qwen2-72b,group
+epoch,Qwen2-VL-72B-Instruct,unknown/qwen2-vl-72b-instruct,registry
+epoch,Qwen2-VL-7B-Instruct,unknown/qwen2-vl-7b-instruct,registry
+epoch,Qwen2.5-72B,qwen/qwen2-5-72b,registry
+epoch,Qwen2.5-Coder (1.5B),qwen/qwen2-5-coder-1-5b,group
+epoch,Qwen2.5-Coder (7B),qwen/qwen2-5-coder-7b,group
+epoch,Qwen2.5-Coder-0.5B,unknown/qwen2-5-coder-0-5b,registry
+epoch,Qwen2.5-Coder-1.5B,qwen/qwen2-5-coder-1-5b,registry
+epoch,Qwen2.5-Coder-14B,unknown/qwen2-5-coder-14b,registry
+epoch,Qwen2.5-Coder-14B-Instruct,unknown/qwen2-5-coder-14b-instruct,registry
+epoch,Qwen2.5-Coder-32B,qwen/qwen2-5-coder-32b,registry
+epoch,Qwen2.5-Coder-32B-Instruct,qwen/qwen2-5-coder-32b-instruct,registry
+epoch,Qwen2.5-Coder-3B,unknown/qwen2-5-coder-3b,registry
+epoch,Qwen2.5-Coder-3B-Instruct,unknown/qwen2-5-coder-3b-instruct,registry
+epoch,Qwen2.5-Coder-7B,qwen/qwen2-5-coder-7b,registry
+epoch,Qwen2.5-Coder-7B-Instruct,qwen/qwen2-5-coder-7b,registry
+epoch,Qwen2.5-Max,qwen/qwen2-5-max,group
+epoch,Qwen2.5-VL-72B-Instruct,qwen/qwen2-5-72b,registry
+epoch,Qwen3-14B,qwen/qwen3-14b,group
+epoch,Qwen3-235B-A22B,qwen/qwen3-235b-a22b,registry
+epoch,Qwen3-235B-A22B-Instruct (Jul 2025),qwen/qwen3-235b-a22b-instruct-jul-2025,group
+epoch,Qwen3-235B-A22B-Instruct-2507,qwen/qwen3-235b-a22b-instruct-jul-2025,registry
+epoch,Qwen3-235B-A22B-Thinking (Jul 2025),qwen/qwen3-235b-a22b-thinking-jul-2025,group
+epoch,Qwen3-235B-A22B-Thinking-2507,qwen/qwen3-235b-a22b-thinking-jul-2025,registry
+epoch,Qwen3-30B-A3B,qwen/qwen3-30b-a3b,registry
+epoch,Qwen3-30B-A3B-Instruct (Jul 2025),qwen/qwen3-30b-a3b-instruct-jul-2025,group
+epoch,Qwen3-30B-A3B-Thinking (Jul 2025),qwen/qwen3-30b-a3b-thinking-jul-2025,group
+epoch,Qwen3-30B-A3B_none,qwen/qwen3-30b-a3b,registry
+epoch,Qwen3-32B,qwen/qwen3-32b,registry
+epoch,Qwen3-32B_none,qwen/qwen3-32b,registry
+epoch,Qwen3-8B,qwen/qwen3-8b,group
+epoch,Qwen3-Coder-480B-A35B-Instruct,qwen/qwen3-coder-480b-a35b,registry
+epoch,Qwen3-Max,qwen/qwen3-max,group
+epoch,Qwen3.5 397B-A17B,qwen/qwen3-5-397b-a17b,group
+epoch,Qwen3.5-35B-A3B,qwen/qwen3-5-35b-a3b,group
+epoch,Qwen3.5-9B,qwen/qwen3-5-9b,group
+epoch,Qwen3.6 27B,qwen/qwen3-6-27b,group
+epoch,Qwen3.7-Max,qwen/qwen3-7-max,group
+epoch,Qwen3.7-Plus,qwen/qwen3-7-plus,group
+epoch,Qwen3.8 Max (0902),qwen/qwen3-8-max-0902,group
+epoch,Qwen4-Max,qwen/qwen4-max,group
+epoch,RedPajama-INCITE-7B-Base,unknown/redpajama-incite-7b-base,registry
+epoch,Ring-2.6-1T,ant-group/ring-2-6-1t,registry
+epoch,ST-LLM,unknown/st-llm,registry
+epoch,SliME-Llama3-8B,unknown/slime-llama3-8b,registry
+epoch,Stable Beluga 2,stability-ai/stable-beluga-2,group
+epoch,StableBeluga2,stability-ai/stable-beluga-2,registry
+epoch,StarCoder 2 15B,hugging-face/starcoder-2-15b,group
+epoch,StarCoder 2 3B,hugging-face/starcoder-2-3b,group
+epoch,StarCoder 2 7B,hugging-face/starcoder-2-7b,group
+epoch,Switch-Base,unknown/switch-base,registry
+epoch,Switch-Large,unknown/switch-large,registry
+epoch,T5-11B,google/t5-11b,registry
+epoch,T5-3B,google/t5-3b,registry
+epoch,T5-Base,unknown/t5-base,registry
+epoch,T5-Large,unknown/t5-large,registry
+epoch,T5-Small,unknown/t5-small,registry
+epoch,TimeMarker,unknown/timemarker,registry
+epoch,VITA,unknown/vita,registry
+epoch,VITA-1.5,unknown/vita-1-5,registry
+epoch,ViLAMP-llava-qwen,unknown/vilamp-llava-qwen,registry
+epoch,Video-CCAM-7B-v1.2,unknown/video-ccam-7b-v1-2,registry
+epoch,Video-LLaVA-7B,unknown/video-llava-7b,registry
+epoch,Video-XL-7B,unknown/video-xl-7b,registry
+epoch,VideoChat-Flash-Qwen2-7B_res448,unknown/videochat-flash-qwen2-7b-res448,registry
+epoch,VideoLLAMA2-7B,unknown/videollama2-7b,registry
+epoch,VideoLLAMA3-7B,unknown/videollama3-7b,registry
+epoch,WizardLM-2-8x22B,microsoft/wizardlm-2-8x22b,registry
+epoch,XGen-7B,salesforce/xgen-7b,group
+epoch,Yi 6B,01-ai/yi-6b,group
+epoch,Yi-1.5-34B-Chat,01-ai/yi-1-5-34b,registry
+epoch,Yi-34B,01-ai/yi-34b,registry
+epoch,Yi-34B-Chat,01-ai/yi-34b,registry
+epoch,Yi-6B,01-ai/yi-6b,registry
+epoch,Yi-6B-Chat,01-ai/yi-6b,registry
+epoch,Yi-9B,unknown/yi-9b,registry
+epoch,Yi-large,01-ai/yi-large,registry
+epoch,ada,openai/gpt-3-medium,registry
+epoch,amazon.nova-lite-v1:0,amazon/amazon-nova-lite,registry
+epoch,amazon.nova-micro-v1:0,amazon/amazon-nova-micro,registry
+epoch,amazon.nova-pro-v1:0,amazon/amazon-nova-pro,registry
+epoch,babbage,openai/gpt-3-xl-babbage,registry
+epoch,beam-1.0_high,reflection/beam-1-0,registry
+epoch,beam-1.0_low,reflection/beam-1-0,registry
+epoch,beam-1.0_max,reflection/beam-1-0,registry
+epoch,beam-1.0_medium,reflection/beam-1-0,registry
+epoch,beam-1.0_unknown,reflection/beam-1-0,registry
+epoch,beam-1.0_xhigh,reflection/beam-1-0,registry
+epoch,blip2-opt-2.7b,salesforce-research/blip-2-q-former,registry
+epoch,bloom,hugging-face/bloom-176b,registry
+epoch,c4ai-command-a-03-2025,cohere/cohere-command-a,registry
+epoch,c4ai-command-r-08-2024,unknown/c4ai-command-r-08-2024,registry
+epoch,c4ai-command-r-plus-08-2024,cohere/command-r,registry
+epoch,chatglm2-6b,unknown/chatglm2-6b,registry
+epoch,chatgpt-4o-01-29-2025,openai/gpt-4o-jan-2025,registry
+epoch,chatgpt-4o-03-27-2025,openai/gpt-4o-mar-2025,registry
+epoch,chutes/DeepSeek-R1-0528,deepseek/deepseek-r1-may-2025,registry
+epoch,chutes/DeepSeek-V3-0324,deepseek/deepseek-v3-mar-2025,registry
+epoch,chutes/GLM-4.5-FP8,unknown/glm-4-5-fp8,registry
+epoch,chutes/Gemma-3-27b-It,google/gemma-3-27b,registry
+epoch,chutes/Llama-4-Maverick-17B-128E-Instruct,meta/llama-4-maverick,registry
+epoch,chutes/Llama-4-Scout-17B-16E Instruct,meta/llama-4-scout,registry
+epoch,chutes/QwQ-32B,qwen/qwq-32b,registry
+epoch,chutes/Qwen3-14B,qwen/qwen3-14b,registry
+epoch,chutes/Qwen3-235B-A22B,qwen/qwen3-235b-a22b,registry
+epoch,chutes/Qwen3-235B-A22B-Thinking-2507,qwen/qwen3-235b-a22b-thinking-jul-2025,registry
+epoch,chutes/Qwen3-30B-A3B,qwen/qwen3-30b-a3b,registry
+epoch,chutes/Qwen3-32B,qwen/qwen3-32b,registry
+epoch,chutes/Qwen3-8B,qwen/qwen3-8b,registry
+epoch,chutes/Qwen3-Next-80B-A3B-Instruct,unknown/qwen3-next-80b-a3b-instruct,registry
+epoch,chutes/gpt-oss-120b,openai/gpt-oss-120b,registry
+epoch,chutes/gpt-oss-120b_high,openai/gpt-oss-120b,registry
+epoch,claude-1.3,anthropic/claude-1-3,registry
+epoch,claude-2.0,anthropic/claude-2,registry
+epoch,claude-2.1,anthropic/claude-2-1,registry
+epoch,claude-3-5-haiku-20241022,anthropic/claude-3-5-haiku,registry
+epoch,claude-3-5-sonnet-20240620,anthropic/claude-3-5-sonnet,registry
+epoch,claude-3-5-sonnet-20241022,anthropic/claude-3-5-sonnet-october-2024,registry
+epoch,claude-3-7-sonnet-20250219,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_12K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_15K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_16K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_1K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_2K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_32K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_64K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_8K,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-7-sonnet-20250219_unknown,anthropic/claude-3-7-sonnet,registry
+epoch,claude-3-haiku-20240307,anthropic/claude-3-haiku,registry
+epoch,claude-3-opus-20240229,anthropic/claude-3-opus,registry
+epoch,claude-3-sonnet-20240229,anthropic/claude-3-sonnet,registry
+epoch,claude-fable-5,anthropic/claude-fable-5,registry
+epoch,claude-fable-5-1_high,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-1_low,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-1_max,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-1_medium,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-1_unknown,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-1_xhigh,anthropic/claude-fable-5-1,registry
+epoch,claude-fable-5-2-fallback_max,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_high,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_low,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_max,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_medium,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_unknown,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-2_xhigh,anthropic/claude-fable-5-2,registry
+epoch,claude-fable-5-fallback_max,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_high,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_low,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_max,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_medium,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_unknown,anthropic/claude-fable-5,registry
+epoch,claude-fable-5_xhigh,anthropic/claude-fable-5,registry
+epoch,claude-haiku-4-5-20251001,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_16K,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_1K,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_32K,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_59K,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_8K,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_low,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-4-5-20251001_unknown,anthropic/claude-haiku-4-5,registry
+epoch,claude-haiku-5-5_high,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_low,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_max,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_medium,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_none,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_unknown,anthropic/claude-haiku-5-5,registry
+epoch,claude-haiku-5-5_xhigh,anthropic/claude-haiku-5-5,registry
+epoch,claude-instant-1.1,anthropic/claude-instant,registry
+epoch,claude-instant-1.2,anthropic/claude-instant,registry
+epoch,claude-mythos-preview-early,anthropic/claude-mythos-preview,registry
+epoch,claude-opus-4-1-20250805,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-1-20250805_16K,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-1-20250805_24K,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-1-20250805_27K,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-1-20250805_32K,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-1-20250805_unknown,anthropic/claude-opus-4-1,registry
+epoch,claude-opus-4-20250514,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_12K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_16K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_1K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_27K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_2K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_32K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_8K,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-20250514_unknown,anthropic/claude-opus-4,registry
+epoch,claude-opus-4-5-20251101,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_128K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_16K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_32K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_48K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_59K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_64K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_8K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_high,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_low,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_unknown,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-6,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_120K,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_32K,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_64K,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_high,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_low,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_max,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_medium,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-6_unknown,anthropic/claude-opus-4-6,registry
+epoch,claude-opus-4-7,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_high,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_low,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_max,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_medium,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_unknown,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-7_xhigh,anthropic/claude-opus-4-7,registry
+epoch,claude-opus-4-8_high,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_low,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_max,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_medium,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_none,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_unknown,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-4-8_xhigh,anthropic/claude-opus-4-8,registry
+epoch,claude-opus-5,anthropic/claude-opus-5,registry
+epoch,claude-opus-5-5-fallback_max,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_high,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_low,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_max,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_medium,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_unknown,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-5_xhigh,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5_high,anthropic/claude-opus-5,registry
+epoch,claude-opus-5_low,anthropic/claude-opus-5,registry
+epoch,claude-opus-5_max,anthropic/claude-opus-5,registry
+epoch,claude-opus-5_medium,anthropic/claude-opus-5,registry
+epoch,claude-opus-5_unknown,anthropic/claude-opus-5,registry
+epoch,claude-opus-5_xhigh,anthropic/claude-opus-5,registry
+epoch,claude-sonnet-4-20250514,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_12K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_16K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_1K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_2K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_32K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_59K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_8K,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-20250514_unknown,anthropic/claude-sonnet-4,registry
+epoch,claude-sonnet-4-5-20250929,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_12K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_16K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_1K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_2K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_32K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_48K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_59K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_8K,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_low,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-5-20250929_unknown,anthropic/claude-sonnet-4-5,registry
+epoch,claude-sonnet-4-6,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_16K,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_32K,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_high,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_low,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_max,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_medium,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-4-6_unknown,anthropic/claude-sonnet-4-6,registry
+epoch,claude-sonnet-5,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5-5_high,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-5_low,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-5_max,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-5_medium,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-5_unknown,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-5_xhigh,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5_high,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5_low,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5_max,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5_medium,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5_unknown,anthropic/claude-sonnet-5,registry
+epoch,claude-sonnet-5_xhigh,anthropic/claude-sonnet-5,registry
+epoch,code-davinci-002,openai/davinci-002,registry
+epoch,codestral-2501,mistralai/codestral,registry
+epoch,codestral-2508,mistralai/codestral,registry
+epoch,codex-mini-2025-05-16,unknown/codex-mini-2025-05-16,registry
+epoch,cogito-671b-v2.1,deep-cogito/cogito-v2-1,registry
+epoch,command-a-plus-05-2026,cohere/command-a,registry
+epoch,computer-use-preview-2025-03-11,unknown/computer-use-preview-2025-03-11,registry
+epoch,curie,openai/gpt-3-6-7b,registry
+epoch,davinci,openai/gpt-3-175b-davinci,registry
+epoch,davinci-002,openai/gpt-3-175b-davinci,registry
+epoch,dbrx-instruct,databricks/dbrx,registry
+epoch,deepinfra/Qwen3-Next-80B-A3B-Instruct,unknown/qwen3-next-80b-a3b-instruct,registry
+epoch,deepseek-chat,deepseek/deepseek-v3-2,registry
+epoch,deepseek-coder-1.3b-base,deepseek/deepseek-coder-1-3b,registry
+epoch,deepseek-coder-33b-base,deepseek/deepseek-coder-33b,registry
+epoch,deepseek-coder-6.7b-base,deepseek/deepseek-coder-6-7b,registry
+epoch,deepseek-llm-67b-chat,deepseek/deepseek-llm-67b,registry
+epoch,deepseek-r1-0528-qwen3-8b,unknown/deepseek-r1-0528-qwen3-8b,registry
+epoch,deepseek-reasoner,deepseek/deepseek-v3-2,registry
+epoch,deepseek-v4-flash-0731_high,deepseek/deepseek-v4-flash-0731,registry
+epoch,deepseek-v4-flash-0731_low,deepseek/deepseek-v4-flash-0731,registry
+epoch,deepseek-v4-flash-0731_max,deepseek/deepseek-v4-flash-0731,registry
+epoch,deepseek-v4-flash-0731_none,deepseek/deepseek-v4-flash-0731,registry
+epoch,deepseek-v4-flash-0731_unknown,deepseek/deepseek-v4-flash-0731,registry
+epoch,deepseek-v4-flash_high,deepseek/deepseek-v4-flash,registry
+epoch,deepseek-v4-flash_max,deepseek/deepseek-v4-flash,registry
+epoch,deepseek-v4-flash_none,deepseek/deepseek-v4-flash,registry
+epoch,deepseek-v4-flash_unknown,deepseek/deepseek-v4-flash,registry
+epoch,deepseek-v4-pro-0813_high,deepseek/deepseek-v4-pro-0813,registry
+epoch,deepseek-v4-pro-0813_low,deepseek/deepseek-v4-pro-0813,registry
+epoch,deepseek-v4-pro-0813_max,deepseek/deepseek-v4-pro-0813,registry
+epoch,deepseek-v4-pro-0813_none,deepseek/deepseek-v4-pro-0813,registry
+epoch,deepseek-v4-pro-0813_unknown,deepseek/deepseek-v4-pro-0813,registry
+epoch,deepseek-v4-pro_high,deepseek/deepseek-v4-pro,registry
+epoch,deepseek-v4-pro_max,deepseek/deepseek-v4-pro,registry
+epoch,deepseek-v4-pro_none,deepseek/deepseek-v4-pro,registry
+epoch,deepseek-v4-pro_unknown,deepseek/deepseek-v4-pro,registry
+epoch,deepseek-v4.1-flash-1017_high,deepseek/deepseek-v4-1-flash-1017,registry
+epoch,deepseek-v4.1-flash-1017_low,deepseek/deepseek-v4-1-flash-1017,registry
+epoch,deepseek-v4.1-flash-1017_max,deepseek/deepseek-v4-1-flash-1017,registry
+epoch,deepseek-v4.1-flash-1017_none,deepseek/deepseek-v4-1-flash-1017,registry
+epoch,deepseek-v4.1-flash_high,deepseek/deepseek-v4-1-flash,registry
+epoch,deepseek-v4.1-flash_low,deepseek/deepseek-v4-1-flash,registry
+epoch,deepseek-v4.1-flash_max,deepseek/deepseek-v4-1-flash,registry
+epoch,deepseek-v4.1-flash_none,deepseek/deepseek-v4-1-flash,registry
+epoch,deepseek-v4.1-flash_unknown,deepseek/deepseek-v4-1-flash,registry
+epoch,deepseek/deepseek-v3.2,deepseek/deepseek-v3-2,registry
+epoch,devstral-small-2512,mistralai/devstral-small-2,registry
+epoch,dolly-v2-12b,databricks/dolly-2-0-12b,registry
+epoch,doubao-seed-2.0-lite-260428_high,bytedance/doubao-seed-2-0-lite-apr-2026,registry
+epoch,doubao-seed-2.0-pro-260215_high,bytedance/doubao-seed-2-0-pro,registry
+epoch,doubao-seed-2.1-pro-260628_high,bytedance/doubao-seed-2-1-pro,registry
+epoch,doubao-seed-2.1-turbo-260628_high,bytedance/doubao-seed-2-1-turbo,registry
+epoch,doubao-seed-evolving_high,bytedance/doubao-seed-evolving-nov-2026,registry
+epoch,falcon-11B-vlm,unknown/falcon-11b-vlm,registry
+epoch,falcon-11b,technology-innovation-institute/falcon-2-11b,registry
+epoch,falcon-180B,technology-innovation-institute/falcon-180b,registry
+epoch,falcon-40b,technology-innovation-institute/falcon-40b,registry
+epoch,falcon-40b-instruct,technology-innovation-institute/falcon-40b,registry
+epoch,falcon-7b,technology-innovation-institute/falcon-7b,registry
+epoch,fireworks/Kimi-K2-Instruct-0905,moonshotai/kimi-k2-sep-2025,registry
+epoch,fireworks/deepseek-v3p2,deepseek/deepseek-v3-2,registry
+epoch,fireworks/kimi-k2p5,moonshotai/kimi-k2-5,registry
+epoch,flint,recursive/flint,registry
+epoch,flint-int4-gguf,recursive/flint-q4-1-gguf,registry
+epoch,gdm-ai-co-mathematician,google/ai-co-mathematician,registry
+epoch,gemini-1.0-pro-001,google/gemini-1-0-pro,registry
+epoch,gemini-1.0-pro-vision,google/gemini-1-0-pro-vision,registry
+epoch,gemini-1.5-flash-001,google/gemini-1-5-flash-may-2024,registry
+epoch,gemini-1.5-flash-002,google/gemini-1-5-flash-sep-2024,registry
+epoch,gemini-1.5-flash-0514,google/gemini-1-5-flash-may-2024,registry
+epoch,gemini-1.5-flash-8b-001,google/gemini-1-5-flash-8b,registry
+epoch,gemini-1.5-pro-001,google/gemini-1-5-pro-may-2024,registry
+epoch,gemini-1.5-pro-001-feb24,google/gemini-1-5-pro-feb-2024,registry
+epoch,gemini-1.5-pro-002,google/gemini-1-5-pro-sept-2024,registry
+epoch,gemini-2.0-flash-001,google/gemini-2-0-flash-feb-2025,registry
+epoch,gemini-2.0-flash-02-05,google/gemini-2-0-flash-feb-2025,registry
+epoch,gemini-2.0-flash-exp,google/gemini-2-0-flash-dec-2024,registry
+epoch,gemini-2.0-flash-lite,google/gemini-2-0-flash-lite,registry
+epoch,gemini-2.0-flash-lite-preview-02-05,google/gemini-2-0-flash-lite,registry
+epoch,gemini-2.0-flash-thinking-exp-01-21,google/gemini-2-0-flash-thinking-jan-2025,registry
+epoch,gemini-2.0-pro-exp-02-05,google/gemini-2-0-pro,registry
+epoch,gemini-2.5-deep-think-2025-08-01-webapp,google/gemini-2-5-deep-think,registry
+epoch,gemini-2.5-flash,google/gemini-2-5-flash-jun-2025,registry
+epoch,gemini-2.5-flash-lite-preview-06-17-thinking,google/gemini-2-5-flash-lite-jun-2025,registry
+epoch,gemini-2.5-flash-lite-preview-06-17_16K,google/gemini-2-5-flash-lite-jun-2025,registry
+epoch,gemini-2.5-flash-lite-preview-09-2025,google/gemini-2-5-flash-lite-sep-2025,registry
+epoch,gemini-2.5-flash-preview-04-17,google/gemini-2-5-flash-apr-2025,registry
+epoch,gemini-2.5-flash-preview-04-17 (16K thinking),google/gemini-2-5-flash-apr-2025,registry
+epoch,gemini-2.5-flash-preview-04-17 (24K thinking),google/gemini-2-5-flash-apr-2025,registry
+epoch,gemini-2.5-flash-preview-05-20,google/gemini-2-5-flash-may-2025,registry
+epoch,gemini-2.5-flash-preview-05-20_16K,google/gemini-2-5-flash-may-2025,registry
+epoch,gemini-2.5-flash-preview-05-20_1K,google/gemini-2-5-flash-may-2025,registry
+epoch,gemini-2.5-flash-preview-05-20_23K,google/gemini-2-5-flash-may-2025,registry
+epoch,gemini-2.5-flash-preview-05-20_8K,google/gemini-2-5-flash-may-2025,registry
+epoch,gemini-2.5-flash-preview-09-2025,google/gemini-2-5-flash-sep-2025,registry
+epoch,gemini-2.5-flash-preview-09-2025_16k,google/gemini-2-5-flash-sep-2025,registry
+epoch,gemini-2.5-pro,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro-exp-03-25,google/gemini-2-5-pro-mar-2025,registry
+epoch,gemini-2.5-pro-preview-03-25,google/gemini-2-5-pro-mar-2025,registry
+epoch,gemini-2.5-pro-preview-05-06,google/gemini-2-5-pro-may-2025,registry
+epoch,gemini-2.5-pro-preview-06-05,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro-preview-06-05_1K,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro-preview-06-05_32K,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro_16K,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro_32K,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-2.5-pro_8K,google/gemini-2-5-pro-jun-2025,registry
+epoch,gemini-3-deep-think-preview,google/gemini-3-deep-think,registry
+epoch,gemini-3-flash-preview,google/gemini-3-flash,registry
+epoch,gemini-3-flash-preview_high,google/gemini-3-flash,registry
+epoch,gemini-3-flash-preview_low,google/gemini-3-flash,registry
+epoch,gemini-3-flash-preview_minimal,google/gemini-3-flash,registry
+epoch,gemini-3-pro-preview,google/gemini-3-pro,registry
+epoch,gemini-3-pro-preview_low,google/gemini-3-pro,registry
+epoch,gemini-3.1-flash-lite,google/gemini-3-1-flash-lite,registry
+epoch,gemini-3.1-flash-lite_high,google/gemini-3-1-flash-lite,registry
+epoch,gemini-3.1-flash-lite_low,google/gemini-3-1-flash-lite,registry
+epoch,gemini-3.1-flash-lite_minimal,google/gemini-3-1-flash-lite,registry
+epoch,gemini-3.1-pro-preview,google/gemini-3-1-pro,registry
+epoch,gemini-3.1-pro-preview-customtools,google/gemini-3-1-pro,registry
+epoch,gemini-3.1-pro-preview_high,google/gemini-3-1-pro,registry
+epoch,gemini-3.1-pro-preview_low,google/gemini-3-1-pro,registry
+epoch,gemini-3.1-pro-preview_medium,google/gemini-3-1-pro,registry
+epoch,gemini-3.5-flash-lite,google/gemini-3-5-flash-lite,registry
+epoch,gemini-3.5-flash-lite_high,google/gemini-3-5-flash-lite,registry
+epoch,gemini-3.5-flash-lite_low,google/gemini-3-5-flash-lite,registry
+epoch,gemini-3.5-flash-lite_medium,google/gemini-3-5-flash-lite,registry
+epoch,gemini-3.5-flash-lite_minimal,google/gemini-3-5-flash-lite,registry
+epoch,gemini-3.5-flash_high,google/gemini-3-5-flash,registry
+epoch,gemini-3.5-flash_low,google/gemini-3-5-flash,registry
+epoch,gemini-3.5-flash_medium,google/gemini-3-5-flash,registry
+epoch,gemini-3.5-flash_minimal,google/gemini-3-5-flash,registry
+epoch,gemini-3.5-flash_unknown,google/gemini-3-5-flash,registry
+epoch,gemini-3.6-flash_high,google/gemini-3-6-flash,registry
+epoch,gemini-3.6-flash_low,google/gemini-3-6-flash,registry
+epoch,gemini-3.6-flash_medium,google/gemini-3-6-flash,registry
+epoch,gemini-3.6-flash_minimal,google/gemini-3-6-flash,registry
+epoch,gemini-3.6-flash_unknown,google/gemini-3-6-flash,registry
+epoch,gemini-3.7-flash_high,google/gemini-3-7-flash,registry
+epoch,gemini-3.7-flash_low,google/gemini-3-7-flash,registry
+epoch,gemini-3.7-flash_medium,google/gemini-3-7-flash,registry
+epoch,gemini-3.7-flash_unknown,google/gemini-3-7-flash,registry
+epoch,gemini-3.8-flash_high,google/gemini-3-8-flash,registry
+epoch,gemini-3.8-flash_low,google/gemini-3-8-flash,registry
+epoch,gemini-3.8-flash_medium,google/gemini-3-8-flash,registry
+epoch,gemini-3.8-flash_unknown,google/gemini-3-8-flash,registry
+epoch,gemini-4-argon_high,google/gemini-4-argon,registry
+epoch,gemini-4-argon_low,google/gemini-4-argon,registry
+epoch,gemini-4-argon_medium,google/gemini-4-argon,registry
+epoch,gemini-4-argon_unknown,google/gemini-4-argon,registry
+epoch,gemini-4-carbon_high,google/gemini-4-carbon,registry
+epoch,gemini-4-carbon_low,google/gemini-4-carbon,registry
+epoch,gemini-4-carbon_medium,google/gemini-4-carbon,registry
+epoch,gemini-4-carbon_unknown,google/gemini-4-carbon,registry
+epoch,gemini-4-hydrogen_high,google/gemini-4-hydrogen,registry
+epoch,gemini-4-hydrogen_low,google/gemini-4-hydrogen,registry
+epoch,gemini-4-hydrogen_medium,google/gemini-4-hydrogen,registry
+epoch,gemini-4-hydrogen_unknown,google/gemini-4-hydrogen,registry
+epoch,gemini-4-hydrogen_xhigh,google/gemini-4-hydrogen,registry
+epoch,gemini-4-neon_high,google/gemini-4-neon,registry
+epoch,gemini-4-neon_low,google/gemini-4-neon,registry
+epoch,gemini-4-neon_medium,google/gemini-4-neon,registry
+epoch,gemini-4-neon_unknown,google/gemini-4-neon,registry
+epoch,gemini-4-neon_xhigh,google/gemini-4-neon,registry
+epoch,gemini-exp-1206,google/gemini-2-0-flash-dec-2024,registry
+epoch,gemini-robotics-er-1.5-preview,unknown/gemini-robotics-er-1-5-preview,registry
+epoch,gemini-robotics-er-1.6-preview,google/gemini-robotics-er-1-6,registry
+epoch,gemma-2-27b,google/gemma-2-27b,registry
+epoch,gemma-2-27b-it,google/gemma-2-27b,registry
+epoch,gemma-2-9b,google/gemma-2-9b,registry
+epoch,gemma-2-9b-it,google/gemma-2-9b,registry
+epoch,gemma-2b,google/gemma-2b,registry
+epoch,gemma-3-12b-it,google/gemma-3-12b,registry
+epoch,gemma-3-1b-it,google/gemma-3-1b,registry
+epoch,gemma-3-270m-it,google/gemma-3-270m,registry
+epoch,gemma-3-27b-it,google/gemma-3-27b,registry
+epoch,gemma-3-4b-it,google/gemma-3-4b,registry
+epoch,gemma-4-26b-a4b,google/gemma-4-26b-a4b,registry
+epoch,gemma-4-26b-a4b-it_minimal,google/gemma-4-26b-a4b,registry
+epoch,gemma-4-31b-it,google/gemma-4-31b-it,registry
+epoch,gemma-4-31b-it_minimal,google/gemma-4-31b-it,registry
+epoch,gemma-7b,google/gemma-7b,registry
+epoch,glm-4.5,z-ai/glm-4-5,registry
+epoch,glm-4.5_thinking,z-ai/glm-4-5,registry
+epoch,glm-4.6,z-ai/glm-4-6,registry
+epoch,glm-4.7,z-ai/glm-4-7,registry
+epoch,glm-4.7-flash,unknown/glm-4-7-flash,registry
+epoch,glm-4.7-flash_none,unknown/glm-4-7-flash-none,registry
+epoch,glm-5,z-ai/glm-5,registry
+epoch,glm-5.1,z-ai/glm-5-1,registry
+epoch,glm-5.1_none,z-ai/glm-5-1,registry
+epoch,glm-5.2_high,z-ai/glm-5-2,registry
+epoch,glm-5.2_low,z-ai/glm-5-2,registry
+epoch,glm-5.2_max,z-ai/glm-5-2,registry
+epoch,glm-5.2_medium,z-ai/glm-5-2,registry
+epoch,glm-5.2_minimal,z-ai/glm-5-2,registry
+epoch,glm-5.2_none,z-ai/glm-5-2,registry
+epoch,glm-5.2_unknown,z-ai/glm-5-2,registry
+epoch,glm-5.3-flash_high,z-ai/glm-5-3-flash,registry
+epoch,glm-5.3-flash_low,z-ai/glm-5-3-flash,registry
+epoch,glm-5.3-flash_max,z-ai/glm-5-3-flash,registry
+epoch,glm-5.3-flash_unknown,z-ai/glm-5-3-flash,registry
+epoch,glm-5.3_high,z-ai/glm-5-3,registry
+epoch,glm-5.3_low,z-ai/glm-5-3,registry
+epoch,glm-5.3_max,z-ai/glm-5-3,registry
+epoch,glm-5.3_unknown,z-ai/glm-5-3,registry
+epoch,glm-5.4_max,z-ai/glm-5-4,registry
+epoch,gpt-3.5-turbo-0125,openai/gpt-3-5-turbo-jan-2024,registry
+epoch,gpt-3.5-turbo-0613,openai/gpt-3-5-turbo-jun-2023,registry
+epoch,gpt-3.5-turbo-1106,openai/gpt-3-5-turbo-nov-2023,registry
+epoch,gpt-3.5-turbo-instruct,openai/gpt-3-5-turbo-instruct,registry
+epoch,gpt-4-0125-preview,openai/gpt-4-turbo-nov-2023,registry
+epoch,gpt-4-0314,openai/gpt-4-mar-2023,registry
+epoch,gpt-4-0613,openai/gpt-4-jun-2023,registry
+epoch,gpt-4-1106-preview,openai/gpt-4-turbo-nov-2023,registry
+epoch,gpt-4-1106-vision-preview,openai/gpt-4v,registry
+epoch,gpt-4-32k-0314,openai/gpt-4-mar-2023,registry
+epoch,gpt-4-turbo,openai/gpt-4-turbo-nov-2023,registry
+epoch,gpt-4-turbo-2024-04-09,openai/gpt-4-turbo-apr-2024,registry
+epoch,gpt-4.1-2025-04-14,openai/gpt-4-1,registry
+epoch,gpt-4.1-mini-2025-04-14,openai/gpt-4-1-mini,registry
+epoch,gpt-4.1-nano-2025-04-14,openai/gpt-4-1-nano,registry
+epoch,gpt-4.5-preview-2025-02-27,openai/gpt-4-5,registry
+epoch,gpt-4o-2024-05-13,openai/gpt-4o-may-2024,registry
+epoch,gpt-4o-2024-08-06,openai/gpt-4o-aug-2024,registry
+epoch,gpt-4o-2024-11-20,openai/gpt-4o-nov-2024,registry
+epoch,gpt-4o-mini-2024-07-18,openai/gpt-4o-mini,registry
+epoch,gpt-5-2025-08-07_high,openai/gpt-5,registry
+epoch,gpt-5-2025-08-07_low,openai/gpt-5,registry
+epoch,gpt-5-2025-08-07_medium,openai/gpt-5,registry
+epoch,gpt-5-2025-08-07_minimal,openai/gpt-5,registry
+epoch,gpt-5-2025-08-07_unknown,openai/gpt-5,registry
+epoch,gpt-5-chat,openai/gpt-5,registry
+epoch,gpt-5-codex,openai/gpt-5-codex,registry
+epoch,gpt-5-codex_high,openai/gpt-5-codex,registry
+epoch,gpt-5-mini-2025-08-07_high,openai/gpt-5-mini,registry
+epoch,gpt-5-mini-2025-08-07_low,openai/gpt-5-mini,registry
+epoch,gpt-5-mini-2025-08-07_medium,openai/gpt-5-mini,registry
+epoch,gpt-5-mini-2025-08-07_minimal,openai/gpt-5-mini,registry
+epoch,gpt-5-mini-2025-08-07_unknown,openai/gpt-5-mini,registry
+epoch,gpt-5-nano-2025-08-07_high,openai/gpt-5-nano,registry
+epoch,gpt-5-nano-2025-08-07_low,openai/gpt-5-nano,registry
+epoch,gpt-5-nano-2025-08-07_medium,openai/gpt-5-nano,registry
+epoch,gpt-5-nano-2025-08-07_minimal,openai/gpt-5-nano,registry
+epoch,gpt-5-nano-2025-08-07_unknown,openai/gpt-5-nano,registry
+epoch,gpt-5-pro-2025-10-06_high,openai/gpt-5-pro,registry
+epoch,gpt-5-pro-2025-10-06_medium,openai/gpt-5-pro,registry
+epoch,gpt-5-pro-2025-10-06_unknown,openai/gpt-5-pro,registry
+epoch,gpt-5.1-2025-11-13_high,openai/gpt-5-1,registry
+epoch,gpt-5.1-2025-11-13_low,openai/gpt-5-1,registry
+epoch,gpt-5.1-2025-11-13_medium,openai/gpt-5-1,registry
+epoch,gpt-5.1-2025-11-13_none,openai/gpt-5-1,registry
+epoch,gpt-5.1-2025-11-13_unknown,openai/gpt-5-1,registry
+epoch,gpt-5.1-codex,openai/gpt-5-1-codex,registry
+epoch,gpt-5.1-codex-max,openai/gpt-5-1-codex-max,registry
+epoch,gpt-5.1-codex-max_xhigh,openai/gpt-5-1-codex-max,registry
+epoch,gpt-5.1-codex-mini,openai/gpt-5-1-codex-mini,registry
+epoch,gpt-5.2-2025-12-11_high,openai/gpt-5-2,registry
+epoch,gpt-5.2-2025-12-11_low,openai/gpt-5-2,registry
+epoch,gpt-5.2-2025-12-11_medium,openai/gpt-5-2,registry
+epoch,gpt-5.2-2025-12-11_none,openai/gpt-5-2,registry
+epoch,gpt-5.2-2025-12-11_unknown,openai/gpt-5-2,registry
+epoch,gpt-5.2-2025-12-11_xhigh,openai/gpt-5-2,registry
+epoch,gpt-5.2-codex,openai/gpt-5-2-codex,registry
+epoch,gpt-5.2-pro-2025-12-11,openai/gpt-5-2-pro,registry
+epoch,gpt-5.2-pro-2025-12-11-webapp,openai/gpt-5-2-pro,registry
+epoch,gpt-5.2-pro-2025-12-11_high,openai/gpt-5-2-pro,registry
+epoch,gpt-5.2-pro-2025-12-11_medium,openai/gpt-5-2-pro,registry
+epoch,gpt-5.2-pro-2025-12-11_xhigh,openai/gpt-5-2-pro,registry
+epoch,gpt-5.3-codex,openai/gpt-5-3-codex,registry
+epoch,gpt-5.3-codex_high,openai/gpt-5-3-codex,registry
+epoch,gpt-5.3-codex_xhigh,openai/gpt-5-3-codex,registry
+epoch,gpt-5.4-2026-03-05_high,openai/gpt-5-4,registry
+epoch,gpt-5.4-2026-03-05_low,openai/gpt-5-4,registry
+epoch,gpt-5.4-2026-03-05_medium,openai/gpt-5-4,registry
+epoch,gpt-5.4-2026-03-05_none,openai/gpt-5-4,registry
+epoch,gpt-5.4-2026-03-05_unknown,openai/gpt-5-4,registry
+epoch,gpt-5.4-2026-03-05_xhigh,openai/gpt-5-4,registry
+epoch,gpt-5.4-mini-2026-03-17_high,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-mini-2026-03-17_low,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-mini-2026-03-17_medium,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-mini-2026-03-17_none,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-mini-2026-03-17_unknown,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-mini-2026-03-17_xhigh,openai/gpt-5-4-mini,registry
+epoch,gpt-5.4-nano-2026-03-17_high,openai/gpt-5-4-nano,registry
+epoch,gpt-5.4-nano-2026-03-17_low,openai/gpt-5-4-nano,registry
+epoch,gpt-5.4-nano-2026-03-17_medium,openai/gpt-5-4-nano,registry
+epoch,gpt-5.4-nano-2026-03-17_none,openai/gpt-5-4-nano,registry
+epoch,gpt-5.4-nano-2026-03-17_xhigh,openai/gpt-5-4-nano,registry
+epoch,gpt-5.4-pro-2026-03-05-web-app,openai/gpt-5-4-pro,registry
+epoch,gpt-5.4-pro-2026-03-05_none,openai/gpt-5-4-pro,registry
+epoch,gpt-5.4-pro-2026-03-05_unknown,openai/gpt-5-4-pro,registry
+epoch,gpt-5.4-pro-2026-03-05_xhigh,openai/gpt-5-4-pro,registry
+epoch,gpt-5.5-instant,openai/gpt-5-5-instant,registry
+epoch,gpt-5.5-pre-release_xhigh,openai/gpt-5-5,registry
+epoch,gpt-5.5-pro-pre-release_high,openai/gpt-5-5-pro,registry
+epoch,gpt-5.5-pro-pre-release_xhigh,openai/gpt-5-5-pro,registry
+epoch,gpt-5.5-pro_high,openai/gpt-5-5-pro,registry
+epoch,gpt-5.5-pro_unknown,openai/gpt-5-5-pro,registry
+epoch,gpt-5.5-pro_xhigh,openai/gpt-5-5-pro,registry
+epoch,gpt-5.5_high,openai/gpt-5-5,registry
+epoch,gpt-5.5_low,openai/gpt-5-5,registry
+epoch,gpt-5.5_medium,openai/gpt-5-5,registry
+epoch,gpt-5.5_none,openai/gpt-5-5,registry
+epoch,gpt-5.5_unknown,openai/gpt-5-5,registry
+epoch,gpt-5.5_xhigh,openai/gpt-5-5,registry
+epoch,gpt-5.6-luna_high,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_low,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_max,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_medium,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_none,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_unknown,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-luna_xhigh,openai/gpt-5-6-luna,registry
+epoch,gpt-5.6-sol_high,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_low,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_max,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_medium,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_none,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_promax,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_prounknown,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_proxhigh,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_unknown,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-sol_xhigh,openai/gpt-5-6-sol,registry
+epoch,gpt-5.6-terra_high,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_low,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_max,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_medium,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_none,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_unknown,openai/gpt-5-6-terra,registry
+epoch,gpt-5.6-terra_xhigh,openai/gpt-5-6-terra,registry
+epoch,gpt-6-astra_high,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_low,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_max,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_medium,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_none,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_promax,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_unknown,openai/gpt-6-astra,registry
+epoch,gpt-6-astra_xhigh,openai/gpt-6-astra,registry
+epoch,gpt-6-luna_high,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_low,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_max,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_medium,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_none,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_unknown,openai/gpt-6-luna,registry
+epoch,gpt-6-luna_xhigh,openai/gpt-6-luna,registry
+epoch,gpt-6-sol_high,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_low,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_max,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_medium,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_none,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_unknown,openai/gpt-6-sol,registry
+epoch,gpt-6-sol_xhigh,openai/gpt-6-sol,registry
+epoch,gpt-6.1-sol_high,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-sol_low,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-sol_max,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-sol_medium,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-sol_unknown,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-sol_xhigh,openai/gpt-6-1-sol,registry
+epoch,gpt-6.1-terra_high,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_low,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_max,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_medium,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_none,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_unknown,openai/gpt-6-1-terra,registry
+epoch,gpt-6.1-terra_xhigh,openai/gpt-6-1-terra,registry
+epoch,gpt-6.2-astra_high,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_low,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_max,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_medium,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_promax,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_unknown,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-astra_xhigh,openai/gpt-6-2-astra,registry
+epoch,gpt-6.2-sol_high,openai/gpt-6-2-sol,registry
+epoch,gpt-6.2-sol_low,openai/gpt-6-2-sol,registry
+epoch,gpt-6.2-sol_max,openai/gpt-6-2-sol,registry
+epoch,gpt-6.2-sol_medium,openai/gpt-6-2-sol,registry
+epoch,gpt-6.2-sol_unknown,openai/gpt-6-2-sol,registry
+epoch,gpt-6.2-sol_xhigh,openai/gpt-6-2-sol,registry
+epoch,gpt-j-6b,eleutherai/gpt-j-6b,registry
+epoch,gpt-neo-2.7B,eleutherai/gpt-neo-2-7b,registry
+epoch,gpt-neox-20b,eleutherai/gpt-neox-20b,registry
+epoch,gpt-oss-120b,openai/gpt-oss-120b,registry
+epoch,gpt-oss-120b_high,openai/gpt-oss-120b,registry
+epoch,gpt-oss-120b_medium,openai/gpt-oss-120b,registry
+epoch,gpt-oss-120b_unknown,openai/gpt-oss-120b,registry
+epoch,gpt-oss-20b,openai/gpt-oss-20b,registry
+epoch,gpt-oss-20b_high,openai/gpt-oss-20b,registry
+epoch,gpt-oss-20b_low,openai/gpt-oss-20b,registry
+epoch,gpt-oss-20b_medium,openai/gpt-oss-20b,registry
+epoch,gpt-oss-20b_unknown,openai/gpt-oss-20b,registry
+epoch,gpt2-xl,openai/gpt-2-1-5b,registry
+epoch,granite-4.0-1b,unknown/granite-4-0-1b,registry
+epoch,granite-4.0-350m,unknown/granite-4-0-350m,registry
+epoch,granite-4.0-micro,unknown/granite-4-0-micro,registry
+epoch,granite-4.1-30b,ibm/granite-4-1-30b,registry
+epoch,grok-2-1212,x-ai/grok-2-dec-2024,registry
+epoch,grok-3,x-ai/grok-3,registry
+epoch,grok-3-beta,x-ai/grok-3,registry
+epoch,grok-3-mini-beta_high,x-ai/grok-3-mini,registry
+epoch,grok-3-mini-beta_low,x-ai/grok-3-mini,registry
+epoch,grok-3-mini-beta_medium,x-ai/grok-3-mini,registry
+epoch,grok-3-mini_high,x-ai/grok-3-mini,registry
+epoch,grok-3-mini_low,x-ai/grok-3-mini,registry
+epoch,grok-4-0709,x-ai/grok-4,registry
+epoch,grok-4-0709_high,x-ai/grok-4,registry
+epoch,grok-4-1,x-ai/grok-4-1,registry
+epoch,grok-4-1-fast-non-reasoning,x-ai/grok-4-1-fast,registry
+epoch,grok-4-1-fast-reasoning,x-ai/grok-4-1-fast,registry
+epoch,grok-4-20,x-ai/grok-4-20,registry
+epoch,grok-4-fast,x-ai/grok-4-fast,registry
+epoch,grok-4-heavy-web-app,x-ai/grok-4-heavy,registry
+epoch,grok-4.20-0309-reasoning,x-ai/grok-4-20,registry
+epoch,grok-4.3_high,x-ai/grok-4-3-beta,registry
+epoch,grok-4.3_none,x-ai/grok-4-3-beta,registry
+epoch,grok-4.3_unknown,x-ai/grok-4-3-beta,registry
+epoch,grok-4.5_high,x-ai/grok-4-5,registry
+epoch,grok-4.5_low,x-ai/grok-4-5,registry
+epoch,grok-4.5_medium,x-ai/grok-4-5,registry
+epoch,grok-4.5_unknown,x-ai/grok-4-5,registry
+epoch,grok-4.6_high,x-ai/grok-4-6,registry
+epoch,grok-4.6_low,x-ai/grok-4-6,registry
+epoch,grok-4.6_medium,x-ai/grok-4-6,registry
+epoch,grok-4.6_unknown,x-ai/grok-4-6,registry
+epoch,grok-4.6_xhigh,x-ai/grok-4-6,registry
+epoch,grok-4.7_high,x-ai/grok-4-7,registry
+epoch,grok-4.7_low,x-ai/grok-4-7,registry
+epoch,grok-4.7_medium,x-ai/grok-4-7,registry
+epoch,grok-4.7_unknown,x-ai/grok-4-7,registry
+epoch,grok-4.7_xhigh,x-ai/grok-4-7,registry
+epoch,grok-build-0.1,x-ai/grok-build-0-1,registry
+epoch,grok-code-fast-1,unknown/grok-code-fast-1,registry
+epoch,hy4-preview_unknown,tencent/tencent-hy4-preview,registry
+epoch,inkling-2-mini_unknown,thinkingmachines/inkling-2-mini,registry
+epoch,inkling-2-mini_xhigh,thinkingmachines/inkling-2-mini,registry
+epoch,inkling-2-small_unknown,thinkingmachines/inkling-2-small,registry
+epoch,inkling-2-small_xhigh,thinkingmachines/inkling-2-small,registry
+epoch,inkling-small,thinkingmachines/inkling-small,registry
+epoch,inkling-small_high,thinkingmachines/inkling-small,registry
+epoch,inkling-small_low,thinkingmachines/inkling-small,registry
+epoch,inkling-small_medium,thinkingmachines/inkling-small,registry
+epoch,inkling-small_minimal,thinkingmachines/inkling-small,registry
+epoch,inkling-small_none,thinkingmachines/inkling-small,registry
+epoch,inkling-small_xhigh,thinkingmachines/inkling-small,registry
+epoch,instructblip-vicuna-13b,unknown/instructblip-vicuna-13b,registry
+epoch,instructblip-vicuna-7b,unknown/instructblip-vicuna-7b,registry
+epoch,internlm-20b,unknown/internlm-20b,registry
+epoch,internlm-7b,unknown/internlm-7b,registry
+epoch,internlm-chat-20b,unknown/internlm-chat-20b,registry
+epoch,kangaroo,unknown/kangaroo,registry
+epoch,kimi-k2-0711-preview,moonshotai/kimi-k2-jul-2025,registry
+epoch,kimi-k2-thinking,moonshotai/kimi-k2-thinking,registry
+epoch,kimi-k2-thinking-turbo,moonshotai/kimi-k2-thinking,registry
+epoch,kimi-k2.5,moonshotai/kimi-k2-5,registry
+epoch,kimi-k2.5_none,moonshotai/kimi-k2-5,registry
+epoch,kimi-k2.6,moonshotai/kimi-k2-6,registry
+epoch,kimi-k2.6_none,moonshotai/kimi-k2-6,registry
+epoch,kimi-k2.7-code,moonshotai/kimi-k2-7-code,registry
+epoch,kimi-k3.1-pro-together_max,moonshotai/kimi-k3-1-pro,registry
+epoch,kimi-k3.1-pro_max,moonshotai/kimi-k3-1-pro,registry
+epoch,kimi-k3.1-pro_unknown,moonshotai/kimi-k3-1-pro,registry
+epoch,kimi-k3.1-pro_xhigh,moonshotai/kimi-k3-1-pro,registry
+epoch,kimi-k3_high,moonshotai/kimi-k3,registry
+epoch,kimi-k3_low,moonshotai/kimi-k3,registry
+epoch,kimi-k3_max,moonshotai/kimi-k3,registry
+epoch,kimi-k3_unknown,moonshotai/kimi-k3,registry
+epoch,laguna-m.1,poolside/laguna-m-1,registry
+epoch,laguna-xs.2,poolside/laguna-xs-2,registry
+epoch,learnlm-1.5-pro-experimental,unknown/learnlm-1-5-pro-experimental,registry
+epoch,llama3-llava-next-8b,unknown/llama3-llava-next-8b,registry
+epoch,llava-v1.5-7b,unknown/llava-v1-5-7b,registry
+epoch,llava-v1.6-mistral-7b,unknown/llava-v1-6-mistral-7b,registry
+epoch,llava-v1.6-vicuna-13b,unknown/llava-v1-6-vicuna-13b,registry
+epoch,llava-v1.6-vicuna-7b,unknown/llava-v1-6-vicuna-7b,registry
+epoch,long-llava-qwen2-7b,unknown/long-llava-qwen2-7b,registry
+epoch,mPLUG-Owl3-7B-241101,unknown/mplug-owl3-7b-241101,registry
+epoch,magistral-medium-2506,mistralai/magistral-medium-1-1,registry
+epoch,magistral-medium-2509,mistralai/magistral-medium-1-2,registry
+epoch,magistral-small-2506,mistralai/magistral-small-1-0,registry
+epoch,magistral-small-2509,mistralai/magistral-small-1-2,registry
+epoch,mercury-2,inception-labs/mercury-2,registry
+epoch,mercury-2.5_high,inception-labs/mercury-2-5,registry
+epoch,mercury-2.5_unknown,inception-labs/mercury-2-5,registry
+epoch,mimo-v2-flash,xiaomi/mimo-v2-flash,registry
+epoch,mimo-v2-pro,xiaomi/mimo-v2-pro,registry
+epoch,mimo-v2.5,xiaomi/mimo-v2-5,registry
+epoch,mimo-v2.5-pro,xiaomi/mimo-v2-5-pro,registry
+epoch,mimo-v2.6-flash,xiaomi/mimo-v2-6-flash,registry
+epoch,mimo-v2.6-pro,xiaomi/mimo-v2-6-pro,registry
+epoch,ministral-3b-2410,mistralai/ministral-3b,registry
+epoch,ministral-8b-2410,mistralai/ministral-8b,registry
+epoch,mistral-large-2402,mistralai/mistral-large,registry
+epoch,mistral-large-2407,mistralai/mistral-large-2-jul-2024,registry
+epoch,mistral-large-2411,mistralai/mistral-large-2-nov-2024,registry
+epoch,mistral-large-2512,mistralai/mistral-large-3,registry
+epoch,mistral-large-4-0-oss_high,mistralai/mistral-large-4,registry
+epoch,mistral-large-4-0-oss_medium,mistralai/mistral-large-4,registry
+epoch,mistral-large-4-0_high,mistralai/mistral-large-4-preview,registry
+epoch,mistral-large-4-0_unknown,mistralai/mistral-large-4-preview,registry
+epoch,mistral-medium-2312,mistralai/mistral-medium,registry
+epoch,mistral-medium-2505,mistralai/mistral-medium-3,registry
+epoch,mistral-medium-2508,mistralai/mistral-medium-3-1,registry
+epoch,mistral-medium-2604,mistralai/mistral-medium-3-5,registry
+epoch,mistral-small-2402,unknown/mistral-small-2402,registry
+epoch,mistral-small-2409,mistralai/mistral-small-v24-09,registry
+epoch,mistral-small-2501,mistralai/mistral-small-3,registry
+epoch,mistral-small-2503,mistralai/mistral-small-3-1,registry
+epoch,mistral-small-2506,mistralai/mistral-small-3-2,registry
+epoch,mistral-small-2603,mistralai/mistral-small-4,registry
+epoch,mistral-small-3-2501,mistralai/mistral-small-3,registry
+epoch,mistral-small-3.1-2503,mistralai/mistral-small-3-1,registry
+epoch,mistral-small-3.2-2506,mistralai/mistral-small-3-2,registry
+epoch,ml-elephant,unknown/ml-elephant,registry
+epoch,moonshotai/Kimi-K2-Thinking,moonshotai/kimi-k2-thinking,registry
+epoch,moonshotai/kimi-k2-0905,moonshotai/kimi-k2-sep-2025,registry
+epoch,mpt-30b,mosaicml/mpt-30b,registry
+epoch,mpt-30b-instruct,mosaicml/mpt-30b,registry
+epoch,mpt-7b,mosaicml/mpt-7b,registry
+epoch,muse-ember-1.0_max,meta/muse-ember,registry
+epoch,muse-ember-1.0_unknown,meta/muse-ember,registry
+epoch,muse-glimmer_high,meta/muse-glimmer,registry
+epoch,muse-spark,meta/muse-spark,registry
+epoch,muse-spark-1.1,meta/muse-spark-1-1,registry
+epoch,muse-spark-1.1_high,meta/muse-spark-1-1,registry
+epoch,muse-spark-1.1_xhigh,meta/muse-spark-1-1,registry
+epoch,muse-spark-1.2,meta/muse-spark-1-2,registry
+epoch,muse-spark-1.2_xhigh,meta/muse-spark-1-2,registry
+epoch,muse-spark-1.3_high,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_low,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_max,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_medium,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_minimal,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_unknown,meta/muse-spark-1-3,registry
+epoch,muse-spark-1.3_xhigh,meta/muse-spark-1-3,registry
+epoch,muse-wonder-1.0_max,meta/muse-wonder,registry
+epoch,muse-wonder-1.0_unknown,meta/muse-wonder,registry
+epoch,muse-wonder-1.0_xhigh,meta/muse-wonder,registry
+epoch,nemotron-3-super,nvidia/nemotron-3-super,registry
+epoch,nemotron-3-ultra,nvidia/nemotron-3-ultra,registry
+epoch,nova-2.0-pro-preview_low,amazon/nova-2-0-pro-preview,registry
+epoch,nova-2.0-pro-preview_medium,amazon/nova-2-0-pro-preview,registry
+epoch,nova-2.0-pro-preview_none,amazon/nova-2-0-pro-preview,registry
+epoch,nvidia-nemotron-nano-9b-v2,unknown/nvidia-nemotron-nano-9b-v2,registry
+epoch,o1,openai/o1,group
+epoch,o1-2024-12-17_high,openai/o1,registry
+epoch,o1-2024-12-17_low,openai/o1,registry
+epoch,o1-2024-12-17_medium,openai/o1,registry
+epoch,o1-2024-12-17_unknown,openai/o1,registry
+epoch,o1-mini,openai/o1-mini,group
+epoch,o1-mini-2024-09-12_high,openai/o1-mini,registry
+epoch,o1-mini-2024-09-12_medium,openai/o1-mini,registry
+epoch,o1-mini-2024-09-12_unknown,openai/o1-mini,registry
+epoch,o1-preview,openai/o1-preview,group
+epoch,o1-preview-2024-09-12,openai/o1-preview,registry
+epoch,o1-pro-2025-03-19,openai/o1-pro,registry
+epoch,o1-pro-2025-03-19_low,openai/o1-pro,registry
+epoch,o3,openai/o3,group
+epoch,o3-2025-04-16_high,openai/o3,registry
+epoch,o3-2025-04-16_low,openai/o3,registry
+epoch,o3-2025-04-16_medium,openai/o3,registry
+epoch,o3-2025-04-16_unknown,openai/o3,registry
+epoch,o3-mini,openai/o3-mini,group
+epoch,o3-mini-2025-01-31_high,openai/o3-mini,registry
+epoch,o3-mini-2025-01-31_low,openai/o3-mini,registry
+epoch,o3-mini-2025-01-31_medium,openai/o3-mini,registry
+epoch,o3-pro,openai/o3-pro,group
+epoch,o3-pro-2025-06-10_high,openai/o3-pro,registry
+epoch,o3-pro-2025-06-10_low,openai/o3-pro,registry
+epoch,o3-pro-2025-06-10_medium,openai/o3-pro,registry
+epoch,o4-mini,openai/o4-mini,group
+epoch,o4-mini-2025-04-16_high,openai/o4-mini,registry
+epoch,o4-mini-2025-04-16_low,openai/o4-mini,registry
+epoch,o4-mini-2025-04-16_medium,openai/o4-mini,registry
+epoch,open-mistral-7b,mistralai/mistral-7b-v0-3,registry
+epoch,open-mistral-nemo-2407,mistralai/mistral-nemo,registry
+epoch,open-mixtral-8x22b,mistralai/mixtral-8x22b,registry
+epoch,open-mixtral-8x7b,mistralai/mixtral-8x7b,registry
+epoch,open_llama_7b,unknown/open-llama-7b,registry
+epoch,openai/gpt-oss-120b_high,openai/gpt-oss-120b,registry
+epoch,openai/gpt-oss-120b_low,openai/gpt-oss-120b,registry
+epoch,openhands-lm-32b-v0.1,unknown/openhands-lm-32b-v0-1,registry
+epoch,opt-1.3b,meta/opt-1-3b,registry
+epoch,opt-13b,unknown/opt-13b,registry
+epoch,opt-175b,meta/opt-175b,registry
+epoch,opt-66b,meta/opt-66b,registry
+epoch,parasail-qwen3-235b-a22b-instruct-2507,qwen/qwen3-235b-a22b-instruct-jul-2025,registry
+epoch,phi-1_5,microsoft/phi-1-5,registry
+epoch,phi-2,microsoft/phi-2,registry
+epoch,phi-3-medium 14B,microsoft/phi-3-medium-14b,group
+epoch,phi-3-mini 3.8B,microsoft/phi-3-mini-3-8b,group
+epoch,phi-3-small 7.4B,microsoft/phi-3-small-7-4b,group
+epoch,phi-4,microsoft/phi-4,registry
+epoch,pixtral-large-2411,mistralai/pixtral-large,registry
+epoch,qwen-max-2025-01-25,qwen/qwen2-5-max,registry
+epoch,qwen-plus-2025-01-25,qwen/qwen-plus-jan-2025,registry
+epoch,qwen-plus-2025-04-28,qwen/qwen-plus-apr-2025,registry
+epoch,qwen-turbo-2024-11-01,qwen/qwen-turbo,registry
+epoch,qwen/qwen3-235b-a22b-thinking-2507,qwen/qwen3-235b-a22b-thinking-jul-2025,registry
+epoch,qwen1.5-14B,qwen/qwen1-5-14b,registry
+epoch,qwen1.5-32B,qwen/qwen1-5-32b,registry
+epoch,qwen1.5-32b-chat,qwen/qwen1-5-32b,registry
+epoch,qwen1.5-72b-chat,qwen/qwen1-5-72b,registry
+epoch,qwen2-72b-instruct,qwen/qwen2-72b,registry
+epoch,qwen2.5-14b-instruct,qwen/qwen2-5-14b,registry
+epoch,qwen2.5-32b-instruct,qwen/qwen2-5-32b,registry
+epoch,qwen2.5-72b-instruct,qwen/qwen2-5-72b,registry
+epoch,qwen2.5-7b-instruct,qwen/qwen2-5-7b,registry
+epoch,qwen2.5-max,qwen/qwen2-5-max,registry
+epoch,qwen3-1.7b,qwen/qwen3-1-7b,registry
+epoch,qwen3-1.7b_none,qwen/qwen3-1-7b,registry
+epoch,qwen3-14b,qwen/qwen3-14b,registry
+epoch,qwen3-14b_none,qwen/qwen3-14b,registry
+epoch,qwen3-235b-a22b,qwen/qwen3-235b-a22b,registry
+epoch,qwen3-30b-a3b-instruct-2507,qwen/qwen3-30b-a3b-instruct-jul-2025,registry
+epoch,qwen3-30b-a3b-thinking-2507,qwen/qwen3-30b-a3b-thinking-jul-2025,registry
+epoch,qwen3-4b,qwen/qwen3-4b,registry
+epoch,qwen3-4b-instruct-2507,unknown/qwen3-4b-instruct-2507,registry
+epoch,qwen3-4b_none,qwen/qwen3-4b,registry
+epoch,qwen3-8b,qwen/qwen3-8b,registry
+epoch,qwen3-8b_none,qwen/qwen3-8b,registry
+epoch,qwen3-coder-next,unknown/qwen3-coder-next,registry
+epoch,qwen3-coder-plus,unknown/qwen3-coder-plus,registry
+epoch,qwen3-max-2025-09-23,qwen/qwen3-max,registry
+epoch,qwen3.5-0.8b,qwen/qwen3-5-0-8b,registry
+epoch,qwen3.5-0.8b_none,qwen/qwen3-5-0-8b,registry
+epoch,qwen3.5-122b-a10b_none,qwen/qwen3-5-122b-a10b,registry
+epoch,qwen3.5-27B,qwen/qwen3-5-27b,registry
+epoch,qwen3.5-2b_none,qwen/qwen3-5-2b,registry
+epoch,qwen3.5-35b-a3b,qwen/qwen3-5-35b-a3b,registry
+epoch,qwen3.5-35b-a3b_none,qwen/qwen3-5-35b-a3b,registry
+epoch,qwen3.5-397b-a17b,qwen/qwen3-5-397b-a17b,registry
+epoch,qwen3.5-397b-a17b_none,qwen/qwen3-5-397b-a17b,registry
+epoch,qwen3.5-4b_none,qwen/qwen3-5-4b,registry
+epoch,qwen3.5-9B,qwen/qwen3-5-9b,registry
+epoch,qwen3.5-9B_none,qwen/qwen3-5-9b,registry
+epoch,qwen3.5-flash,qwen/qwen-3-5-flash-hosted-35b-a3b,registry
+epoch,qwen3.5-flash_none,qwen/qwen-3-5-flash-hosted-35b-a3b,registry
+epoch,qwen3.5-plus,qwen/qwen-3-5-plus-hosted-397b-a17b,registry
+epoch,qwen3.5-plus_none,qwen/qwen-3-5-plus-hosted-397b-a17b,registry
+epoch,qwen3.6-27b,qwen/qwen3-6-27b,registry
+epoch,qwen3.6-27b_none,qwen/qwen3-6-27b,registry
+epoch,qwen3.6-35b-a3b,qwen/qwen-3-6-35b-a3b,registry
+epoch,qwen3.6-35b-a3b_none,qwen/qwen-3-6-35b-a3b,registry
+epoch,qwen3.6-flash,qwen/qwen-3-6-flash,registry
+epoch,qwen3.6-flash_none,qwen/qwen-3-6-flash,registry
+epoch,qwen3.6-max-preview,qwen/qwen-3-6-max-preview,registry
+epoch,qwen3.6-max-preview_none,qwen/qwen-3-6-max-preview,registry
+epoch,qwen3.6-plus,qwen/qwen-3-6-plus,registry
+epoch,qwen3.6-plus_none,qwen/qwen-3-6-plus,registry
+epoch,qwen3.7-flash,qwen/qwen3-7-flash,registry
+epoch,qwen3.7-flash_none,qwen/qwen3-7-flash,registry
+epoch,qwen3.7-max,qwen/qwen3-7-max,registry
+epoch,qwen3.7-max_none,qwen/qwen3-7-max,registry
+epoch,qwen3.7-plus,qwen/qwen3-7-plus,registry
+epoch,qwen3.7-plus_none,qwen/qwen3-7-plus,registry
+epoch,qwen3.8-27b,qwen/qwen-3-8-27b,registry
+epoch,qwen3.8-27b_low,qwen/qwen-3-8-27b,registry
+epoch,qwen3.8-27b_medium,qwen/qwen-3-8-27b,registry
+epoch,qwen3.8-27b_none,qwen/qwen-3-8-27b,registry
+epoch,qwen3.8-27b_xhigh,qwen/qwen-3-8-27b,registry
+epoch,qwen3.8-max-0902_unknown,qwen/qwen3-8-max-0902,registry
+epoch,qwen3.8-max-0902_xhigh,qwen/qwen3-8-max-0902,registry
+epoch,qwen3.8-max_unknown,qwen/qwen-3-8-max,registry
+epoch,qwen3.8-max_xhigh,qwen/qwen-3-8-max,registry
+epoch,qwen4-max_unknown,qwen/qwen4-max,registry
+epoch,qwen4-max_xhigh,qwen/qwen4-max,registry
+epoch,qwq-plus,qwen/qwq-plus,registry
+epoch,reka-flash-3,reka-ai/reka-flash-3,registry
+epoch,seed-1.6,bytedance/doubao-seed-1-6,registry
+epoch,seed-1.8_high,bytedance/doubao-seed-1-8,registry
+epoch,seed-oss-36b-instruct,unknown/seed-oss-36b-instruct,registry
+epoch,sharegpt4video-8b,unknown/sharegpt4video-8b,registry
+epoch,solar-pro-3,upstage/solar-pro-3,registry
+epoch,sonar,perplexity/sonar,registry
+epoch,stablelm-tuned-alpha-7b,unknown/stablelm-tuned-alpha-7b,registry
+epoch,starcoder2-15b,hugging-face/starcoder-2-15b,registry
+epoch,starcoder2-3b,hugging-face/starcoder-2-3b,registry
+epoch,starcoder2-7b,hugging-face/starcoder-2-7b,registry
+epoch,step-3.7-flash,stepfun/step-3-7-flash,registry
+epoch,step-5-preview_high,stepfun/step-5-preview,registry
+epoch,step-5-preview_unknown,stepfun/step-5-preview,registry
+epoch,swe-1.6,cognition/swe-1-6,registry
+epoch,swe-1.7,cognition/swe-1-7,registry
+epoch,swe-2_max,cognition/swe-2,registry
+epoch,text-ada-001,openai/instructgpt-350m,registry
+epoch,text-babbage-001,openai/instructgpt-1-3b,registry
+epoch,text-curie-001,openai/instructgpt-6b,registry
+epoch,text-davinci-001,openai/instructgpt-175b,registry
+epoch,text-davinci-002,openai/davinci-002,registry
+epoch,text-davinci-003,openai/davinci-003,registry
+epoch,tiny-recursion-model,unknown/tiny-recursion-model,registry
+epoch,trinity-large-thinking,arcee-ai/trinity-large-thinking,registry
+epoch,vicuna-13b-v1.1,unknown/vicuna-13b-v1-1,registry
+epoch,vicuna-13b-v1.3,large-model-systems-organization/vicuna-13b-v1-3,registry
+epoch,video-SALMONN-2plus,bytedance/video-salmonn-2,registry
+epoch,video_chat2_mistral,unknown/video-chat2-mistral,registry
+epoch,xgen-7b-8k-base,salesforce/xgen-7b,registry
+epoch,yi-lightning,01-ai/yi-lightning,registry
+epoch,zai-org/GLM-4.6,z-ai/glm-4-6,registry
+epoch,zai-org/GLM-4.7,z-ai/glm-4-7,registry
+epoch,zai-org/glm-4.7,z-ai/glm-4-7,registry

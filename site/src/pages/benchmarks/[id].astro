@@ -1,0 +1,172 @@
+---
+// One page per benchmark: what it measures, links, the frontier over time and the full leaderboard with provenance.
+import Base from '../../layouts/Base.astro';
+import Attribution from '../../components/Attribution.astro';
+import {
+  benchmarkById,
+  benchmarks,
+  benchmarkUrl,
+  categoryLabel,
+  fmt,
+  hostOf,
+  modelById,
+  modelUrl,
+  RUN_BY_LABEL,
+  safeHref,
+  sourcesFor,
+  summary,
+  url,
+} from '../../lib/data';
+import type { Benchmark } from '../../lib/data';
+
+export function getStaticPaths() {
+  return benchmarks.map((b) => ({ params: { id: b.id }, props: { b } }));
+}
+
+const { b } = Astro.props as { b: Benchmark };
+const unitSuffix = b.unit === 'percent' ? '%' : '';
+const better = b.higher_is_better ? 'higher' : 'lower';
+
+// Frontier over time: models ordered by release date; a point joins the frontier when it beats every earlier model.
+const dated = b.leaderboard
+  .filter((r) => r.release_date)
+  .map((r) => ({ d: r.release_date!, v: r.value, m: r.model_name ?? r.model_id, ni: r.not_independent }))
+  .sort((x, y) => x.d.localeCompare(y.d) || (b.higher_is_better ? y.v - x.v : x.v - y.v));
+const frontier: typeof dated = [];
+for (const p of dated) {
+  const best = frontier.at(-1)?.v;
+  if (best === undefined || (b.higher_is_better ? p.v > best : p.v < best)) frontier.push(p);
+}
+// Extend the frontier to the newest model so the step line shows how long the best score has stood.
+const last = dated.at(-1);
+const frontierLine = last && frontier.length && last.d !== frontier.at(-1)!.d ? [...frontier, { ...frontier.at(-1)!, d: last.d }] : frontier;
+// Upstream links are rendered only when http(s). A homepage on an independent evaluator's site (e.g. Artificial
+// Analysis hosting CritPt and SciCode) is labelled as that leaderboard, not as the benchmark's own homepage.
+const evaluatorHosts = ['artificialanalysis.ai', 'epoch.ai', 'vals.ai'];
+const links: [string, string][] = [];
+for (const [raw, label] of [[b.homepage, 'Homepage'], [b.paper, 'Paper'], [b.page_url, 'Epoch AI page']] as const) {
+  const href = safeHref(raw);
+  if (!href) continue;
+  const host = hostOf(href);
+  links.push([href, label === 'Homepage' && evaluatorHosts.includes(host) ? `Leaderboard (${host})` : label]);
+}
+const best = b.leaderboard.find((r) => r.model_id === b.frontier_model);
+const successor = b.superseded_by ? benchmarkById.get(b.superseded_by) : undefined;
+const chartJson = JSON.stringify({
+  points: dated,
+  frontier,
+  frontierLine,
+  ceiling: b.ceiling,
+  chance: b.chance,
+  unit: b.unit,
+  hib: b.higher_is_better,
+}).replace(/</g, '\\u003c'); // Keeps "</script>" in a model name from closing the JSON block.
+const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
+---
+
+<Base title={b.name} description={b.description ?? `${b.name}: scores for ${b.n_models} models.`}>
+  <p class="small muted"><a href={url('/benchmarks/')}>Benchmarks</a> · {categoryLabel(b.category)}</p>
+  <h1>{b.name}</h1>
+  {b.description && <p class="lede">{b.description}</p>}
+  {b.notes && <p class="card small">{b.notes}</p>}
+  {
+    successor && (
+      <p class="card small">
+        Superseded by <a href={benchmarkUrl(successor.id)}>{successor.name}</a>.
+      </p>
+    )
+  }
+
+  <dl class="facts">
+    <dt>Category</dt><dd>{categoryLabel(b.category)}{b.domains && <span class="muted"> · source domains: {b.domains.split('|').join(', ')}</span>}</dd>
+    <dt>Metric</dt><dd>{b.unit ?? 'unknown unit'}, {better} is better</dd>
+    {b.chance !== null && <><dt>Chance level</dt><dd>{fmt(b.chance, b.unit)}{unitSuffix}</dd></>}
+    {b.ceiling !== null && <><dt>Ceiling</dt><dd>{fmt(b.ceiling, b.unit)}{unitSuffix}</dd></>}
+    {b.release_date && <><dt>Released</dt><dd>{b.release_date}</dd></>}
+    {b.creator && <><dt>Creator</dt><dd>{b.creator}</dd></>}
+    <dt>Models scored</dt><dd>{b.n_models} ({b.n_scores} reports; {notIndep} headline scores not independently run)</dd>
+    {
+      b.frontier_value !== null && b.frontier_model && (
+        <>
+          <dt>Best score</dt>
+          <dd>
+            <span class={best?.not_independent ? 'not-indep' : undefined}>{fmt(b.frontier_value, b.unit)}{unitSuffix}</span> ·{' '}
+            <a href={modelUrl(b.frontier_model)}>{modelById.get(b.frontier_model)?.name ?? b.frontier_model}</a>
+          </dd>
+        </>
+      )
+    }
+    <dt>Links</dt>
+    <dd>
+      {links.map(([href, label], i) => <>{i > 0 && ' · '}<a href={href}>{label}</a></>)}
+    </dd>
+  </dl>
+
+  {
+    dated.length >= 2 && (
+      <figure class="chart">
+        <div class="legend">
+          <span><span class="key-dot" style="background: var(--muted-mark)" />Each model (by release date)</span>
+          <span><span class="key-dot" style="background: var(--series-1)" />Frontier: best score so far</span>
+          <span><span class="key-dot hollow" />Hollow = not independently run</span>
+        </div>
+        <div id="frontier" />
+        <figcaption>
+          {dated.length} of {b.n_models} models have a release date. Headline scores, including ones not run
+          independently; release dates and scores come from the sources listed below, and the table underneath has
+          every value.
+        </figcaption>
+      </figure>
+    )
+  }
+  <script type="application/json" id="frontier-data" set:html={chartJson} />
+
+  <h2>Leaderboard</h2>
+  <p class="small muted">
+    One headline score per model (<a href={url('/about/#headline')}>how it is chosen</a>).
+    <span class="not-indep">Italic</span> = not independently run. Pctl = the model's rank among the models scored on
+    this benchmark ÷ their number × 100 (best = 100; ties share their average rank).
+  </p>
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th class="num">#</th><th>Model</th><th>Org</th><th class="num">Score</th><th class="num">± SE</th>
+          <th class="num">Pctl</th><th>Run by</th><th>Effort</th><th>Scaffold</th><th>Eval date</th>
+          <th class="num">Reports</th><th>Flags</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          b.leaderboard.map((r, i) => (
+            <tr>
+              <td class="num">{i + 1}</td>
+              <td><a href={modelUrl(r.model_id)} class={r.not_independent ? 'not-indep' : undefined}>{r.model_name ?? r.model_id}</a></td>
+              <td>{r.org_name}</td>
+              <td class="num">{fmt(r.value, b.unit)}</td>
+              <td class="num">{fmt(r.stderr, b.unit)}</td>
+              <td class="num">{r.pct_within.toFixed(0)}</td>
+              <td>{RUN_BY_LABEL[r.run_by] ?? r.run_by}</td>
+              <td>{r.reasoning_effort}</td>
+              <td>{r.scaffold}</td>
+              <td>{r.eval_date}</td>
+              <td class="num">{r.n_reports}</td>
+              <td>
+                {r.conflict && <span class="badge bad" title={`Independent reports differ by more than ${summary.method.conflict_pp} points`}>conflict</span>}
+                {r.tie_broken && <span class="badge" title="Tied reports with different values; the one shown is picked by a fixed order">tie</span>}
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Data sources</h2>
+  <Attribution sources={sourcesFor((b.sources ?? '').split('|'))} />
+</Base>
+
+<script>
+  import { drawFrontier } from '../../scripts/charts';
+  drawFrontier();
+</script>
