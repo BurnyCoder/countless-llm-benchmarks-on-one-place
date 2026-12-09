@@ -23,8 +23,7 @@ const pctJson = JSON.stringify(
   })),
 ).replace(/</g, '\\u003c');
 const names = (m.known_names ?? '').split('|').filter(Boolean);
-const usageJson = JSON.stringify(m.usage?.days ?? []).replace(/</g, '\\u003c');
-const usageDays = m.usage ? m.usage.days.filter(([, t]) => t !== null).length : 0;
+const usageJson = JSON.stringify(m.usage?.series ?? []).replace(/</g, '\\u003c');
 const tokens = (t: number): string => `${(t / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 })} billion`;
 ---
 
@@ -100,10 +99,12 @@ const tokens = (t: number): string => `${(t / 1e9).toLocaleString('en-US', { max
       <>
         <h2>Usage on OpenRouter</h2>
         <p class="small">
-          {`Tokens processed for this model through the OpenRouter API, ${m.usage.days[0][0]} to ${m.usage.days.at(-1)![0]}: `}
-          {tokens(m.usage.total_tokens)} on the {usageDays} of {m.usage.days.length} days it was in OpenRouter's
-          published daily top list. This measures popularity on one API router, not quality. Gaps are days outside
-          the top list, where the amount is unknown.
+          {`Tokens processed for this model through the OpenRouter API, ${m.usage.start} to ${m.usage.end}: at least `}
+          {tokens(m.usage.total_tokens)}, counted on the {m.usage.days_reported} of {m.usage.n_days} days it was in
+          OpenRouter's published daily top list (other days are unknown, so the total is a lower bound). This measures
+          popularity on one API router, not quality. Gaps are days outside the top list.
+          {m.usage.series.length > 1 &&
+            ` Each line is one OpenRouter variant (a ":free" variant has its own rate limits); they are not added up, because variants enter the top list on different days and a sum would show false drops.`}
         </p>
         <figure class="chart">
           <div id="usage" />

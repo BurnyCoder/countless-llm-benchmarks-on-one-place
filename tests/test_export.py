@@ -79,3 +79,51 @@ def test_provenance_marks_exactly_one_headline_per_cell(builds):
         doc = json.loads(p.read_text(encoding="utf-8"))
         heads += sum(r[doc["fields"].index("headline")] for r in doc["rows"])
     assert heads == n_cells
+
+
+def test_usage_has_one_series_per_variant_with_null_gaps():
+    from llmbench.export_site import _usage
+
+    u = pd.DataFrame(
+        {
+            "model_id": "a/x",
+            "variant": ["a/x-1", "a/x-1", "a/x-1:free"],
+            "date": ["2026-12-01", "2026-12-03", "2026-12-02"],
+            "total_tokens": [10, 30, 5],
+            "as_of": "2026-12-09",
+        }
+    )
+    u.attrs = {"start": "2026-12-01", "end": "2026-12-03"}
+    out = _usage(u)
+    assert [s["variant"] for s in out["series"]] == ["a/x-1", "a/x-1:free"]
+    assert out["series"][0]["days"] == [["2026-12-01", 10], ["2026-12-02", None], ["2026-12-03", 30]]  # Never 0.
+    assert (out["total_tokens"], out["days_reported"], out["n_days"]) == (45, 3, 3)
+    assert "as of 2026-12-09" in out["citation"]
+
+
+def test_attributions_are_the_distinct_lines_of_the_rows_shown():
+    from llmbench.export_site import _attributions
+
+    rows = pd.DataFrame(
+        {
+            "source_id": ["openrouter", "openrouter", "epoch", "epoch"],
+            "attribution": ["OR, as of 2026-12-09; AA", "OR, as of 2026-12-09; AA", "Epoch AI", None],
+            "license": ["CC BY 4.0"] * 4,
+        }
+    )
+    assert _attributions(rows) == [
+        {"source_id": "epoch", "attribution": "Epoch AI", "license": "CC BY 4.0"},
+        {"source_id": "openrouter", "attribution": "OR, as of 2026-12-09; AA", "license": "CC BY 4.0"},
+    ]
+
+
+def test_source_citation_uses_the_date_of_the_data_shown():
+    # Review M4 #9: the status file's as_of may differ from the last-good rows the site shows.
+    from llmbench.export_site import _source_meta
+
+    status = {"openrouter": {"id": "openrouter", "as_of": "2026-12-10", "attribution": "Source: OR, as of {as_of}"}}
+    scores = pd.DataFrame({"source_id": ["openrouter"], "source_as_of": ["2026-12-09"]})
+    (rec,) = _source_meta(status, scores)
+    assert rec["as_of"] == "2026-12-09" and rec["attribution"] == "Source: OR, as of 2026-12-09"
+    (rec,) = _source_meta(status, scores.iloc[:0])  # No rows shown: the status date is all there is.
+    assert rec["attribution"] == "Source: OR, as of 2026-12-10"

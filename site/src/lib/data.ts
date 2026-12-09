@@ -76,11 +76,20 @@ export interface AttributionLine {
 }
 
 /** OpenRouter token usage of one model over the published window: popularity on one router, not quality. */
+export interface UsageSeries {
+  variant: string; // OpenRouter permaslug; a ":free" variant is its own series (never summed: see merge.model_usage).
+  days: [string, number | null][]; // null = outside OpenRouter's published top list that day (unknown, not 0).
+}
+
 export interface Usage {
   as_of: string;
   citation: string;
-  total_tokens: number;
-  days: [string, number | null][]; // null = outside OpenRouter's published top list that day (unknown, not 0).
+  total_tokens: number; // Sum over published days only: a lower bound on the window's usage.
+  start: string;
+  end: string;
+  n_days: number;
+  days_reported: number; // Days on which at least one variant was in the top list.
+  series: UsageSeries[];
 }
 
 /** One headline cell on a model page (one row per benchmark). */

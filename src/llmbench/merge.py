@@ -350,7 +350,7 @@ def build_tables(
     return Tables(scores, cells, models, bench, res.table, res.unresolved, summary)
 
 
-USAGE_COLUMNS = ["model_id", "date", "total_tokens", "as_of"]
+USAGE_COLUMNS = ["model_id", "variant", "date", "total_tokens", "as_of"]
 
 
 def model_usage(usage: pd.DataFrame, registry_ids: dict[tuple[str, str], str], used: set[str]) -> pd.DataFrame:
@@ -358,22 +358,24 @@ def model_usage(usage: pd.DataFrame, registry_ids: dict[tuple[str, str], str], u
 
     Usage is popularity on one API router, never quality. A permaslug maps to a model only through the
     resolver's registry map (exact OpenRouter /models id, no name matching); a ":free" style variant counts
-    toward its base model ("a free version of the model with its own rate limits", openrouter.ai/docs/faq), and
-    several permaslugs of one model are summed. Days on which a model was outside OpenRouter's published top
-    list are absent, not zero.
+    toward its base model ("a free version of the model with its own rate limits", openrouter.ai/docs/faq) but
+    stays its own series (`variant` = permaslug): variants enter the top list on different days, so a daily sum
+    would be a partial count that looks like a drop (review M4 #4). Days on which a variant was outside
+    OpenRouter's published top list are absent, not zero.
     """
     if usage.empty:
         return pd.DataFrame(columns=USAGE_COLUMNS)
     mid = usage["model_permaslug"].map(lambda s: registry_ids.get(("openrouter", s.partition(":")[0])))
     out = usage.assign(model_id=mid)[mid.isin(used)]
-    out = out.groupby(["model_id", "date", "as_of"], as_index=False, sort=True)["total_tokens"].sum()
+    out = out.rename(columns={"model_permaslug": "variant"})
+    out = out.groupby(["model_id", "variant", "date", "as_of"], as_index=False, sort=True)["total_tokens"].sum()
     log.info("usage: %d of %d permaslugs map to scored models", out.model_id.nunique(), usage.model_permaslug.nunique())
     return out[USAGE_COLUMNS]
 
 
 def write_processed(t: Tables, out: Path) -> None:
     """Write the committed build outputs (deterministic: sorted rows, fixed float format, no timestamps)."""
-    write_csv(t.usage, out / "usage.csv", sort_by=["model_id", "date"])
+    write_csv(t.usage, out / "usage.csv", sort_by=["model_id", "variant", "date"])
     write_csv(t.cells, out / "cells.csv", sort_by=["benchmark_id", "model_id"])
     write_csv(t.models, out / "models.csv", sort_by=["model_id"])
     write_csv(t.benchmarks, out / "benchmarks.csv", sort_by=["id"])

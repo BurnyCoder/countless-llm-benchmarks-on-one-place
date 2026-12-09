@@ -206,7 +206,8 @@ def test_tools_split_configurations():
     assert not c.conflict
 
 
-def test_model_usage_maps_exact_registry_ids_and_folds_free_variants():
+def test_model_usage_maps_exact_registry_ids_and_keeps_variants_apart():
+    # Review M4 #4: a ":free" variant maps to its base model but stays its own series (no partial daily sums).
     from llmbench.merge import model_usage
 
     u = pd.DataFrame(
@@ -219,9 +220,10 @@ def test_model_usage_maps_exact_registry_ids_and_folds_free_variants():
     )
     out = model_usage(u, {("openrouter", "a/x-1-20260101"): "a/x-1"}, {"a/x-1"})
     assert out.to_dict("list") == {
-        "model_id": ["a/x-1", "a/x-1"],
-        "date": ["2026-12-01", "2026-12-02"],
-        "total_tokens": [15, 3],
-        "as_of": ["2026-12-09", "2026-12-09"],
+        "model_id": ["a/x-1", "a/x-1", "a/x-1"],
+        "variant": ["a/x-1-20260101", "a/x-1-20260101", "a/x-1-20260101:free"],
+        "date": ["2026-12-01", "2026-12-02", "2026-12-01"],
+        "total_tokens": [10, 3, 5],
+        "as_of": ["2026-12-09"] * 3,
     }
     assert model_usage(u, {("openrouter", "a/x-1-20260101"): "a/x-1"}, set()).empty  # No scores, no page.

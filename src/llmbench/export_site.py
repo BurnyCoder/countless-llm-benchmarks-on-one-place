@@ -68,8 +68,12 @@ def _records(df: pd.DataFrame, cols: list[str]) -> list[dict]:
     return [{c: clean(r[c]) for c in cols} for r in df[cols].to_dict("records")]
 
 
-def _source_meta(status: dict[str, dict]) -> list[dict]:
-    """Per-source licence/attribution/status for the /sources page and the Attribution component."""
+def _source_meta(status: dict[str, dict], scores: pd.DataFrame) -> list[dict]:
+    """Per-source licence/attribution/status for the /sources page and the Attribution component.
+
+    `as_of` is the date of the data the site shows (its rows' source_as_of), so a source's citation line names the
+    same date as the row-level ones on the same page; the fetch status date can differ (review M4 #9)."""
+    shown = scores.dropna(subset=["source_as_of"]).groupby("source_id")["source_as_of"].max().astype(str)
     keys = (
         "id",
         "name",
@@ -92,7 +96,8 @@ def _source_meta(status: dict[str, dict]) -> list[dict]:
     out = []
     for _sid, st in sorted(status.items()):
         rec = {k: clean(st.get(k)) for k in keys}
-        rec["attribution"] = (st.get("attribution") or "").replace("{as_of}", st.get("as_of") or "unknown date")
+        rec["as_of"] = shown.get(_sid) or rec["as_of"]
+        rec["attribution"] = (st.get("attribution") or "").replace("{as_of}", rec["as_of"] or "unknown date")
         out.append(rec)
     return out
 
@@ -108,17 +113,25 @@ def _attributions(rows: pd.DataFrame) -> list[dict]:
 
 
 def _usage(u: pd.DataFrame) -> dict | None:
-    """A model's OpenRouter token series over the whole published window; absent days are null, never 0."""
+    """A model's OpenRouter token series, one per API variant, over the whole published window; absent days are
+    null, never 0. The total sums only published days, so it is a lower bound on the window's usage."""
     if u.empty:
         return None
     as_of = str(u["as_of"].iloc[0])
-    by_day = dict(zip(u["date"], u["total_tokens"], strict=True))
     days = pd.date_range(u.attrs["start"], u.attrs["end"], freq="D").strftime("%Y-%m-%d")
+    series = []
+    for variant, g in u.groupby("variant", sort=True):
+        by_day = dict(zip(g["date"], g["total_tokens"], strict=True))
+        series.append({"variant": variant, "days": [[d, clean(by_day.get(d))] for d in days]})
     return {
         "as_of": as_of,
         "citation": USAGE_CITATION.replace("{as_of}", as_of),
         "total_tokens": int(u["total_tokens"].sum()),
-        "days": [[d, clean(by_day.get(d))] for d in days],
+        "start": days[0],
+        "end": days[-1],
+        "n_days": len(days),
+        "days_reported": int(u["date"].nunique()),
+        "series": series,
     }
 
 
@@ -257,7 +270,7 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
 
     write_json(benchmarks, gen_dir / "benchmarks.json", compact=True)
     write_json(models, gen_dir / "models.json", compact=True)
-    write_json(_source_meta(status), gen_dir / "sources.json")
+    write_json(_source_meta(status, t.scores), gen_dir / "sources.json")
     write_json(t.summary | {"category_labels": CATEGORIES, "method": method}, gen_dir / "summary.json")
 
     write_json(matrix_payload(t), public_dir / "matrix.json", compact=True)
