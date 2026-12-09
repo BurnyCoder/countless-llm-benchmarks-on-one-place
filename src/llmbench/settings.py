@@ -85,6 +85,9 @@ class GateSettings(BaseModel):
     model_config = ConfigDict(frozen=True)
     min_row_ratio: float = 0.70  # Reject a source refresh that loses >30% of rows vs last-good.
     max_benchmarks_lost: int = 1  # Reject if more than one benchmark disappears from a source.
+    min_benchmark_rows: int = 20  # Per-benchmark row-ratio gate applies to benchmarks with at least this many rows.
+    max_value_shift: float = 2.0  # Reject if a benchmark's median new/old value ratio leaves [1/x, x] (unit change).
+    max_run_by_change: float = 0.05  # Reject if more than 5% of matched rows change run_by (provenance join broke).
     min_cell_ratio: float = 0.70  # Global gate on merged headline cells vs previous build.
     stale_days: int = 7  # A source not refreshed for this long is flagged "stale" on the site.
 
