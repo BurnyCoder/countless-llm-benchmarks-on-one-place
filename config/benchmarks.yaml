@@ -255,6 +255,8 @@ gpqa-diamond:
   aliases:
     epoch:
     - GPQA diamond
+    openrouter:  # OpenRouter's own run; 198 tasks per run, the size of the Diamond set (fixture, 2026-12-09).
+    - openrouter/gpqa_diamond
 gsm8k:
   name: GSM8K
   category: mathematics
@@ -504,11 +506,16 @@ vpct:
     epoch:
     - VPCT
 webdev-arena:
-  name: Text Arena (Coding)
+  name: WebDev Arena (Code Arena)
   category: software-engineering
-  notes: Epoch file webdev_arena_external, retitled by Epoch to 'Text Arena (Coding)' (arena.ai/leaderboard/text/coding);
-    which LMArena HF config it mirrors is checked when the LMArena adapter lands (M4).
+  unit: elo
+  homepage: https://arena.ai/leaderboard/webdev
+  notes: LMArena's human-preference arena for generated web apps. Epoch's file webdev_arena_external (titled 'Text Arena
+    (Coding)' in Epoch's registry) mirrors LMArena's `webdev` subset, not text-arena coding. Checked 2026-12-09
+    against the HF dataset. Top ratings were 1,820 (Epoch) and 1,817 (webdev subset), vs 1,567 for text-arena coding.
   aliases:
+    lmarena:
+    - webdev
     epoch:
     - WebDev Arena
 weirdml:
@@ -530,3 +537,330 @@ wino-grande:
   aliases:
     epoch:
     - Winogrande
+
+# ---- M4 sources (added 2026-12-09) -------------------------------------------------------------------------------
+# LMArena: lmarena-ai/leaderboard-dataset on the Hugging Face Hub, `latest` split, category `overall` only.
+lmarena-text:
+  name: LMArena Text Arena
+  category: human-preference
+  unit: elo
+  homepage: https://arena.ai/leaderboard/text
+  paper: https://arxiv.org/abs/2403.04132  # Title checked via arXiv API 2026-12-09.
+  description: Bradley-Terry "Arena Score" from pairwise human votes on text prompts, style-controlled.
+  notes: Uses the text_style_control subset. Style control is the arena.ai default for text and vision since
+    2025-05-16, per the dataset card's Notes.
+  aliases:
+    lmarena:
+    - text_style_control
+lmarena-vision:
+  name: LMArena Vision Arena
+  category: human-preference
+  unit: elo
+  homepage: https://arena.ai/leaderboard/vision
+  description: Bradley-Terry "Arena Score" from pairwise human votes on image+text prompts, style-controlled.
+  notes: Uses the vision_style_control subset (arena.ai default since 2025-05-16, per the dataset card).
+  aliases:
+    lmarena:
+    - vision_style_control
+lmarena-search:
+  name: LMArena Search Arena
+  category: human-preference
+  unit: elo
+  homepage: https://arena.ai/leaderboard/search
+  description: Bradley-Terry "Arena Score" from pairwise human votes on search-augmented answers.
+  notes: Uses the base `search` subset. The dataset card states a style-control default only for text and vision.
+  aliases:
+    lmarena:
+    - search
+lmarena-document:
+  name: LMArena Document Arena
+  category: human-preference
+  unit: elo
+  homepage: https://arena.ai/leaderboard/document
+  description: Bradley-Terry "Arena Score" from pairwise human votes on questions about uploaded documents.
+  notes: Uses the base `document` subset. The dataset card states a style-control default only for text and vision.
+  aliases:
+    lmarena:
+    - document
+lmarena-agent:
+  name: LMArena Agent Arena
+  category: human-preference
+  unit: score
+  homepage: https://arena.ai/leaderboard/agent
+  description: IPS score (inverse propensity scoring) from behavioural signals in agent sessions. Centred near 0,
+    so it is not on the Bradley-Terry scale of the other arenas.
+  notes: Scale and columns per the dataset card's Agent Arena schema (score, 95% bounds, observation_count).
+  aliases:
+    lmarena:
+    - agent
+# OpenRouter Data API (https://openrouter.ai/docs/cookbook/administration/data-api), checked 2026-12-09.
+aa-intelligence-index:
+  name: Artificial Analysis Intelligence Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: Artificial Analysis index, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field intelligence_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/intelligence_index
+aa-finance-accounting-index:
+  name: Artificial Analysis Finance & Accounting Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field finance_and_accounting_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/finance_and_accounting_index
+aa-strategy-ops-index:
+  name: Artificial Analysis Strategy & Operations Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field strategy_and_ops_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/strategy_and_ops_index
+aa-legal-index:
+  name: Artificial Analysis Legal Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field legal_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/legal_index
+aa-healthcare-medical-index:
+  name: Artificial Analysis Healthcare & Medical Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field healthcare_and_medical_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/healthcare_and_medical_index
+aa-engineering-index:
+  name: Artificial Analysis Engineering Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field engineering_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/engineering_index
+aa-economics-index:
+  name: Artificial Analysis Economics Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: One of the six Artificial Analysis Capability Indexes, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field economics_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/economics_index
+aa-cyber-index:
+  name: Artificial Analysis Cyber Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: Artificial Analysis index, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field cyber_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/cyber_index
+aa-openness-index:
+  name: Artificial Analysis Openness Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: Artificial Analysis index, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs). Measures how openly a model is released, not its capability.
+  notes: Via OpenRouter's Data API (field openness_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/openness_index
+aa-multilingual-index:
+  name: Artificial Analysis Multilingual Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: Artificial Analysis index, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field multilingual_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/multilingual_index
+aa-decision-index:
+  name: Artificial Analysis Decision Index
+  category: composite-index
+  unit: score
+  homepage: https://artificialanalysis.ai/
+  description: Artificial Analysis index, 0-100, higher is better; each value is the model's best across the configurations Artificial
+    Analysis evaluated (OpenRouter docs).
+  notes: Via OpenRouter's Data API (field decision_index). Credit Artificial Analysis. Composite, so excluded from analyses.
+  aliases:
+    openrouter:
+    - artificial-analysis/decision_index
+design-arena-website:
+  name: Design Arena Website
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category website).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/website
+design-arena-codecategories:
+  name: Design Arena Code categories
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category codecategories).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/codecategories
+design-arena-gamedev:
+  name: Design Arena Game development
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category gamedev).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/gamedev
+design-arena-uicomponent:
+  name: Design Arena UI components
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category uicomponent).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/uicomponent
+design-arena-dataviz:
+  name: Design Arena Data visualization
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category dataviz).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/dataviz
+design-arena-3d:
+  name: Design Arena 3D
+  category: software-engineering
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category 3d).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/3d
+design-arena-svg:
+  name: Design Arena SVG
+  category: other
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category svg).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/svg
+design-arena-asciiart:
+  name: Design Arena ASCII art
+  category: other
+  unit: elo
+  homepage: https://www.designarena.ai/
+  description: Elo rating from crowd-voted tournaments between generated artifacts (Design Arena "models" arena,
+    category asciiart).
+  notes: Via OpenRouter's Data API. Design Arena's media categories (image, logo, audio) are not LLM benchmarks and
+    are not mapped.
+  aliases:
+    openrouter:
+    - design-arena/models/asciiart
+openrouter-tau-bench-airline:
+  name: tau-bench Airline (OpenRouter run)
+  category: agent
+  homepage: https://openrouter.ai/rankings
+  paper: https://arxiv.org/abs/2406.12045  # Title checked via arXiv API 2026-12-09.
+  description: OpenRouter's own run of the tau-bench airline domain (eval `tau_bench_verified_airline`). Accuracy
+    is aggregated over runs.
+  notes: OpenRouter does not define its "verified" task set or publish run settings, so this is kept apart from other
+    tau-bench versions.
+  aliases:
+    openrouter:
+    - openrouter/tau_bench_verified_airline
+openrouter-search-browsecomp:
+  name: BrowseComp with web search (OpenRouter run)
+  category: agent
+  homepage: https://openrouter.ai/rankings
+  paper: https://arxiv.org/abs/2504.12516  # Title checked via arXiv API 2026-12-09.
+  description: OpenRouter's own web-search eval (accuracy), each model in its best configuration with at least 100
+    tasks. The search engine and surface are in the Setting column.
+  notes: Task counts differ from the original benchmark, so this is not merged with it.
+  aliases:
+    openrouter:
+    - openrouter/search_browsecomp
+openrouter-search-hle:
+  name: Humanity's Last Exam with web search (OpenRouter run)
+  category: agent
+  homepage: https://openrouter.ai/rankings
+  description: OpenRouter's own web-search eval (accuracy), each model in its best configuration with at least 100
+    tasks. The search engine and surface are in the Setting column.
+  notes: Task counts differ from the original benchmark, so this is not merged with it.
+  aliases:
+    openrouter:
+    - openrouter/search_hle
+openrouter-search-dsqa:
+  name: DeepSearchQA with web search (OpenRouter run)
+  category: agent
+  homepage: https://openrouter.ai/rankings
+  description: OpenRouter's own web-search eval (accuracy), each model in its best configuration with at least 100
+    tasks. The search engine and surface are in the Setting column.
+  notes: Task counts differ from the original benchmark, so this is not merged with it.
+  aliases:
+    openrouter:
+    - openrouter/search_dsqa
+openrouter-search-widesearch:
+  name: WideSearch with web search (OpenRouter run)
+  category: agent
+  homepage: https://openrouter.ai/rankings
+  description: OpenRouter's own web-search eval (item-level F1), each model in its best configuration with at least 100
+    tasks. The search engine and surface are in the Setting column.
+  notes: Task counts differ from the original benchmark, so this is not merged with it.
+  aliases:
+    openrouter:
+    - openrouter/search_widesearch
