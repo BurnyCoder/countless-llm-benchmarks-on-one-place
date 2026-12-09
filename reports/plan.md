@@ -1,12 +1,14 @@
 # Plan (approved 2026-12-08): "Countless LLM Benchmarks on One Place": an auto-refreshed LLM benchmark aggregator
 
 ## Status (updated 2026-12-09)
-- M0 and M1 are merged; M2 is implemented and in review (details and verification in `reports/progress.md`).
+- M0–M2 are merged. The fixes from the independent M1 review are on `fix/m1-review` (details and verification in `reports/progress.md`).
 - Deviations from the plan, so far:
   - Missing matrix cells are blank, not hatched (texture is reserved for accessibility).
   - Merges keep their commits (merge commits, not squash), so stacked branches stay consistent.
   - The matrix hover tooltip shows score, percentile, independence, effort and source. Standard error, date, scaffold and licence are in the click-through provenance dialog, which keeps `matrix.json` small.
   - No source filter yet: only one source is ingested (added with M4).
+  - Headline rule: thinking budget, plain model, the benchmark's usual shot setting and the source snapshot break ties between effort and date (preregistration Amendment 2).
+  - Stricter per-source gates than planned (see Gates), a format break fails the whole source, and `llmbench fetch --force` accepts a reviewed change.
 
 ## Context
 The user wants the most used, most popular and most useful LLM benchmarks collected on one site. The project folder is empty; this is a new repo.
@@ -113,7 +115,7 @@ Housekeeping files:
   - Settings: `snapshot`, `reasoning_effort` (an enum), `scaffold`, `tools`, `pass_k`, `benchmark_version`.
   - Dates and provenance: `eval_date`, `source_as_of`, `fetched_at`, `source_url`, `license`, `attribution`, plus `extra` (JSON).
 - **cells**: one headline score per (model, benchmark).
-  - Headline rule: independent beats self-reported, then the highest effort, then the latest date.
+  - Headline rule: independent beats self-reported, then the highest effort, then the latest date. As implemented, more tie-breakers sit between effort and date (preregistration Amendment 2).
   - Also stores `pct_within` (percentile within the benchmark), `headroom_frac`, `n_reports`, `conflict`, `not_independent` and `tie_broken` (M2 review: a hash-decided headline between different values is flagged).
 - **models**: id, display name, org, family, `release_date` (+ which source supplied it), open_weights, params, OpenRouter slug, known names.
 - **benchmarks**: id (each version gets its own ID), name, family, category, description, metric, unit, `higher_is_better`, `chance`, `ceiling`, the links, `superseded_by`, quality flag (from Epoch Benchmark Reviews), aliases, and generated fields (saturated, frontier, n_models).
@@ -172,7 +174,8 @@ Housekeeping files:
   - rows are at least 70% of last-good;
   - at most one benchmark disappears;
   - values are in range for the unit (catches unit mistakes like 0–1 versus 0–100);
-  - no duplicate `score_id`.
+  - no duplicate `score_id`;
+  - added after the M1 review: no catalog benchmark disappears; a benchmark with at least 20 rows keeps at least 70% of them; per-benchmark values shift by at most ×0.5–×2; at most 5% of matched rows change `run_by`.
 - **Global** (a failure means no commit and no deploy): merged cells are at least 70% of the previous build, and an MVP source succeeded within the last 7 days.
 - **Staleness:** the site shows a badge on any source that is more than 7 days stale.
 

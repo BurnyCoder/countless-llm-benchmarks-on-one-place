@@ -2,6 +2,62 @@
 
 The newest entry is at the top. Each entry answers four questions: what is done, what is in progress, what comes next, and what has gone well or badly so far.
 
+## 2026-12-09: M1 review fixes
+
+**Overall status:** M0–M2 are merged (PRs #1 and #2). An independent review of M1's ingestion layer
+(`reports/reviews/2026-12-09-m1-review.md`) found 17 issues. 16 are fixed on `fix/m1-review`; one (Epoch's `hidden`
+flag) is deferred to M6. 3 of 10 milestones are done, and M3 (deploy and daily refresh) is next. Nothing is
+long-running. Counts come from `data/processed/summary.json`, `data/sources/epoch.csv` and the build log.
+
+**Done:**
+- **Fail closed.** A format break in any Epoch file now fails the whole source, which keeps yesterday's data. Breaks
+  covered: a missing score column, a missing `Model version`, percent values out of range, fractions in a 0–100 file,
+  a broken registry join. Before, the broken file was dropped and the rest published.
+- **New per-source gates** (`validate.py`, thresholds in `config/settings.yaml`):
+  - no catalog benchmark may disappear;
+  - a benchmark with at least 20 rows may lose at most 30% of them;
+  - per-benchmark values may shift by at most ×0.5–×2;
+  - at most 5% of matched rows may change `run_by`.
+
+  `llmbench fetch --force` skips the comparison gates for a reviewed change and records `forced: true` in the status.
+- **Run settings.** New `shots` column. `tools`, effort and scaffold are now read from upstream columns that were
+  ignored before. The headline rule gains one step, the benchmark's usual shot setting (preregistration Amendment 2).
+- **Units and chance levels** corrected for 3 and 4 benchmarks respectively (the review's Response table lists them).
+- **Provenance.** No row points at the generic hub page any more (1,958 before). `Last updated` is no longer used as an
+  evaluation date.
+- **HTTP hardening:** size caps, a Retry-After cap, per-call headers kept off cross-host redirects, redacted errors.
+
+**Effect on the build** (same 2026-12-08 raw download):
+
+| | before | after |
+|---|---|---|
+| Score rows | 7,447 | 7,447 |
+| Headline cells | 5,022 | 5,022 |
+| Conflict cells | 23 | 17 |
+| Tie-broken cells | 231 | 141 |
+| Rows stating shots / tools | 0 / 0 | 1,046 / 67 |
+
+173 headline values changed:
+- Lech Mazur Writing (44) and DeepResearch Bench (24) are the unit fixes. Their values are now on the scale Epoch
+  publishes (6.05–8.6 and 0.351–0.553).
+- Most of the rest are classic benchmarks where the usual shot setting now decides: TriviaQA 15, BBH 12, MMLU 12,
+  ARC (AI2) 11, GSM8K 10, HellaSwag 8.
+
+**Verification:**
+- 276 tests pass, and ruff is clean. `astro check` reports 0 errors, and the site builds 631 pages.
+- In the browser pane, the MMLU leaderboard's top three show "5-shot" in the new Setting column, matching `cells.csv`
+  (GPT-4o (Nov 2024) 88.1).
+- The provenance dialog for DeepSeek-V3.2 · LMCA lists two reports with headline 28.82, as in `cells.csv`.
+
+**What went badly:**
+- The first label-suffix regex mislabelled a "no-thinking" run.
+- Adding a column made yesterday's file unreadable.
+- A new gate was blind to the very change that motivated it.
+
+All three were caught before commit; `reports/experiments/learnings.md` has the details.
+
+**Next:** merge `fix/m1-review`, then M3.
+
 ## 2026-12-09: M2, entity resolution, headline cells, site
 
 **Overall status:** M0 and M1 are merged (PR #1). M2 is implemented on `feat/m2-resolve-merge-site`; an independent review found 15 issues, which are addressed below. Once merged, 3 of 10 milestones are done. Nothing is long-running. All counts below come from `data/processed/summary.json`, `data/processed/*.csv` and the build log of `uv run llmbench build`.
@@ -100,7 +156,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 **Known gaps, carried forward:**
 - 788 of 7,447 rows (10.6%) have no Epoch display name, because the model is missing from `model_metadata.csv`. The resolver (M2) falls back to the raw name for these.
 - Host aliases (`arena.ai`, `lmarena.ai`, `web.lmarena.ai`) need an upstream map before mirror deduplication in M5.
-- `btf3_external` and `forecastbench_external` are skipped on purpose: their scores are Brier-type (lower is better) and that direction is not modelled yet.
+- `btf3_external` and `forecastbench_external` are skipped on purpose. BTF-3's pooled score is Brier-type (lower is better), a direction not modelled yet. ForecastBench's "Overall score" runs 46.0–66.6 with the best model highest, and what it measures exactly has not been verified. (Corrected 2026-12-09, M1 review finding 17.)
 
 - Epoch review verdicts (Verified / Flawed / Not enough info) are not in `benchmarks.json`; extracting them is part of M6, the quality flags.
 
