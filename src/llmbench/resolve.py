@@ -64,6 +64,7 @@ class Resolution:
     table: pd.DataFrame  # TABLE_COLUMNS: one row per resolved (source_id, raw_model).
     models: pd.DataFrame  # MODEL_TABLE_COLUMNS: canonical models referenced by `table`.
     unresolved: pd.DataFrame  # UNRESOLVED_COLUMNS: ambiguous or ignored names (never in the matrix).
+    registry_ids: dict[tuple[str, str], str] = field(default_factory=dict)  # (source, registry id) -> model id.
 
 
 def load_org_map(path: Path) -> dict[str, str]:
@@ -98,7 +99,56 @@ class _Models:
         self.exact: defaultdict[str, set[str]] = defaultdict(set)
         self.base: defaultdict[str, set[str]] = defaultdict(set)
         rows = registry.to_dict("records")
-        # A registry row without a group is its own model: display its raw name, key it without provider/effort.
+        # Curated groups first (Epoch). Listing rows without a group (OpenRouter /models) then join a group whose
+        # exact key (snapshot included) equals the listed slug's or display name's; only a listing that matches no
+        # group, or several, becomes a model of its own. Without this, "openai/gpt-4o-2024-05-13" minted a twin of
+        # "GPT-4o (May 2024)". Base keys are not used here: "mistralai/ministral-3b-2512" (Ministral 3 3B) shares
+        # its base key with the 2024 "Ministral 3B" (review of the first M4 build, 2026-12-09).
+        listed = [r for r in rows if not _text(r.get("model_group"))]
+        listing_org = {k: _text(r.get("organization")) for r in listed for k in self._listing_keys(r)}
+        self._add_groups([r for r in rows if _text(r.get("model_group"))], org_hints, listing_org)
+        # A listing whose name fits several curated models (OpenRouter's undated "openai/gpt-4o" vs three dated
+        # GPT-4o releases) still gets a model, for its own source's rows, but stays out of the key indices: other
+        # sources' bare "gpt-4o" must stay ambiguous, never silently pooled (golden case "gpt-4o").
+        own, private = [], []
+        for r in listed:
+            hits = {mid for k in self._listing_keys(r) for mid in self.exact.get(k, set())}
+            if len(hits) == 1:
+                self._join(r, hits.pop())
+            elif hits or max(len(self.by_key(k)[1]) for k in self._listing_keys(r)) > 1:
+                private.append(r)
+            else:
+                own.append(r)
+        self._add_groups(own, org_hints, {})
+        self._add_groups(private, org_hints, {}, index=False)
+
+    @staticmethod
+    def _listing_keys(r: dict) -> set[str]:
+        """Exact keys a listing row is known by: its slug's and its display name's (snapshot kept, provider dropped)."""
+        return {k for k in (_exact_key(r["raw_model"]), _exact_key(_text(r.get("display_name")))) if k}
+
+    def _join(self, r: dict, mid: str) -> None:
+        """Map a listing row to an existing model: its name becomes a known name, its exact key an index entry."""
+        rec = self.records[mid]
+        rec["names"].add(r["raw_model"])
+        if _text(r.get("accessibility")).lower().startswith("open weights"):
+            rec["open"] = True
+        self.by_registry[(r["source_id"], r["raw_model"])] = mid
+        self.exact[_exact_key(r["raw_model"])].add(mid)
+
+    def _add_groups(
+        self,
+        rows: list[dict],
+        org_hints: dict[tuple[str, str], str],
+        listing_org: dict[str, str],
+        index: bool = True,
+    ) -> None:
+        """One model per registry group (a row without a group is its own model, keyed by its display name).
+
+        index=False: reachable only through (source, registry id), never by another source's name key.
+
+        Organisation: the registry's, else the source's score rows', else that of a listing row with the same exact
+        key (Epoch lists "chutes/Qwen3-Next-80B-A3B-Instruct" without one; OpenRouter says qwen)."""
         group_of = {id(r): _text(r.get("model_group")) or _text(r.get("display_name")) or r["raw_model"] for r in rows}
         # Group keys drop only a provider prefix (Epoch writes groups like "chutes/GLM-4.5-FP8"); snapshots stay,
         # since they separate distinct groups ("Kimi K2 (Jul 2025)" vs "(Sep 2025)").
@@ -109,8 +159,13 @@ class _Models:
         orgs: defaultdict[str, Counter] = defaultdict(Counter)  # Majority org per group (rows may disagree).
         names: defaultdict[str, Counter] = defaultdict(Counter)
         for r in rows:  # Registry organisation first; the source's score rows break ties or fill gaps.
-            raw_org = _text(r.get("organization")) or org_hints.get((r["source_id"], r["raw_model"]), "")
-            if (slug := org_slug(raw_org, org_map)) != "unknown":
+            raw_org = (
+                _text(r.get("organization"))
+                or org_hints.get((r["source_id"], r["raw_model"]), "")
+                or listing_org.get(_exact_key(r["raw_model"]), "")
+                or listing_org.get(key_of[id(r)], "")
+            )
+            if (slug := org_slug(raw_org, self.org_map)) != "unknown":
                 orgs[key_of[id(r)]][slug] += 1
                 names[slug][raw_org.split(",")[0].strip()] += 1
         for r in rows:
@@ -124,6 +179,8 @@ class _Models:
                 rec["open"] = bool(rec["open"]) or access.startswith("open weights")
             rec["names"].add(r["raw_model"])
             self.by_registry[(r["source_id"], r["raw_model"])] = mid
+            if not index:
+                continue
             self.exact[key].add(mid)
             self.exact[_exact_key(r["raw_model"])].add(mid)
             # Group keys go in the base index too, so a dated name whose base key equals a group key is matched
@@ -218,4 +275,4 @@ def resolve(scores: pd.DataFrame, registry: pd.DataFrame, org_map: dict[str, str
         dict(Counter(t.method)),
         len(u),
     )
-    return Resolution(t, models.frame(set(t.model_id)), u)
+    return Resolution(t, models.frame(set(t.model_id)), u, dict(models.by_registry))

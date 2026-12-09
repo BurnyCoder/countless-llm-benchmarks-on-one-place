@@ -3,6 +3,25 @@
 #   sources: {source_id: {raw name exactly as in that source: canonical model id}}
 #   global:  {raw name in any source: canonical model id}   (source-scoped entries win)
 #   ignore:  {source_id: [raw names deliberately kept out of the matrix, with a comment why]}
-sources: {}
+# Review log: M4 alias review, 2026-12-09 (reports/reviews/2026-12-09-m4-alias-review.md); each entry cites its evidence.
+sources:
+  lmarena:
+    # Epoch lists glm-4.7-flash and its reasoning-off run glm-4.7-flash_none as two groups, so the name is ambiguous.
+    GLM-4.7-Flash: z-ai/glm-4-7-flash
+    # Epoch grok-2-0813 = "Grok-2 (Aug 2024)"; the LMArena date 2024-08-13 names the same snapshot.
+    Grok 2 (2024-08-13): x-ai/grok-2-aug-2024
+    # Epoch qwen-plus-2025-01-25 = "Qwen Plus (Jan 2025)"; LMArena's (0125) is that date.
+    Qwen-Plus (0125): qwen/qwen-plus-jan-2025
+    # Epoch grok-4.20-0309-reasoning (group "Grok 4.20") is this 2026-03-09 reasoning run; LMArena tested it as "Beta".
+    Grok 4.20 Beta (Reasoning, 0309): x-ai/grok-4-20
+    # OpenRouter x-ai/grok-4.20-multi-agent-20260309 ("Grok 4.20 Multi-Agent") has the same date.
+    Grok 4.20 Multi-Agent Beta (0309): x-ai/grok-4-20-multi-agent
+  epoch:
+    # Reasoning-off configuration of glm-4.7-flash (effort "none"), which Epoch's registry leaves as its own group.
+    glm-4.7-flash_none: z-ai/glm-4-7-flash
+  openrouter:
+    # Epoch has "Qwen 3.8 Max" (qwen3.8-max) and its September update "Qwen3.8 Max (0902)"; the 2026-08-03 slug is
+    # the original release.
+    qwen/qwen3.8-max-20260803: qwen/qwen-3-8-max
 global: {}
 ignore: {}
