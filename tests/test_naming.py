@@ -157,3 +157,27 @@ def test_word_final_plus_is_part_of_the_name():
     assert name_key("Command R+") == "command-r-plus" != name_key("Command R")
     assert parse_model_name("Command R+ (08-2024)").key == "command-r-plus"
     assert name_key("Chat-Uni-Vi-7B-v1.5 + 100k SG-WV") == "chat-uni-vi-7b-v1-5-100k-sg-wv"  # A joining "+" is not.
+    # Review M4 #13: a "+" before a separator other than space or bracket ends the word too.
+    assert name_key("command-r+-08-2024") == name_key("command-r+_x").removesuffix("-x") + "-08-2024"
+    assert name_key("c4ai-command-r+.v2") == "c4ai-command-r-plus-v2" and name_key("r+/b") == "r-plus-b"
+
+
+@pytest.mark.parametrize(
+    ("a", "b", "same"),
+    [
+        ("0125", "2025-01-25", True),  # mmdd fits the ISO date.
+        ("0919", "2025-01-25", False),  # Qwen-Max (0919) is not Qwen2.5-Max (2025-01-25): review M4 #1.
+        ("1106", "0125", False),
+        ("08-2024", "2024-08-30", True),  # mm-yyyy fits a day in that month.
+        ("20250226", "2025-02-26", True),
+        ("2507", "2025-07-15", True),  # yymm
+        ("2507", "2024-07-15", False),
+        ("June 2024", "2024-06-18", True),
+        ("002", "001", False),  # Not dates: must be equal.
+        (None, "2025-01-25", True),  # A missing date fits anything (decided by the caller).
+    ],
+)
+def test_snapshots_compatible(a, b, same):
+    from llmbench.naming import snapshots_compatible
+
+    assert snapshots_compatible(a, b) is same

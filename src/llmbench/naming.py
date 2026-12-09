@@ -162,6 +162,47 @@ def pick_effort(*candidates: str | None) -> str | None:
     return next((c for c in stated if c in _SPECIFIC), "thinking" if "thinking" in stated else next(iter(stated), None))
 
 
+_MONTH_NUM = {m: i for i, m in enumerate(_MONTHS.split("|"), 1)}
+# (pattern, function from match groups to (year, month, day)); spellings as in _TOKEN_SNAPSHOT / _SNAPSHOT.
+_DATE_READINGS = (
+    (r"(20\d{2})-(\d{2})-(\d{2})", lambda y, m, d: (int(y), int(m), int(d))),
+    (r"(20\d{2})(\d{2})(\d{2})", lambda y, m, d: (int(y), int(m), int(d))),
+    (r"(20\d{2})(\d{2})", lambda y, m: (int(y), int(m), None)),  # yyyymm
+    (r"(2\d)-(\d{2})-(\d{2})", lambda y, m, d: (2000 + int(y), int(m), int(d))),  # yy-mm-dd
+    (r"(\d{2})-(20\d{2})", lambda m, y: (int(y), int(m), None)),  # mm-yyyy (Cohere "08-2024")
+    (r"(\d{2})-(\d{2})", lambda m, d: (None, int(m), int(d))),  # mm-dd
+    (r"(2[3-9])(\d{2})", lambda y, m: (2000 + int(y), int(m), None)),  # yymm (Mistral/Qwen "2507")
+    (r"([01]\d)(\d{2})", lambda m, d: (None, int(m), int(d))),  # mmdd (OpenAI "0613", LMArena "0919")
+    (rf"({_MONTHS}) (20\d{{2}})", lambda m, y: (int(y), _MONTH_NUM[m.lower()], None)),  # "June 2024"
+)
+
+
+def strip_group_effort(group: str) -> str:
+    """Drop an Epoch effort suffix that a registry left in a group name (group "glm-4.7-flash_none" is the
+    reasoning-off run of glm-4.7-flash, not another model). The `_pro<effort>` form names a product and stays."""
+    m = _EPOCH_EFFORT.search(group)
+    return group[: m.start()] if m and not m.group("pro") else group
+
+
+def snapshot_date(token: str | None) -> tuple[int | None, int | None, int | None] | None:
+    """(year, month, day) a snapshot token states, None where it is silent; None if it is not a date ("002")."""
+    for pattern, read in _DATE_READINGS:
+        if m := re.fullmatch(pattern, (token or "").strip(), re.I):
+            return read(*m.groups())
+    return None
+
+
+def snapshots_compatible(a: str | None, b: str | None) -> bool:
+    """True when two snapshot tokens can name the same release: every field both state agrees ("0125" fits
+    "2025-01-25"; "0919" does not). Tokens that are not dates must be equal; a missing token fits anything."""
+    if not a or not b:
+        return True
+    da, db = snapshot_date(a), snapshot_date(b)
+    if da is None or db is None:
+        return name_key(a) == name_key(b)
+    return all(x is None or y is None or x == y for x, y in zip(da, db, strict=True))
+
+
 def name_key(text: str) -> str:
     """Normalise free text to a lookup key: lowercase, unify separators, dots->dashes, trim dashes.
 
@@ -170,7 +211,7 @@ def name_key(text: str) -> str:
     """
     s = text.strip().lower()
     s = s.replace("’", "'").replace("'", "")  # Drop apostrophes: "o1's" style noise.
-    s = re.sub(r"(?<=\w)\+(?=$|[\s)\],])", "-plus", s)  # Word-final "+" is part of the name: Command R+ != Command R.
+    s = re.sub(r"(?<=\w)\+(?=$|[\s)\],_./-])", "-plus", s)  # Word-final "+" is part of the name (R+ != R).
     s = re.sub(r"[\s_./:+()\[\],]+", "-", s)  # Any separator run -> single dash.
     s = re.sub(r"-{2,}", "-", s)
     return s.strip("-")
