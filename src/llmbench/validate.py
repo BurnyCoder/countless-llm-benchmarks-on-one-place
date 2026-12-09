@@ -55,6 +55,6 @@ def global_gate_failures(
         and st.get("last_success")
         and now - datetime.fromisoformat(st["last_success"].replace("Z", "+00:00")) <= timedelta(days=gates.stale_days)
     ]
-    if status and not fresh:
+    if not fresh:  # Also when the status file is missing or empty: nothing proves the data is fresh.
         reasons.append(f"no tier-A source succeeded in the last {gates.stale_days} days")
     return reasons

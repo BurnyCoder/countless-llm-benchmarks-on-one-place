@@ -31,3 +31,7 @@ def test_stale_tier_a_blocks_publish():
 
 def test_empty_build_blocks_publish():
     assert any("0 headline cells" in r for r in global_gate_failures(0, None, FRESH, GateSettings(), NOW))
+
+
+def test_missing_status_is_not_fresh():
+    assert any("tier-A" in r for r in global_gate_failures(1000, None, {}, GateSettings(), NOW))

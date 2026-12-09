@@ -29,7 +29,7 @@ from llmbench.merge import Tables
 log = logging.getLogger(__name__)
 
 MATRIX_BUDGET_BYTES = 1_500_000  # Plan: matrix.json <= 1.5 MB so the page loads quickly on slow links.
-FLAG_SELF_REPORT_ONLY, FLAG_CONFLICT, FLAG_MULTI = 1, 2, 4
+FLAG_NOT_INDEPENDENT, FLAG_CONFLICT, FLAG_MULTI, FLAG_TIE_BROKEN = 1, 2, 4, 8
 PROVENANCE_FIELDS = [
     "model_id",
     "value",
@@ -104,9 +104,10 @@ def matrix_payload(t: Tables) -> dict:
     sources = sorted(cells["source_id"].unique())
     efforts = sorted(cells["reasoning_effort"].dropna().unique())
     flags = (
-        cells["self_report_only"].astype(int) * FLAG_SELF_REPORT_ONLY
+        cells["not_independent"].astype(int) * FLAG_NOT_INDEPENDENT
         + cells["conflict"].astype(int) * FLAG_CONFLICT
         + (cells["n_reports"] > 1).astype(int) * FLAG_MULTI
+        + cells["tie_broken"].astype(int) * FLAG_TIE_BROKEN
     )
     return {
         "models": [
@@ -115,7 +116,7 @@ def matrix_payload(t: Tables) -> dict:
                 clean(r.name),
                 clean(r.org_name),
                 clean(r.release_date),
-                bool(r.open_weights),
+                clean(r.open_weights),  # True / False / None (accessibility not stated).
                 int(r.n_benchmarks),
             ]
             for r in models.itertuples()
@@ -127,7 +128,12 @@ def matrix_payload(t: Tables) -> dict:
         "sources": sources,
         "efforts": efforts,
         "categories": CATEGORIES,
-        "flags": {"self_report_only": FLAG_SELF_REPORT_ONLY, "conflict": FLAG_CONFLICT, "multi": FLAG_MULTI},
+        "flags": {
+            "not_independent": FLAG_NOT_INDEPENDENT,
+            "conflict": FLAG_CONFLICT,
+            "multi": FLAG_MULTI,
+            "tie_broken": FLAG_TIE_BROKEN,
+        },
         "cells": {
             "m": [m_idx[m] for m in cells["model_id"]],
             "b": [b_idx[b] for b in cells["benchmark_id"]],
@@ -169,8 +175,9 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
         "scaffold",
         "eval_date",
         "n_reports",
-        "self_report_only",
+        "not_independent",
         "conflict",
+        "tie_broken",
         "pct_within",
         "headroom_frac",
     ]
@@ -193,8 +200,9 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
         "scaffold",
         "eval_date",
         "n_reports",
-        "self_report_only",
+        "not_independent",
         "conflict",
+        "tie_broken",
         "pct_within",
     ]
     for m in _records(t.models, list(t.models.columns)):

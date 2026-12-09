@@ -5,6 +5,7 @@ from __future__ import annotations
 import inspect
 
 import pandas as pd
+import pytest
 
 import llmbench.resolve as resolve_mod
 from llmbench.resolve import Aliases, org_slug, resolve
@@ -119,3 +120,9 @@ def test_aliases_and_ignore():
 def test_no_fuzzy_matching_code_path():
     src = inspect.getsource(resolve_mod)
     assert "rapidfuzz" not in src and "difflib" not in src  # Plan: fuzzy only in aliases-suggest, never here.
+
+
+def test_alias_to_unknown_id_fails_before_any_output():
+    al = Aliases(sources={"other": {"GPT5 (high)": "openai/gpt-5-typo"}})
+    with pytest.raises(ValueError, match="gpt-5-typo"):
+        resolve(scores({"raw_model": "GPT5 (high)", "source_id": "other"}), REG, ORGS, al)

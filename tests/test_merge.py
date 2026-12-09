@@ -46,7 +46,7 @@ def test_independent_beats_self_report_even_if_lower():
             {"model_id": "m", "value": 70.0, "run_by": "third_party"},
         )
     )
-    assert c.value == 70 and c.run_by == "third_party" and not c.self_report_only and c.n_reports == 2
+    assert c.value == 70 and c.run_by == "third_party" and not c.not_independent and c.n_reports == 2
 
 
 def test_highest_effort_then_budget_then_latest_date():
@@ -76,9 +76,9 @@ def test_highest_effort_then_budget_then_latest_date():
     assert c.value == 52
 
 
-def test_self_report_only_and_conflict_flags():
+def test_not_independent_and_conflict_flags():
     c = cell(rows({"model_id": "m", "value": 80.0, "run_by": "developer"}))
-    assert c.self_report_only
+    assert c.not_independent
     c = cell(
         rows({"model_id": "m", "value": 80.0, "source_id": "a"}, {"model_id": "m", "value": 70.0, "source_id": "b"})
     )
@@ -128,3 +128,44 @@ def test_budgets_and_variants_are_separate_configurations():
         )
     )
     assert c.value == 85.9 and pd.isna(c.scaffold) and not c.conflict  # The unmodified model wins the tie.
+
+
+def test_unstated_effort_ranks_above_explicit_none():
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 81.3, "reasoning_effort": "none"},
+            {"model_id": "m", "value": 90.9, "reasoning_effort": None},
+        )
+    )
+    assert c.value == 90.9  # Unstated is usually the provider default, which is not "reasoning off".
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 50.0, "reasoning_effort": "unknown"},
+            {"model_id": "m", "value": 40.0, "reasoning_effort": "minimal"},
+        )
+    )
+    assert c.value == 40  # Any stated level above "none" still beats an unstated one.
+
+
+def test_tie_broken_flag_only_when_tied_values_differ():
+    c = cell(rows({"model_id": "m", "value": 13.3}, {"model_id": "m", "value": 48.4}))
+    assert c.tie_broken and c.value == 13.3  # Same rule keys, different values: score_id decided ("id0").
+    c = cell(rows({"model_id": "m", "value": 50.0}, {"model_id": "m", "value": 50.0}))
+    assert not c.tie_broken  # Identical values: the choice does not change the number shown.
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 50.0, "eval_date": "2026-01-01"},
+            {"model_id": "m", "value": 60.0, "eval_date": "2026-02-01"},
+        )
+    )
+    assert not c.tie_broken  # Decided by a rule key (date), not by the hash.
+
+
+def test_conflict_key_unifies_scaffold_spellings():
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 80.0, "scaffold": "Claude Code"},
+            {"model_id": "m", "value": 60.0, "scaffold": "claude_code"},
+        )
+    )
+    assert c.conflict  # One scaffold spelled two ways: a real 20-point disagreement.

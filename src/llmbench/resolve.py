@@ -120,7 +120,8 @@ class _Models:
             mid = self.add(f"{org}/{key}", group, org, org_name)
             rec = self.records[mid]
             rec["dates"].add(_text(r.get("release_date")))
-            rec["open"] |= _text(r.get("accessibility")).lower().startswith("open weights")
+            if access := _text(r.get("accessibility")).lower():  # Missing says nothing: open stays None (unknown).
+                rec["open"] = bool(rec["open"]) or access.startswith("open weights")
             rec["names"].add(r["raw_model"])
             self.by_registry[(r["source_id"], r["raw_model"])] = mid
             self.exact[key].add(mid)
@@ -132,7 +133,7 @@ class _Models:
 
     def add(self, mid: str, name: str, org: str, org_name: str) -> str:
         self.records.setdefault(
-            mid, {"name": name, "org": org, "org_name": org_name, "dates": set(), "open": False, "names": set()}
+            mid, {"name": name, "org": org, "org_name": org_name, "dates": set(), "open": None, "names": set()}
         )
         return mid
 
@@ -206,6 +207,9 @@ def resolve(scores: pd.DataFrame, registry: pd.DataFrame, org_map: dict[str, str
             models.records[mid]["dates"].add(_text(row.get("raw_release_date")))
         table.append({"source_id": sid, "raw_model": raw, "model_id": mid, "method": method})
     t = pd.DataFrame(table, columns=TABLE_COLUMNS)
+    dangling = sorted({r["model_id"] for r in table if r["method"] == "alias" and r["model_id"] not in models.records})
+    if dangling:  # Fail before any output is written; a typo in model_aliases.yaml must not mint a model.
+        raise ValueError(f"config/model_aliases.yaml points to unknown model id(s): {', '.join(dangling)}")
     u = pd.DataFrame(unresolved, columns=UNRESOLVED_COLUMNS)
     log.info(
         "resolve: %d names -> %d models; methods %s; %d unresolved",

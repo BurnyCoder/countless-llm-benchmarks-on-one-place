@@ -7,14 +7,17 @@ Global context:
     fixed in advance and must not look at the score itself (plan "Core schema", cells).
 
 Local explanation:
-    Headline rule, in order: independent run (maintainer / third party) over self-reported or unknown;
-    highest reasoning effort (EFFORT_RANK, thinking budget breaks ties within "thinking"); latest eval date;
-    latest source snapshot; smallest score_id (determinism). Picking the *highest score* instead would bias
-    every cell upward (max of noisy measurements), so it is deliberately not used.
-    Flags: self_report_only (no independent row), conflict (independent rows with the headline's effort and
-    scaffold differ by more than conflict_pp percentage points). Derived: pct_within (percentile of the
-    value among the benchmark's headline cells, direction-aware) and headroom_frac
-    ((ceiling - value) / (ceiling - chance), percent benchmarks with known chance and ceiling only).
+    Headline rule, in order (never the value itself): independent run (maintainer / third party) over
+    developer-reported or unknown; highest reasoning effort (EFFORT_RANK; unstated just above "none"); larger thinking
+    budget; no scaffold over a scaffold; latest eval date; latest source snapshot; smallest score_id (determinism).
+    Picking the *highest score* instead would bias every cell upward (max of noisy measurements), so it is
+    deliberately not used.
+    Flags: not_independent (no independent row); conflict (independent percent-unit rows sharing the headline's
+    effort, budget and scaffold differ by more than conflict_pp points); tie_broken (another report ties on every
+    rule key with a different value, so score_id decided). Derived: pct_within (percentile of the value among the
+    benchmark's headline cells, direction-aware) and headroom_frac ((ceiling - value) / (ceiling - chance), percent
+    benchmarks with known chance and ceiling only; negative when a score exceeds the stated ceiling, above 1 when it
+    is below chance).
 """
 
 from __future__ import annotations
@@ -35,7 +38,8 @@ from llmbench.schema import INDEPENDENT_RUN_BY, SCORE_COLUMNS, read_scores
 log = logging.getLogger(__name__)
 
 # Higher = more reasoning. "thinking" (extended thinking with an unstated or token-budgeted level) sits between
-# medium and high; "unknown"/missing rank lowest so an explicitly stated configuration is preferred.
+# medium and high. An unstated effort ("unknown"/missing) ranks UNSTATED_RANK, just above an explicit "none": it is
+# usually the provider default, which for a reasoning model is not "reasoning off" (review 2026-12-09, finding 2).
 EFFORT_RANK: dict[str, float] = {
     "none": 0,
     "minimal": 1,
@@ -46,6 +50,9 @@ EFFORT_RANK: dict[str, float] = {
     "xhigh": 5,
     "max": 6,
 }
+UNSTATED_RANK = 0.5
+# Sort keys of the headline rule after model/benchmark, all descending; the final tie-break is score_id ascending.
+RULE_KEYS = ["_indep", "_effort", "_budget", "_plain", "_date", "_asof"]
 CELL_COLUMNS = [
     "model_id",
     "benchmark_id",
@@ -62,8 +69,9 @@ CELL_COLUMNS = [
     "eval_date",
     "n_reports",
     "n_sources",
-    "self_report_only",
+    "not_independent",
     "conflict",
+    "tie_broken",
     "pct_within",
     "headroom_frac",
 ]
@@ -117,7 +125,7 @@ def _rank_keys(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(
         {
             "_indep": df["run_by"].isin(INDEPENDENT_RUN_BY).astype(int),
-            "_effort": df["reasoning_effort"].map(EFFORT_RANK).fillna(-1.0),
+            "_effort": df["reasoning_effort"].map(EFFORT_RANK).fillna(UNSTATED_RANK),
             "_budget": df["raw_model"].map(budgets),
             "_plain": df["scaffold"].isna().astype(int),  # Unmodified model (no scaffold/variant) wins ties.
             "_date": df["eval_date"].fillna("").astype(str),  # "" sorts first ascending -> last descending.
@@ -129,17 +137,18 @@ def _rank_keys(df: pd.DataFrame) -> pd.DataFrame:
 
 def headline_cells(scores: pd.DataFrame, benchmarks: pd.DataFrame, conflict_pp: float) -> pd.DataFrame:
     """One row per (model_id, benchmark_id) chosen by the headline rule, with flags and derived columns."""
-    df = pd.concat([scores, _rank_keys(scores)], axis=1)
-    df = df.sort_values(
-        ["model_id", "benchmark_id", "_indep", "_effort", "_budget", "_plain", "_date", "_asof", "score_id"],
-        ascending=[True, True, False, False, False, False, False, False, True],
+    keys = ["model_id", "benchmark_id"]
+    df = pd.concat([scores, _rank_keys(scores)], axis=1).sort_values(
+        [*keys, *RULE_KEYS, "score_id"],
+        ascending=[True, True] + [False] * len(RULE_KEYS) + [True],
         kind="mergesort",
     )
-    g = df.groupby(["model_id", "benchmark_id"], sort=False)
-    head = g.head(1).copy()
-    head["n_reports"] = g.size().values
-    head["n_sources"] = g["source_id"].nunique().values
-    head["self_report_only"] = g["_indep"].max().values == 0
+    g = df.groupby(keys, sort=False)
+    stats = g.agg(n_reports=("score_id", "size"), n_sources=("source_id", "nunique"), _any_indep=("_indep", "max"))
+    head = g.head(1).set_index(keys).join(stats)  # Joined by key, never by position.
+    head["not_independent"] = head["_any_indep"] == 0
+    head["tie_broken"] = _tie_broken(df, head)
+    head = head.reset_index()
     head["conflict"] = _conflicts(df, head, conflict_pp)
     meta = benchmarks.set_index("id")
     hib = head["benchmark_id"].map(meta["higher_is_better"]).fillna(True).astype(bool)
@@ -152,12 +161,30 @@ def headline_cells(scores: pd.DataFrame, benchmarks: pd.DataFrame, conflict_pp: 
     return head[CELL_COLUMNS].reset_index(drop=True)
 
 
+def _tie_broken(df: pd.DataFrame, head: pd.DataFrame) -> np.ndarray:
+    """True where another report ties the headline on every rule key but has a different value.
+
+    Such a headline is decided only by the score_id hash: deterministic but arbitrary, so it is flagged rather than
+    hidden (review 2026-12-09, finding 3). `head` is indexed by (model_id, benchmark_id).
+    """
+    both = df.join(head[[*RULE_KEYS, "value"]], on=["model_id", "benchmark_id"], suffixes=("", "_h"))
+    same_rule = (both[RULE_KEYS].to_numpy() == both[[f"{k}_h" for k in RULE_KEYS]].to_numpy()).all(axis=1)
+    tied = both.loc[same_rule & ((both["value"] - both["value_h"]).abs() > 1e-9), ["model_id", "benchmark_id"]]
+    return head.index.isin(pd.MultiIndex.from_frame(tied))
+
+
+def _cfg_frame(df: pd.DataFrame) -> pd.DataFrame:
+    """Configuration columns with missing as "" and scaffold spellings unified (case, '-', '_' and spaces)."""
+    scaffold = df["scaffold"].fillna("").astype(str).str.lower().str.replace(r"[\s_-]+", " ", regex=True).str.strip()
+    return df.assign(reasoning_effort=df["reasoning_effort"].fillna(""), scaffold=scaffold)
+
+
 def _conflicts(df: pd.DataFrame, head: pd.DataFrame, conflict_pp: float) -> np.ndarray:
     """True where independent rows sharing the headline's effort, budget and scaffold spread more than conflict_pp."""
     cfg = ["model_id", "benchmark_id", "reasoning_effort", "_budget", "scaffold"]
-    ind = df[(df["_indep"] == 1) & (df["unit"] == "percent")].fillna({"reasoning_effort": "", "scaffold": ""})
+    ind = _cfg_frame(df[(df["_indep"] == 1) & (df["unit"] == "percent")])
     spread = ind.groupby(cfg)["value"].agg(lambda v: v.max() - v.min())
-    keys = head[cfg].fillna({"reasoning_effort": "", "scaffold": ""})
+    keys = _cfg_frame(head)[cfg]
     idx = pd.MultiIndex.from_frame(keys)
     return (spread.reindex(idx).fillna(0.0) > conflict_pp).to_numpy()
 
@@ -222,7 +249,7 @@ def model_table(models: pd.DataFrame, cells: pd.DataFrame) -> pd.DataFrame:
     stats = pd.DataFrame(
         {
             "n_benchmarks": g["benchmark_id"].nunique(),
-            "n_independent": g["self_report_only"].agg(lambda s: int((~s).sum())),
+            "n_independent": g["not_independent"].agg(lambda s: int((~s).sum())),
             "sources": g["source_id"].agg(lambda s: "|".join(sorted(set(s)))),
         }
     )
@@ -276,8 +303,9 @@ def build_tables(
         "n_benchmarks": len(scored),
         "n_benchmarks_catalog": len(bench),
         "n_sources": int(scores["source_id"].nunique()),
-        "n_self_report_only_cells": int(cells["self_report_only"].sum()),
+        "n_not_independent_cells": int(cells["not_independent"].sum()),
         "n_conflict_cells": int(cells["conflict"].sum()),
+        "n_tie_broken_cells": int(cells["tie_broken"].sum()),
         "n_unresolved_names": len(res.unresolved),
         "resolution_methods": {k: int(v) for k, v in res.table["method"].value_counts().sort_index().items()},
         "categories": {k: int(v) for k, v in scored["category"].value_counts().sort_index().items()},
