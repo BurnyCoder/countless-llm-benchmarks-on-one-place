@@ -11,7 +11,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 - **Headline cells** (`merge.py`): 7,447 reports become 5,022 cells (541 models × 84 benchmarks).
   - 680 are not independently run (developer-reported, or evaluator unknown).
   - 23 carry a conflict flag.
-  - 233 are tie-broken: another report ties on every rule key with a different value.
+  - 231 are tie-broken: another report ties on every rule key with a different value.
 
   The headline rule never looks at the value (rule on the site's About page).
 - **Build** (`llmbench build`): resolve → merge → global gate → `data/processed/` (committed) → site JSON. The global gate blocks publishing on a >30% cell drop or when no tier-A source succeeded within 7 days.
@@ -23,7 +23,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 
 | Check | Result |
 |---|---|
-| Two builds byte-identical | `test_two_builds_are_byte_identical`: two `llmbench build` runs in separate processes with `PYTHONHASHSEED` 1 and 2; every file under `data/processed/` and `site/` is identical |
+| Two builds byte-identical | `test_two_builds_are_byte_identical`: two `llmbench build` runs in separate processes with `PYTHONHASHSEED` 1 and 2; every file under `data/processed/` and `site/` is identical. Across platforms, a fresh clone built in Linux (WSL, Python 3.14.10, pandas 3.1.2) gives the same MD5 as the Windows build for all six `data/processed/` files |
 | Size budget | `matrix.json` is 0.18 MB, under the 1.5 MB budget. The page JSON (`benchmarks.json` 1.95 MB, `models.json` 1.76 MB) is used only at build time |
 | `npm run build` | 631 pages; no page contains a visible `undefined`, `NaN` or `null` (grep over `site/dist`) |
 | Tooltip 1 vs `cells.csv` | GPT-6.2 Sol × ARC-AGI-1: site shows 97.5%, percentile 91, independent, effort max, "several reports"; CSV: 97.5, 91.3, maintainer, max, 5 reports. The provenance dialog lists the 5 reports and marks the max-effort one as headline |
@@ -40,8 +40,10 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 - **Wrong homepage links.** For 19 Epoch registry entries marked "model-developer", `homepage_link` points at the report the scores came from. For example, ANLI linked to the Phi-3 report. These links are dropped; the original papers of 17 classic benchmarks were added after checking each title with the arXiv API.
 
 **Independent review** (`reports/reviews/2026-12-09-m2-review.md`, response table at its end). The review re-implemented the headline rule and matched all 5,022 cells. It also found problems in the inputs and the labels. All fixes were checked by an offline re-parse of the same raw download:
-- **Run-by defaults:** rows without a usable link no longer default to "maintainer". 375 rows changed and 39 more headline cells are marked not independent.
-- **Reasoning effort:** explicit "reasoning off" no longer beats an unstated (default) configuration. 51 headline values changed, e.g. MiniMax-M3 GPQA Diamond 81.3 → 90.9.
+- **Run-by defaults:** rows without a usable link no longer default to "maintainer". 321 rows changed and 39 more headline cells are marked not independent.
+- **Reasoning effort:** explicit "reasoning off" no longer beats an unstated (default) configuration, and runs labelled "Thinking" no longer rank as unknown.
+  - 56 headline values changed in total: 49 from reasoning-off to default runs (e.g. MiniMax-M3 GPQA Diamond 81.3 → 90.9), 5 from the "Thinking" labels, and 2 from the run-by fix.
+  - Earlier commit messages on this branch quote 375 run-by rows, 51 headline changes and 233 ties. Those were taken before the final parser was applied; the numbers here are final.
 - **Flags:** tie-broken cells are flagged instead of hidden.
 - **Security:** a latent HTML injection through Tabulator headers is fixed.
 - **Open weights:** 116 models without access information now show "not stated" instead of "closed".
@@ -52,7 +54,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
   - `Llama-2-70b-chat` and the base `Llama-2-70b-hf` share "Llama 2-70B".
   - The conflict flag surfaces some of these merges (SimpleBench, GSM8K); a reviewed alias override is the planned fix.
 - **Ties between reports with equal metadata.**
-  - 233 cells are decided by `score_id`: deterministic, but arbitrary. They are flagged `tie_broken`.
+  - 231 cells are decided by `score_id`: deterministic, but arbitrary. They are flagged `tie_broken`.
   - Example: Llama 2-70B on GSM8K has two HELM-classic rows with the same URL and no distinguishing metadata (13.3 and 48.4). The headline is 13.3; the cell is flagged both as a conflict and as tie-broken.
   - Ties are most common on classic benchmarks compiled from papers (MMLU 21, TriviaQA 20, BBH 19).
 - **Unknown organization:** 103 of 541 models have org `unknown`, because Epoch has no organization for them.
