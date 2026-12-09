@@ -45,4 +45,4 @@ API keys go in a local `.env` file, which is gitignored. Copy [.env.example](.en
 
 ## License
 
-Code: MIT. The catalog, popularity index and analysis that this project produces: CC BY 4.0. Data from each upstream source keeps its own license; see the `/sources` page and `docs/licensing.md`.
+Code: MIT. The catalog, popularity index and analysis that this project produces: CC BY 4.0. Data from each upstream source keeps its own license; see the site's `/sources` page (a generated `docs/licensing.md` is planned for M9). Code license: [LICENSE](LICENSE).

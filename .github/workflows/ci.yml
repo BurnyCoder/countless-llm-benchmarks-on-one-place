@@ -3,9 +3,7 @@
 name: ci
 
 on:
-  pull_request:
-  push:
-    branches-ignore: [main]   # main is covered by deploy/refresh workflows; PRs run CI before merge.
+  pull_request:       # Every change reaches main through a PR; a push trigger as well would run CI twice per PR.
   workflow_dispatch:
 
 permissions:
@@ -58,7 +56,10 @@ jobs:
       - name: Build data (offline, committed inputs)
         run: uv run llmbench build --force
       - name: Committed outputs are up to date
-        run: git diff --exit-code -- data/processed   # A stale data/processed means someone forgot `llmbench build`.
+        # Modified or new files under data/processed mean someone forgot to commit `llmbench build` output.
+        run: |
+          git status --porcelain -- data/processed
+          test -z "$(git status --porcelain -- data/processed)"
       - uses: actions/setup-node@v7   # Docs: https://github.com/actions/setup-node
         with:
           node-version: 24
