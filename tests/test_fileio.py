@@ -7,7 +7,7 @@ import math
 import pandas as pd
 import pytest
 
-from llmbench.fileio import read_csv, read_json, write_csv, write_json
+from llmbench.fileio import read_json, write_csv, write_json
 
 
 def test_write_csv_is_sorted_lf_and_byte_stable(tmp_path):
@@ -25,7 +25,7 @@ def test_write_csv_is_sorted_lf_and_byte_stable(tmp_path):
 def test_csv_roundtrip_keeps_missing_as_nan(tmp_path):
     df = pd.DataFrame({"m": ["a", "b"], "v": [1.5, math.nan]})
     write_csv(df, tmp_path / "x.csv")
-    back = read_csv(tmp_path / "x.csv")
+    back = pd.read_csv(tmp_path / "x.csv")  # Readers: schema.read_scores and catalog.load_registries.
     assert math.isnan(back.loc[1, "v"])  # Missing stays missing, never 0.
 
 

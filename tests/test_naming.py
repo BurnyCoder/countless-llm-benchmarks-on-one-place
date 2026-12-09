@@ -93,3 +93,18 @@ def test_pick_effort_prefers_explicit_level():
     assert pick_effort(None, "thinking", None) == "thinking"
     assert pick_effort(None, None, None) is None
     assert pick_effort(None, "unknown", "thinking") == "thinking"  # The label says more than "unknown".
+
+
+@pytest.mark.parametrize(
+    ("label", "expected"),
+    [
+        ("claude-opus-4-5-20251101-thinking", "thinking"),  # HLE names thinking runs with a suffix, no brackets.
+        ("o3-mini_reasoning", "thinking"),
+        ("Gemini 2.0 Flash Thinking (January 2025)", None),  # A model *named* Thinking, not a mode label.
+        ("claude-4.6-opus-no-thinking", "none"),  # ALE-Bench label: reasoning explicitly off, not on.
+        ("qwen3-235b-a22b-non-thinking", "none"),
+        ("model_nothinking", "none"),
+    ],
+)
+def test_label_effort_dash_suffix(label, expected):
+    assert label_effort(label) == expected

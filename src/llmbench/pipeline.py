@@ -48,7 +48,7 @@ def cmd_fetch(args: argparse.Namespace) -> int:
     from llmbench.fetch import run_fetch  # Lazy import keeps `--help` fast.
 
     only = {s.strip() for s in args.only.split(",")} if args.only else None
-    status = run_fetch(only, offline=args.offline)
+    status = run_fetch(only, offline=args.offline, force=args.force)
     for sid, st in sorted(status.items()):
         if only is None or sid in only:
             log.info("source %-12s %-9s rows=%s %s", sid, st.get("status"), st.get("rows"), st.get("error") or "")
@@ -118,6 +118,11 @@ def _force_arg(p: argparse.ArgumentParser) -> None:
 def _fetch_args(p: argparse.ArgumentParser) -> None:
     p.add_argument("--only", help="Comma-separated source ids to run (default: all registered sources).")
     p.add_argument("--offline", action="store_true", help="Re-parse the newest local raw payload; no download.")
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="Skip the gates that compare with last-good (after reviewing a parser change); schema checks still run.",
+    )
 
 
 def _no_args(p: argparse.ArgumentParser) -> None:

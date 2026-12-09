@@ -13,6 +13,7 @@ import {
   modelUrl,
   RUN_BY_LABEL,
   safeHref,
+  setting,
   sourcesFor,
   summary,
   url,
@@ -80,8 +81,8 @@ const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
   <dl class="facts">
     <dt>Category</dt><dd>{categoryLabel(b.category)}{b.domains && <span class="muted"> · source domains: {b.domains.split('|').join(', ')}</span>}</dd>
     <dt>Metric</dt><dd>{b.unit ?? 'unknown unit'}, {better} is better</dd>
-    {b.chance !== null && <><dt>Chance level</dt><dd>{fmt(b.chance, b.unit)}{unitSuffix}</dd></>}
-    {b.ceiling !== null && <><dt>Ceiling</dt><dd>{fmt(b.ceiling, b.unit)}{unitSuffix}</dd></>}
+    {b.chance !== null && <><dt title="Score expected from random guessing, from Epoch AI or, where cited in our catalog, the benchmark's paper.">Chance level</dt><dd>{fmt(b.chance, b.unit)}{unitSuffix}</dd></>}
+    {b.ceiling !== null && <><dt title="Epoch AI's ceiling for its capabilities index (ECI): the score it treats as the highest achievable; scores above it are capped there (epoch.ai/publications/eci-bayesian-methodology). Not the benchmark's own maximum.">Ceiling (Epoch ECI)</dt><dd>{fmt(b.ceiling, b.unit)}{unitSuffix}</dd></>}
     {b.release_date && <><dt>Released</dt><dd>{b.release_date}</dd></>}
     {b.creator && <><dt>Creator</dt><dd>{b.creator}</dd></>}
     <dt>Models scored</dt><dd>{b.n_models} ({b.n_scores} reports; {notIndep} headline scores not independently run)</dd>
@@ -132,7 +133,7 @@ const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
       <thead>
         <tr>
           <th class="num">#</th><th>Model</th><th>Org</th><th class="num">Score</th><th class="num">± SE</th>
-          <th class="num">Pctl</th><th>Run by</th><th>Effort</th><th>Scaffold</th><th>Eval date</th>
+          <th class="num">Pctl</th><th>Run by</th><th>Effort</th><th title="Scaffold or harness, tool setting and few-shot examples, when the source states them">Setting</th><th>Eval date</th>
           <th class="num">Reports</th><th>Flags</th>
         </tr>
       </thead>
@@ -148,7 +149,7 @@ const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
               <td class="num">{r.pct_within.toFixed(0)}</td>
               <td>{RUN_BY_LABEL[r.run_by] ?? r.run_by}</td>
               <td>{r.reasoning_effort}</td>
-              <td>{r.scaffold}</td>
+              <td>{setting(r)}</td>
               <td>{r.eval_date}</td>
               <td class="num">{r.n_reports}</td>
               <td>

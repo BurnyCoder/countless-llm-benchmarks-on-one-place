@@ -29,6 +29,14 @@ KEEP = {  # file -> number of data rows to keep
     "live_bench_external.csv": 3,
     "forecastbench_external.csv": 2,
     "mmlu_external.csv": 3,
+    # Added 2026-12-09 (M1 review): non-percentage units, configuration and uncertainty columns.
+    "lmca_external.csv": 2,
+    "lech_mazur_writing_external.csv": 2,
+    "deepresearchbench_external.csv": 2,
+    "exploitbench_external.csv": 4,
+    "osworld_2_external.csv": 3,
+    "apex_agents_external.csv": 2,
+    "deepswe_external.csv": 2,
     "epoch_capabilities_index/eci_scores.csv": 3,
 }
 

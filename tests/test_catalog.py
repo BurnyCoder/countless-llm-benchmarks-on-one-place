@@ -15,6 +15,7 @@ from llmbench.catalog import (
     build_catalog,
     load_curated,
     seed_catalog,
+    source_aliases,
 )
 from llmbench.schema import BENCHMARK_COLUMNS
 
@@ -146,3 +147,26 @@ def test_seed_appends_without_touching_curated(tmp_path):
         data["metr-time-horizons"]["category"] == "software-engineering" and "curated" not in data["metr-time-horizons"]
     )
     assert seed_catalog(p, registry(GPQA, METR)) == []  # Idempotent.
+
+
+def test_seed_keeps_comments(tmp_path):
+    p = tmp_path / "b.yaml"
+    p.write_text(
+        "# header\ngpqa-diamond:\n  name: GPQA Diamond\n  category: science\n"
+        "  paper: https://arxiv.org/abs/2311.12022  # Title checked via arXiv API.\n"
+        "  aliases:\n    epoch:\n    - GPQA diamond\n",
+        encoding="utf-8",
+    )
+    assert seed_catalog(p, registry(GPQA, METR)) == ["metr-time-horizons"]
+    text = p.read_text(encoding="utf-8")
+    assert "# Title checked via arXiv API." in text and "# header" in text  # Before: every comment was lost.
+    assert load_curated(p)[1].id == "metr-time-horizons"
+
+
+def test_source_aliases_for_the_fetch_gate(tmp_path):
+    p = write_yaml(
+        tmp_path / "b.yaml",
+        {"gpqa-diamond": {"name": "G", "category": "science", "aliases": {"epoch": ["GPQA diamond"]}}},
+    )
+    assert source_aliases(p, "epoch") == {"GPQA diamond"} and source_aliases(p, "lmarena") == set()
+    assert source_aliases(tmp_path / "missing.yaml", "epoch") == set()

@@ -8,19 +8,22 @@ Global context:
     records what happened, which the site shows as a status/staleness badge.
 
 Local explanation:
-    `run_fetch(only, force)` is called by `llmbench fetch` and `llmbench refresh`.
-    LLMBENCH_DISABLE=a,b skips sources; LLMBENCH_FORCE_FAIL=a simulates a failure (used by tests
-    and by the refresh workflow's `force_fail` input to prove isolation works).
+    `run_fetch(only, offline, force)` is called by `llmbench fetch`. `force` skips only the gates
+    that compare with last-good (for a reviewed parser change); schema validation still applies.
+    LLMBENCH_DISABLE=a,b skips sources; LLMBENCH_FORCE_FAIL=a simulates a failure (used by tests,
+    and planned for the M3 refresh workflow's `force_fail` input to prove isolation works).
 """
 
 from __future__ import annotations
 
 import logging
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
 
+from llmbench.catalog import source_aliases
 from llmbench.fileio import FLOAT_FORMAT, read_json, write_csv, write_json
 from llmbench.http import Http
 from llmbench.schema import BENCHMARK_COLUMNS, MODEL_COLUMNS, SCORE_COLUMNS, read_scores
@@ -31,6 +34,10 @@ from llmbench.validate import source_gate_failures
 
 log = logging.getLogger(__name__)
 SORT_KEYS = ["raw_benchmark", "raw_model", "score_id"]  # Deterministic row order for committed CSVs.
+# Columns that change when an upstream merely rebuilds its export (fetch time, snapshot date and the citation line
+# that embeds it): ignored when deciding whether the data changed, so an unchanged upstream causes no commit.
+VOLATILE = ("fetched_at", "source_as_of", "attribution")
+_QUERY = re.compile(r"(https?://[^\s?#'\"]+)\?[^\s'\"]*")  # URL query strings may hold keys: never stored.
 
 
 def _csv_list(value: str | None) -> set[str]:
@@ -39,14 +46,14 @@ def _csv_list(value: str | None) -> set[str]:
 
 
 def _csv_text(df: pd.DataFrame) -> str:
-    """Serialise exactly as write_csv would, minus `fetched_at` (the only field that changes every run)."""
-    cols = [c for c in SCORE_COLUMNS if c != "fetched_at"]
+    """Serialise exactly as write_csv would, minus the VOLATILE columns."""
+    cols = [c for c in SCORE_COLUMNS if c not in VOLATILE]
     ordered = df[cols].sort_values(SORT_KEYS, kind="mergesort").reset_index(drop=True)
     return ordered.to_csv(index=False, lineterminator="\n", float_format=FLOAT_FORMAT)
 
 
 def _same_data(new: pd.DataFrame, old: pd.DataFrame | None) -> bool:
-    """True if new equals old ignoring `fetched_at` (avoids daily commits when nothing changed upstream)."""
+    """True if new equals old ignoring VOLATILE columns (avoids daily commits when nothing changed upstream)."""
     return old is not None and len(new) == len(old) and _csv_text(new) == _csv_text(old)
 
 
@@ -58,28 +65,34 @@ def _latest_raw_dir(source_dir: Path) -> Path:
     return dated[-1]
 
 
+def _redact(text: str) -> str:
+    """Drop URL query strings from an error message before it is logged into the committed status file."""
+    return _QUERY.sub(r"\1?<redacted>", text)
+
+
 def run_source(
     adapter_cls: type[SourceAdapter],
     secrets: dict[str, str],
     http: Http,
     force_fail: set[str],
     offline: bool = False,
+    force: bool = False,
 ) -> dict:
     """Fetch+parse+gate one source; returns its status dict. Never raises.
 
     offline=True re-parses the newest local raw payload instead of downloading, so a parser change can be
-    applied without mixing in upstream data changes.
+    applied without mixing in upstream data changes. force=True skips the gates that compare with last-good.
     """
     p, s = paths(), get_settings()
     sid = adapter_cls.id
     status: dict = {"last_attempt": now_iso(), **adapter_cls.metadata()}
     last_good_path = p["sources"] / f"{sid}.csv"
-    old = read_scores(last_good_path) if last_good_path.is_file() else None
     missing_env = [k for k in adapter_cls.requires_env if not secrets.get(k)]
     if missing_env:
         log.warning("%s: skipped, missing secret(s) %s; keeping last-good", sid, missing_env)
         return status | {"status": "skipped", "error": f"missing env: {missing_env}"}
     try:
+        old = read_scores(last_good_path) if last_good_path.is_file() else None  # A corrupt file fails this source.
         if sid in force_fail:
             raise RuntimeError("forced failure (LLMBENCH_FORCE_FAIL)")
         adapter = adapter_cls(secrets)
@@ -98,10 +111,14 @@ def run_source(
         bench = adapter.benchmarks(raw_dir)
         if bench is not None:
             bench = bench[BENCHMARK_COLUMNS]
-        reasons = source_gate_failures(new, old, s.gates)
+        notes = adapter.notes or None
+        required = source_aliases(p["config"] / "benchmarks.yaml", sid)
+        reasons = source_gate_failures(new, None if force else old, s.gates, required)
         if reasons:
             log.error("%s: rejected by gates (keeping last-good): %s", sid, "; ".join(reasons))
-            return status | {"status": "rejected", "error": "; ".join(reasons)[:1000]}
+            return status | {"status": "rejected", "error": "; ".join(reasons)[:1000], "notes": notes}
+        if force and old is not None:
+            log.warning("%s: --force: comparison gates skipped (%s)", sid, source_gate_failures(new, old, s.gates))
         if _same_data(new, old):
             log.info("%s: unchanged upstream (%d rows); last-good kept as is", sid, len(new))
         else:
@@ -121,13 +138,15 @@ def run_source(
             "n_benchmarks": int(new["raw_benchmark"].nunique()),
             "as_of": as_of,
             "error": None,
+            "notes": notes,
+            "forced": force or None,
         }
     except Exception as exc:  # Isolation: any adapter bug or upstream break is contained here.
         log.exception("%s: failed (keeping last-good)", sid)
-        return status | {"status": "failed", "error": f"{type(exc).__name__}: {exc}"[:1000]}
+        return status | {"status": "failed", "error": _redact(f"{type(exc).__name__}: {exc}")[:1000]}
 
 
-def run_fetch(only: set[str] | None = None, offline: bool = False) -> dict[str, dict]:
+def run_fetch(only: set[str] | None = None, offline: bool = False, force: bool = False) -> dict[str, dict]:
     """Run all (or `only`) registered sources; merge results into data/status/sources.json."""
     p, s = paths(), get_settings()
     secrets = load_secrets(p["root"])
@@ -145,7 +164,7 @@ def run_fetch(only: set[str] | None = None, offline: bool = False) -> dict[str, 
                 all_status[sid] = prev | cls.metadata() | {"status": "disabled"}
                 log.info("%s: disabled via LLMBENCH_DISABLE", sid)
                 continue
-            result = run_source(cls, secrets, http, force_fail, offline)
+            result = run_source(cls, secrets, http, force_fail, offline, force)
             if offline:  # A re-parse is not a fetch: keep the download time that staleness is measured from.
                 result["last_success"] = prev.get("last_success")
             if result["status"] != "ok":  # Preserve last success info for staleness display.

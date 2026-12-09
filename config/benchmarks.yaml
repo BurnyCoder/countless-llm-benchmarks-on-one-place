@@ -322,6 +322,7 @@ metr-time-horizons:
 mindcube:
   name: MindCube
   category: multimodal
+  chance: 32.35  # Table 1 "Random (chance)", Overall: https://arxiv.org/abs/2506.21458 (Epoch's 0 ignores options).
   aliases:
     epoch:
     - MindCube
@@ -404,6 +405,7 @@ science-qa:
   name: ScienceQA
   category: science
   paper: https://arxiv.org/abs/2209.09513  # Title checked via arXiv API 2026-12-09.
+  chance: 39.83  # Table 3 "Random chance", Avg (mixed 2-5 options): https://arxiv.org/abs/2209.09513 (Epoch: 25).
   aliases:
     epoch:
     - ScienceQA
@@ -422,6 +424,7 @@ simplebench:
 spatialviz-bench:
   name: SpatialViz-Bench
   category: multimodal
+  chance: 25.08  # Table 2 "Random", Overall: https://arxiv.org/abs/2507.07610 (Epoch: 0).
   aliases:
     epoch:
     - SpatialViz-Bench
@@ -447,6 +450,7 @@ superglue:
   name: SuperGLUE
   category: language-understanding
   paper: https://arxiv.org/abs/1905.00537  # Title checked via arXiv API 2026-12-09.
+  chance: 47.1  # Table 3 "Most Frequent" (majority class), test Avg; no random row: https://arxiv.org/abs/1905.00537
   aliases:
     epoch:
     - SuperGLUE

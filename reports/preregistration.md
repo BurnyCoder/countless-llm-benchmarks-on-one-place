@@ -26,6 +26,8 @@ Each question is grounded in prior work; see [literature-review.md](literature-r
 2. then the highest reasoning effort;
 3. then the latest evaluation date.
 
+*Superseded by Amendment 2 (§7), which lists the full rule as implemented.*
+
 **Inclusion (default for H1, H2, H4).**
 - Scores run by benchmark maintainers or third parties (`run_by ∈ {maintainer, third_party}`).
 - Composite indices (category `composite-index`, e.g. the AA Intelligence Index and ECI) are excluded, so that composites are not counted twice.
@@ -135,3 +137,28 @@ No correlation, factor or ranking analysis had been run when this amendment was 
 - **Overrides.** The only hand override at the time of writing is ECI → `composite-index`. Every later override is recorded in `config/benchmarks.yaml` (`notes`) and listed in the technical report.
 - **Why.** A rule set by a third party, applied before results exist, removes the freedom to choose categories that favour H2. The previous wording left that freedom open, as did the "13 categories" placeholder in `plan.md`.
 - **Implementation.** `llmbench/catalog.py` (`CATEGORIES`, `auto_entries`), with tests in `tests/test_catalog.py`.
+
+### Amendment 2 (2026-12-09): the full headline rule, before any analysis
+
+No correlation, factor or ranking analysis has been run; the analysis code has not been written. The only checks so far
+are parser and data-quality reviews (`reports/reviews/`).
+
+- **What changes.** §2 lists three steps and says the rule is fixed in `config/settings.yaml` and documented in
+  `docs/methodology.md`. Neither location is accurate: the rule is code (`RULE_KEYS` in `src/llmbench/merge.py`),
+  explained on the site's About page, and it has more steps. The full order, applied per (model, benchmark), never
+  looks at the score:
+  1. an independent run (maintainer or third party) over a developer-reported or unknown one;
+  2. the highest reasoning effort (unstated ranks just above "none");
+  3. the larger thinking budget;
+  4. the plain model over a named scaffold or variant;
+  5. the benchmark's usual shot setting: the most common stated number of in-context examples, counting each
+     (model, setting) once. An unstated setting ranks between the usual one and any other;
+  6. the latest evaluation date;
+  7. the latest source snapshot;
+  8. the smallest `score_id`, for determinism. When the reports tied this far have different values, the cell is
+     flagged `tie_broken`.
+- **Why.** Steps 3 and 4 were added in M2, and step 5 after the M1 review. Each time, the earlier rule turned out to
+  compare different measurements: a 2K against a 32K thinking budget, or a 0-shot against a 5-shot score. No step uses
+  the value.
+- **Effect.** The rule decides which report represents a cell. Step 5, together with that review's unit fixes, changed
+  173 of 5,022 headline values (`reports/progress.md`, 2026-12-09).

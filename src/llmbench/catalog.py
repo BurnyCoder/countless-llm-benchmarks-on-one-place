@@ -185,18 +185,27 @@ def load_registries(registry_dir: Path, kind: str = "benchmarks") -> pd.DataFram
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame(columns=cols)
 
 
+def source_aliases(path: Path, source_id: str) -> set[str]:
+    """Raw benchmark names the curated catalog maps for one source (empty if the file is missing).
+
+    The fetch gate refuses a refresh in which any of them disappears (M1 review, finding 1).
+    """
+    if not path.is_file():
+        return set()
+    return {n for e in load_curated(path) for n in e.aliases.get(source_id, [])}
+
+
 def seed_catalog(path: Path, registry: pd.DataFrame) -> list[str]:
-    """Append auto entries to the curated YAML (curated entries untouched). Returns the ids added."""
+    """Append auto entries to the curated YAML as text (curated entries and comments untouched). Returns ids added."""
     curated = load_curated(path)
     taken = {(s, n) for e in curated for s, names in e.aliases.items() for n in names}
     new = auto_entries(registry, taken, {e.id for e in curated})
     if not new:
         return []
-    data = yaml.safe_load(path.read_text(encoding="utf-8")) if path.is_file() else None
-    data = data or {}
-    for e in new:
-        data[e.id] = e.model_dump(include={"name", "category", "aliases"})
-    data = dict(sorted(data.items()))
-    _atomic_write_text(path, HEADER + yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=110))
+    block = {e.id: e.model_dump(include={"name", "category", "aliases"}) for e in new}
+    text = path.read_text(encoding="utf-8").rstrip("\n") + "\n" if path.is_file() else HEADER
+    # Appending text instead of re-dumping the whole file keeps the hand-written provenance comments
+    # (PyYAML's safe_dump cannot round-trip comments).
+    _atomic_write_text(path, text + yaml.safe_dump(block, sort_keys=False, allow_unicode=True, width=110))
     log.info("catalog-seed: added %d entr%s to %s", len(new), "y" if len(new) == 1 else "ies", path)
     return [e.id for e in new]

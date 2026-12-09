@@ -11,7 +11,7 @@ epoch,Beam 1.0,reflection/beam-1-0,group
 epoch,ByteVideoLLM-14B,unknown/bytevideollm-14b,registry
 epoch,Cerebras-GPT-13B,cerebras-systems/cerebras-gpt-13b,registry
 epoch,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,unknown/chat-uni-vi-7b-v1-5-100k-sg-wv,registry
-epoch,Chat-UniVi-7B-v1.5,unknown/chat-univi-7b-v1-5,key
+epoch,Chat-UniVi-7B-v1.5,unknown/chat-univi-7b-v1-5,registry
 epoch,Chinchilla (70B),google/chinchilla,registry
 epoch,Claude 2,anthropic/claude-2,group
 epoch,Claude 3 Haiku,anthropic/claude-3-haiku,group
@@ -230,7 +230,7 @@ epoch,Llama-2-13b-chat,meta/llama-2-13b,registry
 epoch,Llama-2-34b,meta/llama-2-34b,registry
 epoch,Llama-2-70b-chat,meta/llama-2-70b,registry
 epoch,Llama-2-70b-chat-hf,meta/llama-2-70b,registry
-epoch,Llama-2-70b-hf,meta/llama-2-70b,key
+epoch,Llama-2-70b-hf,meta/llama-2-70b,registry
 epoch,Llama-2-7b,meta/llama-2-7b,registry
 epoch,Llama-3.1-405B,meta/llama-3-1-405b,registry
 epoch,Llama-3.1-405B-Instruct,meta/llama-3-1-405b,registry

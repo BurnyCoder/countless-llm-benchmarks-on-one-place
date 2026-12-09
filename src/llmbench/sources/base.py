@@ -5,8 +5,8 @@ Global context:
     (fetch.py) treats every adapter identically: call `fetch()` (network only, saves verbatim
     payloads under data/raw/<source>/<date>/), then `parse()` (pure, returns score rows), then
     validate and gate. Static metadata (licence, attribution, cadence...) lives as class
-    attributes so the /sources page, docs/licensing.md and the HF dataset card are generated
-    from one place. Adding a source = one new module here + fixture test (docs/adding-a-source.md).
+    attributes so the /sources page, the licensing notes and the HF dataset card are generated
+    from one place. Adding a source = one new module here + a fixture test.
 
 Local explanation:
     * `@register` adds a subclass to `REGISTRY` by its `id`.
@@ -58,6 +58,9 @@ class SourceAdapter(ABC):
 
     def __init__(self, secrets: dict[str, str] | None = None):
         self.secrets = secrets or {}
+        # Filled by parse(): files or tables the adapter skipped and why ({"skipped": {...}, "unmapped": {...}}).
+        # fetch.py copies it into data/status/sources.json so a silently ignored upstream file is visible.
+        self.notes: dict[str, dict[str, str]] = {}
 
     @abstractmethod
     def fetch(self, raw_dir: Path, http: Http) -> None:
@@ -114,8 +117,11 @@ def finalize_rows(adapter: type[SourceAdapter], rows: list[dict], fetched_at: st
     df = pd.DataFrame(out, columns=SCORE_COLUMNS)
     for col in BOOL_COLUMNS:  # Python bool/None in an object column, identical to schema.read_scores output.
         df[col] = pd.Series([None if v is None else bool(v) for v in df[col]], index=df.index, dtype=object)
-    dupes = df["score_id"].duplicated()
-    if dupes.any():  # Same id fields AND same row key => byte-identical upstream records; keep the first.
-        log.warning("%s: dropped %d exact duplicate record(s)", adapter.id, int(dupes.sum()))
-        df = df[~dupes].reset_index(drop=True)
+    exact = df.drop(columns="fetched_at").astype(str).duplicated()  # Equal in every column: a harmless copy.
+    if exact.any():
+        log.warning("%s: dropped %d exact duplicate record(s)", adapter.id, int(exact.sum()))
+        df = df[~exact].reset_index(drop=True)
+    clash = int(df["score_id"].duplicated().sum())
+    if clash:  # Same id, different content: kept, so schema validation fails and the gate keeps last-good.
+        log.error("%s: %d record(s) share a score_id with different content", adapter.id, clash)
     return df

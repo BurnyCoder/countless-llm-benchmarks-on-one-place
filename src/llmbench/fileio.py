@@ -50,11 +50,6 @@ def write_csv(df: pd.DataFrame, path: Path, sort_by: Sequence[str] | None = None
     _atomic_write_text(path, text)
 
 
-def read_csv(path: Path) -> pd.DataFrame:
-    """Read a CSV written by write_csv (empty strings stay NaN so missing stays missing)."""
-    return pd.read_csv(path, keep_default_na=True, low_memory=False)
-
-
 def _default(obj: Any) -> Any:
     """JSON fallback for numpy/pandas scalars and timestamps."""
     if hasattr(obj, "item"):  # numpy scalar -> Python scalar.

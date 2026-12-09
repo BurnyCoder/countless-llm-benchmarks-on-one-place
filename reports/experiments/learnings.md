@@ -52,3 +52,28 @@ A running log of what we learned (from the literature, from errors, from data) a
 - **Library type definitions can lag the runtime.** Tabulator 6.7.1 writes string column titles and string tooltips with `innerHTML`, but accepts DOM nodes. `@types/tabulator-tables` 6.3 still declares string-only tooltip returns. Reading the shipped `tabulator_esm.mjs` settled both questions faster than the docs.
 - **An independent reviewer finds what a self-check does not.** The review re-implemented the headline rule and confirmed the mechanics in all 5,022 cells. Every substantive finding was about inputs (run-by defaults, effort parsing) or wording ("self-reported", "everywhere", "closed"), the parts the author's own checks did not test.
 - **Re-parse, then rebuild, then commit, every time.** After the review fixes, one last `fetch --offline` (run only to count dropped rows) applied the final label parser to `data/sources/epoch.csv`, but `data/processed` was not rebuilt. CI's new "committed outputs are up to date" step failed on the PR. Rebuilding gave 231 tie-broken cells, not 233. A fresh clone built in Linux matched the Windows build byte for byte, so the failure was a stale commit, not nondeterminism. The step paid for itself on its first run. Also, re-derive every number in the docs from the final data, not from intermediate runs: three counts quoted in commit messages (375, 51, 233) were from intermediate states.
+
+## From the M1 review fixes (2026-12-09)
+
+- **Fail closed beats skip-and-warn when one source feeds the site.** The old parser dropped a broken file and
+  published the rest. One renamed column silently deleted a benchmark, and the daily job would have compounded it: a
+  gate that compares with yesterday cannot catch a loss that was already accepted once. Raising inside `parse()`
+  reuses the existing last-good mechanism instead of adding a new one.
+- **A gate keyed on row ids is blind when the ids change.** The value-shift gate matched rows by `score_id`. The fixes
+  on this branch re-keyed every Lech Mazur row (its file names the id column `ID`, not `id`) while dividing its values
+  by 10, and the gate saw nothing; only DeepResearch Bench was flagged. Replaying the gate on the real before/after
+  pair found the gap; a fallback to per-benchmark medians closed it. Lesson: replay every new gate on the change that
+  motivated it.
+- **Schema evolution needs a reader that accepts the previous file.** Adding `shots` made yesterday's last-good file
+  unreadable (`KeyError` in `read_scores`), so the first refresh after the change would have failed, and every later
+  one too. Hashing a new ID field only when it is set kept 5,017 of 7,447 score ids stable.
+- **Every new regex needs negative examples taken from the data.** `[-_](thinking|reasoning)$` read
+  "claude-4.6-opus-no-thinking" as thinking. The tests had only positive cases. Looking at the raw rows behind each of
+  the 14 changed effort labels found it within minutes.
+- **The "hidden settings" were mostly visible upstream.** The review showed that at least 116 of 231 tie-broken cells
+  were 0-shot vs few-shot pairs. Reading the columns Epoch already publishes cut tie-broken cells to 141, and rows that
+  collide on every ID field from 760 to 354. The flag was right to exist; the parser was the gap.
+- **Check a definition before putting it in a tooltip.** The first ceiling tooltip said Epoch's ceilings sit below 100
+  because some items are unsolvable. Epoch's [ECI methodology](https://epoch.ai/publications/eci-bayesian-methodology)
+  defines the ceiling as the highest achievable score and caps scores above it, but gives no reason. The sentence was
+  removed.

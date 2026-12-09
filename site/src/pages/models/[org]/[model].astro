@@ -2,7 +2,7 @@
 // One page per canonical model: identity, known names, percentile profile across categories and every headline score.
 import Base from '../../../layouts/Base.astro';
 import Attribution from '../../../components/Attribution.astro';
-import { benchmarkUrl, categoryLabel, fmt, models, RUN_BY_LABEL, sourcesFor, summary, url } from '../../../lib/data';
+import { benchmarkUrl, categoryLabel, fmt, models, RUN_BY_LABEL, setting, sourcesFor, summary, url } from '../../../lib/data';
 import type { Model } from '../../../lib/data';
 
 export function getStaticPaths() {
@@ -64,7 +64,7 @@ const names = (m.known_names ?? '').split('|').filter(Boolean);
       <thead>
         <tr>
           <th>Category</th><th>Benchmark</th><th class="num">Score</th><th class="num">± SE</th><th class="num">Pctl</th>
-          <th>Run by</th><th>Effort</th><th>Scaffold</th><th>Eval date</th><th class="num">Reports</th><th>Flags</th>
+          <th>Run by</th><th>Effort</th><th title="Scaffold or harness, tool setting and few-shot examples, when the source states them">Setting</th><th>Eval date</th><th class="num">Reports</th><th>Flags</th>
         </tr>
       </thead>
       <tbody>
@@ -78,7 +78,7 @@ const names = (m.known_names ?? '').split('|').filter(Boolean);
               <td class="num">{c.pct_within.toFixed(0)}</td>
               <td>{RUN_BY_LABEL[c.run_by] ?? c.run_by}</td>
               <td>{c.reasoning_effort}</td>
-              <td>{c.scaffold}</td>
+              <td>{setting(c)}</td>
               <td>{c.eval_date}</td>
               <td class="num">{c.n_reports}</td>
               <td>
