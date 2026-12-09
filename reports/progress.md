@@ -16,7 +16,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
   The headline rule never looks at the value (rule on the site's About page).
 - **Build** (`llmbench build`): resolve → merge → global gate → `data/processed/` (committed) → site JSON. The global gate blocks publishing on a >30% cell drop or when no tier-A source succeeded within 7 days.
 - **Site** (Astro 7.4.14, Tabulator 6.7.1, Observable Plot 0.6.19): 631 static pages, i.e. home, matrix, catalog, 84 benchmark pages, 541 model pages, sources, about. `astro check` reports 0 errors.
-- **Tests:** 154 offline tests pass.
+- **Tests:** 226 offline tests pass (including 72 golden-name tests).
 - **Offline re-parse:** `llmbench fetch --offline` re-parses the newest local raw payload. A parser change can then be checked against the same data, and the re-parse never updates `last_success`.
 
 **M2 verification (plan table row M2):**
@@ -29,7 +29,8 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 | Tooltip 1 vs `cells.csv` | GPT-6.2 Sol × ARC-AGI-1: site shows 97.5%, percentile 91, independent, effort max, "several reports"; CSV: 97.5, 91.3, maintainer, max, 5 reports. The provenance dialog lists the 5 reports and marks the max-effort one as headline |
 | Tooltip 2 vs `cells.csv` | Llama 2-70B × WinoGrande: site shows 80.2 in italics, percentile 79, not independent, effort not stated; CSV: 80.2, 79.2, run_by unknown, 1 report. All three cells are unchanged after the review fixes |
 | Flags vs `cells.csv` | GSM8K page: the 4 rows with a conflict badge (davinci-002, MPT-30B, Falcon-40B, Llama 2-70B) are exactly the 4 GSM8K conflict cells in the CSV |
-| Golden alias tests | Partial: 43 naming/resolution tests, against about 60 golden cases planned. Carried forward to M4, when LMArena and OpenRouter names arrive |
+| Golden alias tests | `tests/golden/alias_cases.csv`: 71 hard names (50 resolved against the real Epoch registry, 21 parsed field by field), checked by `tests/test_golden_aliases.py`. Expectations come from model release histories, not from resolver output. Negative control: two deliberately wrong expectations both failed. All 71 pass |
+| Matrix filters | Open-weights and release-date filters added. In the browser, the counts (303 all; 138 open; 141 not open; 182 released from 2025-01-01) equal an independent pandas count over `cells.csv`/`models.csv` |
 
 **Fixed while inspecting flagged cells.** These fixes were post hoc, made during development and before any analysis:
 - **Conflict flags fell from 63 to 24.** The flags pointed at configuration differences, not evaluator disagreements:

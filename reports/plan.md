@@ -5,7 +5,8 @@
 - Deviations from the plan, so far:
   - Missing matrix cells are blank, not hatched (texture is reserved for accessibility).
   - Merges keep their commits (merge commits, not squash), so stacked branches stay consistent.
-  - The golden alias set is smaller than the ~60 cases planned; it will be extended in M4.
+  - The matrix hover tooltip shows score, percentile, independence, effort and source. Standard error, date, scaffold and licence are in the click-through provenance dialog, which keeps `matrix.json` small.
+  - No source filter yet: only one source is ingested (added with M4).
 
 ## Context
 The user wants the most used, most popular and most useful LLM benchmarks collected on one site. The project folder is empty; this is a new repo.
