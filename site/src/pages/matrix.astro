@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import { summary, url } from '../lib/data';
 
+const TOP_BENCHMARKS = 40; // Default column set: the benchmarks with the most models scored (read by matrix.ts).
 const categories = Object.entries(summary.categories)
   .map(([slug, n]) => ({ slug, n, label: summary.category_labels[slug] ?? slug }))
   .sort((a, b) => a.label.localeCompare(b.label));
@@ -18,7 +19,7 @@ const categories = Object.entries(summary.categories)
     different units can be compared at a glance. Click a cell to see every report behind it.
   </p>
 
-  <div id="matrix-app" data-matrix={url('/data/matrix.json')} data-prov={url('/data/provenance/')} data-models={url('/models/')} data-benchmarks={url('/benchmarks/')}>
+  <div id="matrix-app" data-matrix={url('/data/matrix.json')} data-prov={url('/data/provenance/')} data-models={url('/models/')} data-benchmarks={url('/benchmarks/')} data-top={TOP_BENCHMARKS}>
     <div class="controls" role="group" aria-label="Matrix filters">
       <label>Model <input type="search" id="f-search" placeholder="name or org" /></label>
       <label>
@@ -29,21 +30,24 @@ const categories = Object.entries(summary.categories)
         </select>
       </label>
       <label>Min. benchmarks per model <input type="number" id="f-min" min="1" value="5" /></label>
-      <label><input type="checkbox" id="f-all-bench" /> All benchmarks (default: the 40 with most models)</label>
-      <label><input type="checkbox" id="f-indep" /> Independent runs only</label>
+      <label><input type="checkbox" id="f-all-bench" /> All benchmarks (default: the {TOP_BENCHMARKS} with most models)</label>
+      <label title="Colours and percentiles stay relative to all headline scores of the benchmark."
+        ><input type="checkbox" id="f-indep" /> Independent runs only</label
+      >
       <label><input type="checkbox" id="f-pct" /> Show percentiles instead of scores</label>
     </div>
     <div class="legend" aria-label="Colour legend">
       <span>Percentile within benchmark:</span>
-      <span>0</span>
+      <span>lowest</span>
       <span class="ramp" aria-hidden="true">
         <span class="q0"></span><span class="q1"></span><span class="q2"></span><span class="q3"></span><span
           class="q4"></span><span class="q5"></span><span class="q6"></span>
       </span>
-      <span>100</span>
+      <span>highest (100 = best)</span>
       <span>· blank = no score</span>
       <span>· <span class="not-indep">italic</span> = not independently run (self-reported or evaluator unknown)</span>
       <span>· red outline = independent reports of one configuration disagree by &gt; {summary.method.conflict_pp} points</span>
+      <span>· <span class="tie">dotted underline</span> = tied reports with different values; one is shown by a fixed order</span>
     </div>
     <p id="matrix-status" class="small muted" aria-live="polite">Loading matrix…</p>
     <div id="matrix"></div>

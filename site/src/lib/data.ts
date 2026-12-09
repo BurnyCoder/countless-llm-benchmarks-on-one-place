@@ -29,8 +29,9 @@ export interface LeaderRow {
   scaffold: string | null;
   eval_date: string | null;
   n_reports: number;
-  self_report_only: boolean;
+  not_independent: boolean;
   conflict: boolean;
+  tie_broken: boolean;
   pct_within: number;
   headroom_frac: number | null;
 }
@@ -78,8 +79,9 @@ export interface ModelCell {
   scaffold: string | null;
   eval_date: string | null;
   n_reports: number;
-  self_report_only: boolean;
+  not_independent: boolean;
   conflict: boolean;
+  tie_broken: boolean;
   pct_within: number;
 }
 
@@ -127,8 +129,9 @@ export interface Summary {
   n_models: number;
   n_benchmarks: number;
   n_sources: number;
-  n_self_report_only_cells: number;
+  n_not_independent_cells: number;
   n_conflict_cells: number;
+  n_tie_broken_cells: number;
   n_unresolved_names: number;
   resolution_methods: Record<string, number>;
   categories: Record<string, number>;
@@ -138,6 +141,7 @@ export interface Summary {
     stale_days: number;
     min_cell_ratio: number;
     effort_rank: Record<string, number>;
+    unstated_rank: number;
     independent_run_by: string[];
   };
 }
@@ -159,6 +163,13 @@ const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 export const url = (path: string): string => `${BASE}/${path.replace(/^\//, '')}`;
 export const benchmarkUrl = (id: string): string => url(`/benchmarks/${id}/`);
 export const modelUrl = (modelId: string): string => url(`/models/${modelId}/`);
+
+/** An upstream link only if it is http(s); anything else (javascript:, data:, relative) is dropped. */
+export const safeHref = (href: string | null | undefined): string | null =>
+  href && /^https?:\/\//i.test(href) ? href : null;
+
+/** Hostname of an http(s) link, for labels ("artificialanalysis.ai"). */
+export const hostOf = (href: string): string => new URL(href).hostname.replace(/^www\./, '');
 
 export const categoryLabel = (slug: string | null | undefined): string =>
   (slug && summary.category_labels[slug]) || slug || 'Other';

@@ -42,9 +42,10 @@ const tiles = [
     <a href={url('/about/')}>How it works</a>
   </p>
   <p class="small muted">
-    Scores are reported numbers, not re-run by this project. {summary.n_self_report_only_cells.toLocaleString('en-US')} of
+    Scores are reported numbers, not re-run by this project. {summary.n_not_independent_cells.toLocaleString('en-US')} of
     the {summary.n_cells.toLocaleString('en-US')} headline scores were not run independently (self-reported by the model
-    developer, or the evaluator is unknown); they are marked in italics everywhere. Data as of {summary.as_of}.
+    developer, or the evaluator is unknown); they are set in italics with an asterisk in tables and the matrix, and
+    drawn hollow in charts. Data as of {summary.as_of}.
   </p>
 
   <h2>Categories</h2>

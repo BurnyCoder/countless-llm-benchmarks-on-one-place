@@ -44,7 +44,7 @@ const groups = [...new Set(scored.map((b) => b.category))]
                   </td>
                   <td>{b.unit}, {b.higher_is_better ? 'higher' : 'lower'} better</td>
                   <td class="num">{b.n_models}</td>
-                  <td class="num">{fmt(b.frontier_value, b.unit)}</td>
+                  <td class="num"><span class={b.leaderboard.find((r) => r.model_id === b.frontier_model)?.not_independent ? 'not-indep' : undefined}>{fmt(b.frontier_value, b.unit)}</span></td>
                   <td>{b.frontier_model && <a href={modelUrl(b.frontier_model)}>{modelById.get(b.frontier_model)?.name ?? b.frontier_model}</a>}</td>
                   <td class="num">{fmt(b.chance, b.unit)}</td>
                   <td class="num">{fmt(b.ceiling, b.unit)}</td>

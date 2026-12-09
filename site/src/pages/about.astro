@@ -5,7 +5,10 @@ import Base from '../layouts/Base.astro';
 import { RUN_BY_LABEL, summary, url } from '../lib/data';
 
 const mth = summary.method;
-const efforts = Object.entries(mth.effort_rank).sort((a, b) => b[1] - a[1]).map(([e]) => e);
+// Effort order from the build settings, with "not stated" placed at its configured rank.
+const efforts = [...Object.entries(mth.effort_rank), ['not stated', mth.unstated_rank] as [string, number]]
+  .sort((a, b) => b[1] - a[1])
+  .map(([e]) => e);
 const indep = mth.independent_run_by.map((r) => RUN_BY_LABEL[r] ?? r);
 ---
 
@@ -33,18 +36,31 @@ const indep = mth.independent_run_by.map((r) => RUN_BY_LABEL[r] ?? r);
     several noisy measurements would inflate every cell. In order:
   </p>
   <ol>
-    <li>An <strong>independent</strong> run beats a self-reported or unknown one. Independent means: {indep.join(' or ')}.</li>
-    <li>Then the <strong>highest reasoning effort</strong>: {efforts.join(' > ')} > not stated or unknown. For extended-thinking runs with a token budget, the larger budget.</li>
+    <li>An <strong>independent</strong> run beats one reported by the model's developer or by an unknown evaluator. Independent means: {indep.join(' or ')}.</li>
+    <li>Then the <strong>highest reasoning effort</strong>: {efforts.join(' > ')}. An effort the source does not state is usually the provider's default, so it ranks above an explicit "none" (reasoning switched off). For extended-thinking runs with a token budget, the larger budget wins.</li>
     <li>Then a run of the <strong>plain model</strong> beats one with a named scaffold or variant.</li>
-    <li>Then the <strong>latest evaluation date</strong>, then the latest source snapshot, then a fixed id (so rebuilds are identical).</li>
+    <li>Then the <strong>latest evaluation date</strong>, then the latest source snapshot, then a fixed id (so rebuilds are identical). When that last step decides between different values, the cell is marked as a tie ({summary.n_tie_broken_cells.toLocaleString('en-US')} of {summary.n_cells.toLocaleString('en-US')} cells).</li>
   </ol>
+
+  <h2 id="run-by">Who ran an evaluation</h2>
+  <p>
+    Mirrored leaderboard rows usually cite where each score came from. The host of that link decides: a model
+    developer's own site means developer-reported; an independent evaluator's site (Epoch AI, Artificial Analysis, HELM,
+    and others listed in the code) means third party; a leaderboard whose maintainers run every model themselves means
+    maintainer. Paper venues (arXiv, JMLR, OpenReview, NeurIPS, ACL Anthology) stay "unknown", because a paper may be
+    the benchmark's own or a developer's report. Rows without a usable link take the default from Epoch AI's benchmark
+    registry: benchmark-creator leaderboards count as maintainer-run, pages compiled from model developers' reports
+    count as unknown. Who ran each score is listed in its provenance.
+  </p>
 
   <h2 id="flags">Marks and flags</h2>
   <dl class="facts">
-    <dt><span class="not-indep">Italic</span></dt>
-    <dd>No independent run exists for that model and benchmark: the score was reported by the model's developer, or the source does not say who ran it.</dd>
+    <dt><span class="not-indep">Italic</span>, hollow dot</dt>
+    <dd>No independent run exists for that model and benchmark: the score was reported by the model's developer, or the source does not say who ran it. Tables and the matrix use italics with an asterisk; charts draw a hollow dot.</dd>
     <dt><span class="badge bad">conflict</span></dt>
     <dd>Independent reports for the same model, benchmark, reasoning effort, thinking budget and scaffold differ by more than {mth.conflict_pp} percentage points (percent-scored benchmarks only). Usually different benchmark versions, prompts or subsets: check the provenance.</dd>
+    <dt><span class="badge">tie</span>, <span class="tie">dotted underline</span></dt>
+    <dd>Two or more reports tie on every step of the headline rule but give different values, so the fixed id decided which one is shown. Both are in the provenance.</dd>
     <dt>Percentile</dt>
     <dd>The model's rank among all models with a headline score on that benchmark, divided by their number, times 100 (best = 100; ties share their average rank; direction-aware for lower-is-better metrics). It makes columns with different units comparable by colour, but it depends on which models a benchmark happens to cover.</dd>
     <dt>Blank cell</dt>

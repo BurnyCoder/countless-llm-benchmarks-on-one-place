@@ -8,9 +8,11 @@ import {
   benchmarkUrl,
   categoryLabel,
   fmt,
+  hostOf,
   modelById,
   modelUrl,
   RUN_BY_LABEL,
+  safeHref,
   sourcesFor,
   summary,
   url,
@@ -28,7 +30,7 @@ const better = b.higher_is_better ? 'higher' : 'lower';
 // Frontier over time: models ordered by release date; a point joins the frontier when it beats every earlier model.
 const dated = b.leaderboard
   .filter((r) => r.release_date)
-  .map((r) => ({ d: r.release_date!, v: r.value, m: r.model_name ?? r.model_id }))
+  .map((r) => ({ d: r.release_date!, v: r.value, m: r.model_name ?? r.model_id, ni: r.not_independent }))
   .sort((x, y) => x.d.localeCompare(y.d) || (b.higher_is_better ? y.v - x.v : x.v - y.v));
 const frontier: typeof dated = [];
 for (const p of dated) {
@@ -38,10 +40,17 @@ for (const p of dated) {
 // Extend the frontier to the newest model so the step line shows how long the best score has stood.
 const last = dated.at(-1);
 const frontierLine = last && frontier.length && last.d !== frontier.at(-1)!.d ? [...frontier, { ...frontier.at(-1)!, d: last.d }] : frontier;
+// Upstream links are rendered only when http(s). A homepage on an independent evaluator's site (e.g. Artificial
+// Analysis hosting CritPt and SciCode) is labelled as that leaderboard, not as the benchmark's own homepage.
+const evaluatorHosts = ['artificialanalysis.ai', 'epoch.ai', 'vals.ai'];
 const links: [string, string][] = [];
-for (const [href, label] of [[b.homepage, 'Homepage'], [b.paper, 'Paper'], [b.page_url, 'Epoch AI page']] as const) {
-  if (href) links.push([href, label]);
+for (const [raw, label] of [[b.homepage, 'Homepage'], [b.paper, 'Paper'], [b.page_url, 'Epoch AI page']] as const) {
+  const href = safeHref(raw);
+  if (!href) continue;
+  const host = hostOf(href);
+  links.push([href, label === 'Homepage' && evaluatorHosts.includes(host) ? `Leaderboard (${host})` : label]);
 }
+const best = b.leaderboard.find((r) => r.model_id === b.frontier_model);
 const successor = b.superseded_by ? benchmarkById.get(b.superseded_by) : undefined;
 const chartJson = JSON.stringify({
   points: dated,
@@ -52,7 +61,7 @@ const chartJson = JSON.stringify({
   unit: b.unit,
   hib: b.higher_is_better,
 }).replace(/</g, '\\u003c'); // Keeps "</script>" in a model name from closing the JSON block.
-const notIndep = b.leaderboard.filter((r) => r.self_report_only).length;
+const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
 ---
 
 <Base title={b.name} description={b.description ?? `${b.name}: scores for ${b.n_models} models.`}>
@@ -81,7 +90,7 @@ const notIndep = b.leaderboard.filter((r) => r.self_report_only).length;
         <>
           <dt>Best score</dt>
           <dd>
-            {fmt(b.frontier_value, b.unit)}{unitSuffix} ·{' '}
+            <span class={best?.not_independent ? 'not-indep' : undefined}>{fmt(b.frontier_value, b.unit)}{unitSuffix}</span> ·{' '}
             <a href={modelUrl(b.frontier_model)}>{modelById.get(b.frontier_model)?.name ?? b.frontier_model}</a>
           </dd>
         </>
@@ -99,6 +108,7 @@ const notIndep = b.leaderboard.filter((r) => r.self_report_only).length;
         <div class="legend">
           <span><span class="key-dot" style="background: var(--muted-mark)" />Each model (by release date)</span>
           <span><span class="key-dot" style="background: var(--series-1)" />Frontier: best score so far</span>
+          <span><span class="key-dot hollow" />Hollow = not independently run</span>
         </div>
         <div id="frontier" />
         <figcaption>
@@ -131,7 +141,7 @@ const notIndep = b.leaderboard.filter((r) => r.self_report_only).length;
           b.leaderboard.map((r, i) => (
             <tr>
               <td class="num">{i + 1}</td>
-              <td><a href={modelUrl(r.model_id)} class={r.self_report_only ? 'not-indep' : undefined}>{r.model_name ?? r.model_id}</a></td>
+              <td><a href={modelUrl(r.model_id)} class={r.not_independent ? 'not-indep' : undefined}>{r.model_name ?? r.model_id}</a></td>
               <td>{r.org_name}</td>
               <td class="num">{fmt(r.value, b.unit)}</td>
               <td class="num">{fmt(r.stderr, b.unit)}</td>
@@ -143,6 +153,7 @@ const notIndep = b.leaderboard.filter((r) => r.self_report_only).length;
               <td class="num">{r.n_reports}</td>
               <td>
                 {r.conflict && <span class="badge bad" title={`Independent reports differ by more than ${summary.method.conflict_pp} points`}>conflict</span>}
+                {r.tie_broken && <span class="badge" title="Tied reports with different values; the one shown is picked by a fixed order">tie</span>}
               </td>
             </tr>
           ))

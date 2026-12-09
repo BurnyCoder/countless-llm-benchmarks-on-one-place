@@ -33,7 +33,7 @@ const rows = [...models]
               <td><a href={modelUrl(m.model_id)}>{m.name}</a></td>
               <td>{m.org_name}</td>
               <td>{m.release_date}</td>
-              <td>{m.open_weights === true ? 'open' : m.open_weights === false ? 'closed' : ''}</td>
+              <td>{m.open_weights === true ? 'open' : m.open_weights === false ? 'not open' : ''}</td>
               <td class="num">{m.n_benchmarks}</td>
               <td class="num">{m.n_independent}</td>
             </tr>

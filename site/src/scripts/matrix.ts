@@ -10,7 +10,7 @@
 // https://tabulator.info/docs/6.3/filter#func.
 
 import { TabulatorFull as Tabulator } from 'tabulator-tables';
-import type { CellComponent, ColumnDefinition } from 'tabulator-tables';
+import type { CellComponent, ColumnComponent, ColumnDefinition } from 'tabulator-tables';
 import 'tabulator-tables/dist/css/tabulator_simple.min.css';
 import { fmt, pctClass } from '../lib/format';
 
@@ -22,7 +22,7 @@ interface MatrixJson {
   sources: string[];
   efforts: string[];
   categories: Record<string, string>;
-  flags: { self_report_only: number; conflict: number; multi: number };
+  flags: { not_independent: number; conflict: number; multi: number; tie_broken: number };
   cells: { m: number[]; b: number[]; v: number[]; p: number[]; f: number[]; s: number[]; e: (number | null)[] };
   as_of: string | null;
 }
@@ -36,13 +36,16 @@ interface Row {
   [field: string]: unknown; // b<j>: number shown in column j (score or percentile), null when empty.
 }
 
-const TOP_BENCHMARKS = 40; // Default column set: the benchmarks with the most models scored.
 const el = (tag: string, text?: string, cls?: string): HTMLElement => {
   const e = document.createElement(tag);
   if (text !== undefined) e.textContent = text; // textContent: upstream strings are never parsed as HTML.
   if (cls) e.className = cls;
   return e;
 };
+
+/** Header tooltip rendered as a text node. Tabulator 6.7.1 uses a returned HTMLElement as is (modules/Tooltip:
+ * `if(tooltip instanceof HTMLElement)`), while @types/tabulator-tables 6.3 still declares string-only returns. */
+const textTip = (text: string) => (() => el('div', text)) as unknown as (column: ColumnComponent) => string;
 
 export async function initMatrix(): Promise<void> {
   const app = document.getElementById('matrix-app')!;
@@ -55,6 +58,7 @@ export async function initMatrix(): Promise<void> {
     indep: document.getElementById('f-indep') as HTMLInputElement,
     pct: document.getElementById('f-pct') as HTMLInputElement,
   };
+  const top = Number(app.dataset.top); // Default column count, set once in matrix.astro.
   const res = await fetch(app.dataset.matrix!);
   if (!res.ok) {
     status.textContent = `Could not load matrix data (${res.status}).`;
@@ -69,7 +73,7 @@ export async function initMatrix(): Promise<void> {
   function columnsShown(): number[] {
     let idx = M.benchmarks.map((_, j) => j).filter((j) => !ui.category.value || M.benchmarks[j][2] === ui.category.value);
     if (!ui.allBench.checked && !ui.category.value) {
-      idx = [...idx].sort((a, b) => M.benchmarks[b][5] - M.benchmarks[a][5]).slice(0, TOP_BENCHMARKS);
+      idx = [...idx].sort((a, b) => M.benchmarks[b][5] - M.benchmarks[a][5]).slice(0, top);
     }
     // Group columns by category, then most-covered first, so related benchmarks sit together.
     return idx.sort((a, b) => M.benchmarks[a][2].localeCompare(M.benchmarks[b][2]) || M.benchmarks[b][5] - M.benchmarks[a][5]);
@@ -81,7 +85,7 @@ export async function initMatrix(): Promise<void> {
       const row: Row = { id, name, org: org ?? '', rel: rel ?? '', n: 0, _c: {} };
       for (const k of byModel.get(i) ?? []) {
         const j = cells.b[k];
-        if (!shown.has(j) || (ui.indep.checked && cells.f[k] & flags.self_report_only)) continue;
+        if (!shown.has(j) || (ui.indep.checked && cells.f[k] & flags.not_independent)) continue;
         row._c[j] = k;
         row[`b${j}`] = ui.pct.checked ? cells.p[k] : cells.v[k];
         row.n += 1;
@@ -101,8 +105,9 @@ export async function initMatrix(): Promise<void> {
     const j = cells.b[k];
     const text = ui.pct.checked ? cells.p[k].toFixed(0) : fmt(cells.v[k], M.benchmarks[j][3]);
     let cls = `mx ${pctClass(cells.p[k])}`;
-    if (cells.f[k] & flags.self_report_only) cls += ' not-indep';
+    if (cells.f[k] & flags.not_independent) cls += ' not-indep';
     if (cells.f[k] & flags.conflict) cls += ' conflict';
+    if (cells.f[k] & flags.tie_broken) cls += ' tie';
     return el('span', text, cls);
   }
 
@@ -117,11 +122,12 @@ export async function initMatrix(): Promise<void> {
     const lines = [
       `Score: ${fmt(cells.v[k], unit)}${unit === 'percent' ? '%' : unit ? ` ${unit}` : ''}`,
       `Percentile within benchmark: ${cells.p[k].toFixed(0)}`,
-      f & flags.self_report_only ? 'Not independently run (self-reported or evaluator unknown)' : 'Independent run',
+      f & flags.not_independent ? 'Not independently run (self-reported or evaluator unknown)' : 'Independent run',
       `Reasoning effort: ${cells.e[k] === null ? 'not stated' : M.efforts[cells.e[k]!]}`,
       `Source: ${M.sources[cells.s[k]]}`,
     ];
     if (f & flags.conflict) lines.push('Independent reports of this configuration disagree');
+    if (f & flags.tie_broken) lines.push('Tied reports with different values: the one shown is picked by a fixed order');
     lines.push(f & flags.multi ? 'Several reports: click to see all' : 'Click for provenance');
     for (const line of lines) box.append(el('div', line));
     return box;
@@ -142,13 +148,16 @@ export async function initMatrix(): Promise<void> {
       },
       { title: 'Org', field: 'org', width: 130 },
       { title: 'Released', field: 'rel', width: 100 },
-      { title: 'Shown', field: 'n', width: 84, hozAlign: 'right', headerTooltip: 'Scores shown in this row' },
+      { title: 'Shown', field: 'n', width: 84, hozAlign: 'right', headerTooltip: 'Scores shown in this row' }, // Constant text.
     ];
     return fixed.concat(
       cols.map((j) => {
         const [, name, cat, , hib, n] = M.benchmarks[j];
+        const tip = `${name} (${M.categories[cat] ?? cat}) · ${n} models · ${hib ? 'higher' : 'lower'} is better`;
         return {
-          title: name,
+          title: name, // Used for aria attributes only; the visible title comes from titleFormatter.
+          // Tabulator inserts string titles and tooltips with innerHTML, so upstream names go in as DOM text nodes.
+          titleFormatter: () => el('span', name),
           field: `b${j}`,
           headerVertical: true,
           width: 54,
@@ -157,7 +166,7 @@ export async function initMatrix(): Promise<void> {
           sorter: 'number',
           sorterParams: { alignEmptyValues: 'bottom' },
           headerSortStartingDir: hib ? 'desc' : 'asc',
-          headerTooltip: `${name} (${M.categories[cat] ?? cat}) · ${n} models · ${hib ? 'higher' : 'lower'} is better`,
+          headerTooltip: textTip(tip),
           formatter: formatCell,
           tooltip,
         } as ColumnDefinition;

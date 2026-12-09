@@ -19,6 +19,7 @@ interface Point {
   d: string; // Model release date (ISO).
   v: number;
   m: string;
+  ni: boolean; // Not independently run: drawn hollow.
 }
 interface FrontierData {
   points: Point[];
@@ -43,25 +44,31 @@ export function drawFrontier(): void {
   const refs: { y: number; label: string }[] = [];
   if (data.ceiling !== null) refs.push({ y: data.ceiling, label: 'ceiling' });
   if (data.chance !== null && data.chance > 0) refs.push({ y: data.chance, label: 'chance' });
+  // METR time horizons span seconds to days: a log axis keeps the early models visible (all values > 0).
+  const logY = data.unit === 'minutes' && pts.every((p) => p.v > 0);
+  // Hollow marks = not independently run (same encoding as italics in tables), so colour is never the only cue.
+  const fillOf = (colour: string) => (p: Point) => (p.ni ? css('--surface-1') : colour);
   const chart = Plot.plot({
     width: Math.max(320, host.clientWidth),
     height: 340,
     marginLeft: 52,
     style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
     x: { type: 'utc', label: 'Model release date' },
-    y: { label: `${unitLabel} · ${data.hib ? 'higher' : 'lower'} is better`, grid: true },
+    y: { label: `${unitLabel} · ${data.hib ? 'higher' : 'lower'} is better${logY ? ' (log scale)' : ''}`, grid: true, type: logY ? 'log' : 'linear',
+      tickFormat: logY ? '~g' : undefined }, // '~g': 0.2 not SI "200m", which would read as 200 minutes.
     marks: [
       Plot.ruleY(refs, { y: 'y', stroke: css('--axis') }),
       Plot.text(refs, { y: 'y', text: 'label', frameAnchor: 'right', dy: -7, fill: css('--text-secondary') }),
-      Plot.dot(pts, { x: 'date', y: 'v', r: 3.5, fill: css('--muted-mark'), stroke: css('--surface-1'), strokeWidth: 1 }),
+      Plot.dot(pts, { x: 'date', y: 'v', r: 3.5, fill: fillOf(css('--muted-mark')), stroke: css('--muted-mark'), strokeWidth: 1.5 }),
       Plot.line(frLine, { x: 'date', y: 'v', stroke: css('--series-1'), strokeWidth: 2, curve: 'step-after' }),
-      Plot.dot(fr, { x: 'date', y: 'v', r: 4.5, fill: css('--series-1'), stroke: css('--surface-1'), strokeWidth: 2 }),
+      Plot.dot(fr, { x: 'date', y: 'v', r: 4.5, fill: fillOf(css('--series-1')), stroke: css('--series-1'), strokeWidth: 2 }),
       Plot.tip(
         pts,
         Plot.pointer({
           x: 'date',
           y: 'v',
-          title: (p: Point & { date: Date }) => `${p.m}\n${fmt(p.v, data.unit)}${data.unit === 'percent' ? '%' : ''}\nreleased ${p.d}`,
+          title: (p: Point & { date: Date }) =>
+            `${p.m}\n${fmt(p.v, data.unit)}${data.unit === 'percent' ? '%' : ''}\nreleased ${p.d}${p.ni ? '\nnot independently run' : ''}`,
         }),
       ),
     ],
@@ -74,6 +81,7 @@ interface PctCell {
   p: number; // Within-benchmark percentile.
   b: string; // Benchmark name.
   s: string; // Formatted score.
+  ni: boolean; // Not independently run: drawn hollow.
 }
 
 /** A model's within-benchmark percentiles, one dot per benchmark, grouped by category. */
@@ -94,9 +102,10 @@ export function drawPercentiles(): void {
         x: 'p',
         y: 'c',
         r: 5,
-        fill: css('--series-1'),
-        stroke: css('--surface-1'),
-        strokeWidth: 2,
+        fill: (c: PctCell) => (c.ni ? css('--surface-1') : css('--series-1')),
+        fillOpacity: 0.75, // Overlapping dots in one category stay countable.
+        stroke: css('--series-1'),
+        strokeWidth: 1.5,
         channels: { Benchmark: 'b', Score: 's' },
         tip: true,
       }),
