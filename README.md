@@ -2,7 +2,7 @@
 
 **One website and one open dataset that aggregate the most used, most popular and most useful LLM benchmarks: a models × benchmarks score matrix in which every number links back to who measured it, how, and under which license.**
 
-> Status: under construction. Milestones M0–M2 are built: the Epoch AI source, model-name resolution, one headline score per model and benchmark, and the static site. The daily refresh, GitHub Pages deployment and more sources come next. See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
+> Status: under construction. Milestones M0–M3 are built: the Epoch AI source, model-name resolution, one headline score per model and benchmark, the static site, and its daily refresh and deployment. More sources come next. See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
 
 ## Why
 
@@ -44,6 +44,27 @@ What `llmbench build` does, in order:
 Each step logs to the terminal and to a timestamped file in `logs/`.
 
 API keys go in a local `.env` file, which is gitignored. Copy [.env.example](.env.example) to start.
+
+## Daily refresh and deployment
+
+The site is published at **https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/** by three GitHub Actions workflows:
+
+| Workflow | When | What it does |
+|---|---|---|
+| [`ci.yml`](.github/workflows/ci.yml) | every pull request | secret scan, lint, offline tests, offline data and site build |
+| [`refresh.yml`](.github/workflows/refresh.yml) | daily at 04:23 UTC, or by hand | `llmbench refresh` (fetch, then build), offline tests, a job summary from `llmbench status`, then a commit of changed data to `main` and a deploy |
+| [`deploy.yml`](.github/workflows/deploy.yml) | merge to `main`, by hand, or called by `refresh.yml` | `llmbench build`, Astro build, publish to GitHub Pages |
+
+A failing source keeps its last good data and is marked on the site's Sources page. If the global gate fails (too many headline scores lost, or no main source refreshed within 7 days), nothing is committed or deployed. Run by hand from the Actions tab or with:
+
+```bash
+gh workflow run refresh.yml                           # normal refresh
+gh workflow run refresh.yml -f only=epoch             # one source
+gh workflow run refresh.yml -f force_fail=epoch       # prove that a failing source keeps its last good data
+gh workflow run refresh.yml -f accept_drop=true       # accept a reviewed change that the gates reject
+```
+
+Keyed sources read their key from the repository's Actions secrets (`OPENROUTER_API_KEY`, `HF_TOKEN`); without it the source is skipped and keeps its last good data.
 
 ## License
 
