@@ -87,7 +87,7 @@ remaining adapters) is next. Nothing is long-running. Counts come from `data/pro
   - Nemotron 3.5 Super VL draws its paid and `:free` variants as two lines with a legend;
   - Gemini 4 Neon's chart is blank before 2026-11-19, the days it was outside the top list;
   - the source filter shows LMArena's 6 arenas and OpenRouter's 25 benchmarks.
-- 385 tests pass, ruff is clean, and `astro check` reports 0 errors.
+- 386 tests pass, ruff is clean, and `astro check` reports 0 errors.
 
 **What went badly:**
 - The first OpenRouter integration minted duplicate models, for example `openai/gpt-4o-2024-05-13` next to Epoch's
