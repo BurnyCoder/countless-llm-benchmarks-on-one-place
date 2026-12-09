@@ -34,9 +34,10 @@ from llmbench.validate import source_gate_failures
 
 log = logging.getLogger(__name__)
 SORT_KEYS = ["raw_benchmark", "raw_model", "score_id"]  # Deterministic row order for committed CSVs.
-# Columns that change when an upstream merely rebuilds its export (fetch time, snapshot date and the citation line
-# that embeds it): ignored when deciding whether the data changed, so an unchanged upstream causes no commit.
-VOLATILE = ("fetched_at", "source_as_of", "attribution")
+# Columns that change when an upstream merely rebuilds its export (fetch time, snapshot date): ignored when deciding
+# whether the data changed, so an unchanged upstream causes no commit. The citation line embeds the snapshot date,
+# so it is compared with that date masked: a new date alone is no change, a corrected citation template is.
+VOLATILE = ("fetched_at", "source_as_of")
 _QUERY = re.compile(r"(https?://[^\s?#'\"]+)\?[^\s'\"]*")  # URL query strings may hold keys: never stored.
 
 
@@ -48,7 +49,11 @@ def _csv_list(value: str | None) -> set[str]:
 def _csv_text(df: pd.DataFrame) -> str:
     """Serialise exactly as write_csv would, minus the VOLATILE columns."""
     cols = [c for c in SCORE_COLUMNS if c not in VOLATILE]
-    ordered = df[cols].sort_values(SORT_KEYS, kind="mergesort").reset_index(drop=True)
+    masked = [
+        a.replace(d, "\x00as_of\x00") if isinstance(a, str) and isinstance(d, str) and d else a  # Never "{as_of}".
+        for a, d in zip(df["attribution"], df["source_as_of"], strict=True)
+    ]
+    ordered = df.assign(attribution=masked)[cols].sort_values(SORT_KEYS, kind="mergesort").reset_index(drop=True)
     return ordered.to_csv(index=False, lineterminator="\n", float_format=FLOAT_FORMAT)
 
 
@@ -117,6 +122,7 @@ def run_source(
         bench = adapter.benchmarks(raw_dir)
         if bench is not None:
             bench = bench[BENCHMARK_COLUMNS]
+        usage = adapter.usage(raw_dir)
         notes = adapter.notes or None
         required = source_aliases(p["config"] / "benchmarks.yaml", sid)
         reasons = source_gate_failures(new, None if force else old, s.gates, required)
@@ -134,6 +140,8 @@ def run_source(
             write_csv(reg, p["registry"] / f"{sid}_models.csv", sort_by=["raw_model"])
         if bench is not None:
             write_csv(bench, p["registry"] / f"{sid}_benchmarks.csv", sort_by=["raw_benchmark"])
+        if usage is not None:
+            write_csv(usage, p["registry"] / f"{sid}_usage.csv", sort_by=list(usage.columns[:2]))
         dates = new["source_as_of"].dropna()
         as_of = str(dates.max()) if len(dates) else None  # NaN is not valid JSON; missing -> null.
         return status | {

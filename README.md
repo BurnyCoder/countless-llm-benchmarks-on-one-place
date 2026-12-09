@@ -2,7 +2,7 @@
 
 **One website and one open dataset that aggregate the most used, most popular and most useful LLM benchmarks: a models × benchmarks score matrix in which every number links back to who measured it, how, and under which license.**
 
-> Status: under construction. Milestones M0–M3 are built: the Epoch AI source, model-name resolution, one headline score per model and benchmark, the static site, and its daily refresh and deployment. More sources come next. See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
+> Status: under construction. Milestones M0–M4 are built: three sources (Epoch AI, LMArena, OpenRouter), model-name resolution, one headline score per model and benchmark, the static site, and its daily refresh and deployment. More sources come next (M5). See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
 
 ## Why
 
@@ -14,11 +14,21 @@ they cover only a few benchmarks. See [reports/state-of-the-art-review.md](repor
 ## What it will do
 
 1. **Fetch** public leaderboards every day: Epoch AI Benchmarking Hub, LMArena, the OpenRouter Data API, and roughly 15 more.
-2. **Resolve** every model and benchmark name to a canonical ID. No fuzzy auto-merging: a human reviews each alias.
+2. **Resolve** every model and benchmark name to a canonical ID. No fuzzy auto-merging: a human reviews each alias, and two dated releases of one name ("Qwen-Max (0919)" vs Qwen2.5-Max of 2025-01-25) never share an ID.
 3. **Merge** everything into one matrix, keeping provenance for each score: who ran it, when, and with which settings and license.
 4. **Rank benchmarks by popularity**, using lab adoption, third-party coverage, citations, downloads and GitHub stars.
 5. **Analyse** how the benchmarks relate. The analysis was preregistered in [reports/preregistration.md](reports/preregistration.md).
 6. **Publish** a static website on GitHub Pages and a dataset on Hugging Face.
+
+## Sources ingested now
+
+| Source | What it contributes | Access | License and attribution |
+|---|---|---|---|
+| [Epoch AI Benchmarking Hub](https://epoch.ai/benchmarks) | Epoch's own runs plus scores it compiles from papers, labs and leaderboards (84 benchmarks) | public zip | CC BY 4.0; compiled rows keep their upstream terms and name their origin |
+| [LMArena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) | Human-preference ratings (Elo-style, with confidence intervals) of the text, vision, WebDev, search, document and agent arenas, `overall` category | Hugging Face dataset only; the arena website's terms forbid scraping | CC BY 4.0 |
+| [OpenRouter Data API](https://openrouter.ai/docs/cookbook/administration/data-api) | Artificial Analysis indices, Design Arena ratings and OpenRouter's own evals; daily token usage (shown as usage, never as quality); the model listing used for name matching | `/benchmarks` and `/datasets/rankings-daily` need `OPENROUTER_API_KEY`; `/models` is public | CC BY 4.0; every page cites "Source: … via OpenRouter (openrouter.ai/rankings), as of <date>" for each upstream it shows, Artificial Analysis included |
+
+Artificial Analysis data reaches the site only through OpenRouter's CC BY endpoint: the free tier of [AA's own API](https://artificialanalysis.ai/data-api) is for internal use only. How each model name was matched, and the aliases a human approved, are in [reports/reviews/2026-12-09-m4-alias-review.md](reports/reviews/2026-12-09-m4-alias-review.md). The independent review of M4, and what was fixed, is in [reports/reviews/2026-12-09-m4-review.md](reports/reviews/2026-12-09-m4-review.md).
 
 ## Quick start
 
@@ -27,6 +37,8 @@ uv sync                              # create .venv and install dependencies
 uv run llmbench info                 # check settings and which API keys are present (values are never printed)
 uv run pytest -m "not live"          # run the offline test suite
 uv run llmbench fetch --only epoch   # download Epoch AI's benchmark data (no key needed) into data/sources/
+uv run llmbench fetch --only lmarena # LMArena's Hugging Face dataset (no key needed)
+uv run llmbench fetch --only openrouter               # needs OPENROUTER_API_KEY in .env; skipped without it
 uv run llmbench fetch --only epoch --offline          # re-parse the last download in data/raw/ (no network)
 uv run llmbench fetch --only epoch --offline --force  # accept a reviewed change that the comparison gates reject
 uv run llmbench build                # resolve names, pick headline scores, write data/processed/ and the site JSON

@@ -113,3 +113,46 @@ export function drawPercentiles(): void {
   });
   host.replaceChildren(chart);
 }
+
+/** A model's daily OpenRouter tokens; null days (outside the published top list) break the line, never drop to 0. */
+export function drawUsage(): void {
+  const host = document.getElementById('usage');
+  const series = readJson<{ variant: string; days: [string, number | null][] }[]>('usage-data');
+  if (!host || !series || series.length === 0) return;
+  // One line per OpenRouter variant, in fixed categorical order (slot 1 blue, slot 2 orange); never summed.
+  const rows = series.flatMap(({ variant, days }) =>
+    days.map(([d, t]) => ({ variant, date: new Date(d), d, b: t === null ? null : t / 1e9 })),
+  );
+  const known = rows.filter((r) => r.b !== null);
+  const color = {
+    domain: series.map((s) => s.variant),
+    range: [css('--series-1'), css('--series-2')],
+    legend: series.length > 1, // A single series is named by the section heading.
+  };
+  const chart = Plot.plot({
+    width: Math.max(320, host.clientWidth),
+    height: 220,
+    marginLeft: 52,
+    style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
+    color,
+    x: { type: 'utc', label: 'Day (UTC)' },
+    y: { label: 'Tokens per day (billions)', grid: true, zero: true },
+    marks: [
+      // null y = gap (Plot docs, "lineY": missing values break the line); z splits the lines by variant.
+      Plot.lineY(rows, { x: 'date', y: 'b', z: 'variant', stroke: 'variant', strokeWidth: 2 }),
+      Plot.dot(known, { x: 'date', y: 'b', r: 3, fill: 'variant' }), // Isolated days stay visible.
+      Plot.tip(
+        known,
+        Plot.pointerX({
+          x: 'date',
+          y: 'b',
+          title: (r: { d: string; b: number; variant: string }) => `${r.d}
+${r.variant}
+${r.b.toFixed(2)} billion tokens`,
+        }),
+      ),
+    ],
+  });
+  host.replaceChildren(chart);
+}
+

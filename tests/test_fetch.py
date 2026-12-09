@@ -173,6 +173,19 @@ def test_new_snapshot_date_alone_does_not_rewrite(registry):
     assert path.stat().st_mtime_ns == mtime and status(registry)["dummy"]["as_of"] == "2026-12-09"
 
 
+def test_corrected_citation_template_rewrites(registry, monkeypatch):
+    fetch_mod.run_fetch(only={"dummy"})
+    path = registry / "data" / "sources" / "dummy.csv"
+    orig = Dummy.parse
+
+    def reworded(self, raw_dir):
+        return orig(self, raw_dir).assign(attribution=f"Dummy dataset (CC BY 4.0), as of {Dummy.as_of}")
+
+    monkeypatch.setattr(Dummy, "parse", reworded)
+    fetch_mod.run_fetch(only={"dummy"})
+    assert set(read_scores(path).attribution) == {"Dummy dataset (CC BY 4.0), as of 2026-12-08"}
+
+
 def test_parse_notes_reach_the_status_file(registry):
     Dummy.notes = {"unmapped": {"new.csv": "no FileSpec"}}
     fetch_mod.run_fetch(only={"dummy"})

@@ -1,39 +1,51 @@
 {
   "as_of": "2026-12-09",
   "categories": {
-    "agent": 5,
-    "composite-index": 1,
+    "agent": 10,
+    "composite-index": 12,
     "computer-use": 2,
     "conceptual-reasoning": 6,
     "games": 7,
+    "human-preference": 5,
     "language-understanding": 8,
     "long-context": 4,
     "mathematics": 9,
     "multimodal": 10,
-    "other": 1,
+    "other": 3,
     "science": 8,
-    "software-engineering": 19,
+    "software-engineering": 25,
     "world-knowledge": 3,
     "writing-creativity": 1
   },
-  "n_benchmarks": 84,
-  "n_benchmarks_catalog": 84,
-  "n_cells": 5023,
-  "n_conflict_cells": 17,
-  "n_models": 541,
+  "n_benchmarks": 113,
+  "n_benchmarks_catalog": 113,
+  "n_cells": 7916,
+  "n_conflict_cells": 18,
+  "n_models": 864,
   "n_not_independent_cells": 680,
-  "n_scores": 7448,
-  "n_sources": 1,
-  "n_tie_broken_cells": 141,
-  "n_unresolved_names": 0,
+  "n_scores": 10775,
+  "n_sources": 3,
+  "n_tie_broken_cells": 174,
+  "n_unresolved_names": 2,
   "resolution_methods": {
+    "alias": 4,
     "group": 226,
-    "registry": 1085
+    "key": 404,
+    "new": 276,
+    "registry": 1297
   },
   "sources": {
     "epoch": {
       "as_of": "2026-12-09",
       "rows": 7448
+    },
+    "lmarena": {
+      "as_of": "2026-12-08",
+      "rows": 929
+    },
+    "openrouter": {
+      "as_of": "2026-12-09",
+      "rows": 2398
     }
   },
   "uncurated_benchmarks": []

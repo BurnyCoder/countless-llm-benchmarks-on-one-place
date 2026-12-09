@@ -3,6 +3,21 @@
 #   sources: {source_id: {raw name exactly as in that source: canonical model id}}
 #   global:  {raw name in any source: canonical model id}   (source-scoped entries win)
 #   ignore:  {source_id: [raw names deliberately kept out of the matrix, with a comment why]}
-sources: {}
+# Dated names that fit exactly one curated version need no alias (resolve.py step 4).
+# Review log: M4 alias review, 2026-12-09 (reports/reviews/2026-12-09-m4-alias-review.md); each entry cites its evidence.
+sources:
+  lmarena:
+    # Epoch grok-4.20-0309-reasoning (group "Grok 4.20") is this 2026-03-09 reasoning run; LMArena tested it as "Beta".
+    Grok 4.20 Beta (Reasoning, 0309): x-ai/grok-4-20
+    # OpenRouter x-ai/grok-4.20-multi-agent-20260309 ("Grok 4.20 Multi-Agent") has the same date.
+    Grok 4.20 Multi-Agent Beta (0309): x-ai/grok-4-20-multi-agent
+  openrouter:
+    # Epoch has "Qwen 3.8 Max" (qwen3.8-max) and its September update "Qwen3.8 Max (0902)"; the 2026-08-03 slug is
+    # the original release.
+    qwen/qwen3.8-max-20260803: qwen/qwen-3-8-max
+  epoch:
+    # OpenRouter's listing of cohere/command-r-08-2024 gives hugging_face_id CohereLabs/c4ai-command-r-08-2024: the
+    # open weights of the same release (https://huggingface.co/CohereLabs/c4ai-command-r-08-2024).
+    c4ai-command-r-08-2024: cohere/command-r-08-2024
 global: {}
 ignore: {}

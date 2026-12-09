@@ -3,7 +3,7 @@
 // The grid itself is rendered in the browser (src/scripts/matrix.ts) from public/data/matrix.json; clicking a cell
 // lazy-loads public/data/provenance/<benchmark>.json and lists every report behind that cell.
 import Base from '../layouts/Base.astro';
-import { summary, url } from '../lib/data';
+import { sources, summary, url } from '../lib/data';
 
 const TOP_BENCHMARKS = 40; // Default column set: the benchmarks with the most models scored (read by matrix.ts).
 const categories = Object.entries(summary.categories)
@@ -27,6 +27,13 @@ const categories = Object.entries(summary.categories)
         <select id="f-category">
           <option value="">All categories</option>
           {categories.map((c) => <option value={c.slug}>{c.label} ({c.n})</option>)}
+        </select>
+      </label>
+      <label title="Show only cells whose headline score comes from this source (other sources' reports stay in each cell's provenance)">
+        Headline source
+        <select id="f-source">
+          <option value="">All sources</option>
+          {sources.map((s) => <option value={s.id}>{s.name}</option>)}
         </select>
       </label>
       <label>Min. benchmarks per model <input type="number" id="f-min" min="1" value="5" /></label>

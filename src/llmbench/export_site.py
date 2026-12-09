@@ -25,6 +25,7 @@ import pandas as pd
 from llmbench.catalog import CATEGORIES
 from llmbench.fileio import write_json
 from llmbench.merge import Tables
+from llmbench.sources.openrouter import USAGE_CITATION
 
 log = logging.getLogger(__name__)
 
@@ -67,8 +68,12 @@ def _records(df: pd.DataFrame, cols: list[str]) -> list[dict]:
     return [{c: clean(r[c]) for c in cols} for r in df[cols].to_dict("records")]
 
 
-def _source_meta(status: dict[str, dict]) -> list[dict]:
-    """Per-source licence/attribution/status for the /sources page and the Attribution component."""
+def _source_meta(status: dict[str, dict], scores: pd.DataFrame) -> list[dict]:
+    """Per-source licence/attribution/status for the /sources page and the Attribution component.
+
+    `as_of` is the date of the data the site shows (its rows' source_as_of), so a source's citation line names the
+    same date as the row-level ones on the same page; the fetch status date can differ (review M4 #9)."""
+    shown = scores.dropna(subset=["source_as_of"]).groupby("source_id")["source_as_of"].max().astype(str)
     keys = (
         "id",
         "name",
@@ -91,9 +96,43 @@ def _source_meta(status: dict[str, dict]) -> list[dict]:
     out = []
     for _sid, st in sorted(status.items()):
         rec = {k: clean(st.get(k)) for k in keys}
-        rec["attribution"] = (st.get("attribution") or "").replace("{as_of}", st.get("as_of") or "unknown date")
+        rec["as_of"] = shown.get(_sid) or rec["as_of"]
+        rec["attribution"] = (st.get("attribution") or "").replace("{as_of}", rec["as_of"] or "unknown date")
         out.append(rec)
     return out
+
+
+def _attributions(rows: pd.DataFrame) -> list[dict]:
+    """Distinct citation lines of the score rows a page shows (CC BY 4.0 s.3(a): credit as the source asks).
+
+    Row-level, not source-level: an OpenRouter page showing Artificial Analysis indices must credit Artificial
+    Analysis, and an Epoch row copied from a paper names that paper's origin and licence."""
+    cols = ["source_id", "attribution", "license"]
+    d = rows[cols].dropna(subset=["attribution"]).drop_duplicates().sort_values(cols, kind="mergesort")
+    return _records(d, cols)
+
+
+def _usage(u: pd.DataFrame) -> dict | None:
+    """A model's OpenRouter token series, one per API variant, over the whole published window; absent days are
+    null, never 0. The total sums only published days, so it is a lower bound on the window's usage."""
+    if u.empty:
+        return None
+    as_of = str(u["as_of"].iloc[0])
+    days = pd.date_range(u.attrs["start"], u.attrs["end"], freq="D").strftime("%Y-%m-%d")
+    series = []
+    for variant, g in u.groupby("variant", sort=True):
+        by_day = dict(zip(g["date"], g["total_tokens"], strict=True))
+        series.append({"variant": variant, "days": [[d, clean(by_day.get(d))] for d in days]})
+    return {
+        "as_of": as_of,
+        "citation": USAGE_CITATION.replace("{as_of}", as_of),
+        "total_tokens": int(u["total_tokens"].sum()),
+        "start": days[0],
+        "end": days[-1],
+        "n_days": len(days),
+        "days_reported": int(u["date"].nunique()),
+        "series": series,
+    }
 
 
 def matrix_payload(t: Tables) -> dict:
@@ -190,7 +229,8 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
     for b in _records(t.benchmarks, list(t.benchmarks.columns)):
         sub = cells[cells["benchmark_id"] == b["id"]]
         sub = sub.sort_values(["pct_within", "model_id"], ascending=[False, True], kind="mergesort")
-        benchmarks.append(b | {"leaderboard": _records(sub, cell_cols)})
+        shown = t.scores[t.scores["score_id"].isin(sub["score_id"])]
+        benchmarks.append(b | {"leaderboard": _records(sub, cell_cols), "attributions": _attributions(shown)})
 
     models = []
     model_cols = [
@@ -211,18 +251,26 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
         "tie_broken",
         "pct_within",
     ]
+    usage = t.usage.groupby("model_id", sort=False) if not t.usage.empty else None
+    window = (t.usage["date"].min(), t.usage["date"].max()) if usage is not None else None
     for m in _records(t.models, list(t.models.columns)):
         sub = t.cells[t.cells["model_id"] == m["model_id"]].sort_values("benchmark_id", kind="mergesort")
+        u = usage.get_group(m["model_id"]) if usage is not None and m["model_id"] in usage.groups else None
+        if u is not None:
+            u = u.copy()
+            u.attrs = {"start": window[0], "end": window[1]}
         rows = _records(sub, model_cols)
         for r in rows:
             r["benchmark_name"] = clean(bench_meta["name"].get(r["benchmark_id"]))
             r["category"] = clean(bench_meta["category"].get(r["benchmark_id"]))
         org, _, slug = m["model_id"].partition("/")
-        models.append(m | {"org_slug": org, "slug": slug, "cells": rows})
+        shown = t.scores[t.scores["score_id"].isin(sub["score_id"])]
+        extra = {"attributions": _attributions(shown), "usage": _usage(u) if u is not None else None}
+        models.append(m | {"org_slug": org, "slug": slug, "cells": rows} | extra)
 
     write_json(benchmarks, gen_dir / "benchmarks.json", compact=True)
     write_json(models, gen_dir / "models.json", compact=True)
-    write_json(_source_meta(status), gen_dir / "sources.json")
+    write_json(_source_meta(status, t.scores), gen_dir / "sources.json")
     write_json(t.summary | {"category_labels": CATEGORIES, "method": method}, gen_dir / "summary.json")
 
     write_json(matrix_payload(t), public_dir / "matrix.json", compact=True)

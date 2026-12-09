@@ -1,0 +1,40 @@
+{
+ "data": [
+  {
+   "date": "2026-12-06",
+   "model_permaslug": "anthropic/claude-fable-5.2-20261109",
+   "total_tokens": "101361202931"
+  },
+  {
+   "date": "2026-12-06",
+   "model_permaslug": "other",
+   "total_tokens": "1896644855246"
+  },
+  {
+   "date": "2026-12-07",
+   "model_permaslug": "anthropic/claude-fable-5.2-20261109",
+   "total_tokens": "158042808909"
+  },
+  {
+   "date": "2026-12-07",
+   "model_permaslug": "other",
+   "total_tokens": "2368403245542"
+  },
+  {
+   "date": "2026-12-08",
+   "model_permaslug": "anthropic/claude-fable-5.2-20261109",
+   "total_tokens": "251718244248"
+  },
+  {
+   "date": "2026-12-08",
+   "model_permaslug": "other",
+   "total_tokens": "2557790883448"
+  }
+ ],
+ "meta": {
+  "as_of": "2026-12-09T16:33:58.039Z",
+  "version": "v1",
+  "start_date": "2026-11-09",
+  "end_date": "2026-12-08"
+ }
+}

@@ -34,10 +34,11 @@ PARSE = CASES[CASES.kind == "parse"]
 
 @pytest.fixture(scope="module")
 def resolution():
-    """Resolve every golden name at once, as one source ('golden') that has no registry of its own."""
+    """Resolve every golden name at once, each as its own source without a registry: cases are independent name
+    checks, while names listed side by side by one source are tested in test_resolve (dated siblings)."""
     scores = pd.DataFrame(
         {
-            "source_id": "golden",
+            "source_id": [f"golden-{i}" for i in range(len(RESOLVE))],
             "raw_model": RESOLVE.raw.tolist(),
             "raw_model_group": None,
             "raw_org": None,

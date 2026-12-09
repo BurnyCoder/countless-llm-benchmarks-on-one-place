@@ -28,5 +28,70 @@
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
+  },
+  "lmarena": {
+    "as_of": "2026-12-08",
+    "attribution": "LMArena, 'Arena Leaderboard Dataset', https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0), as of {as_of}",
+    "cadence": "daily",
+    "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "default_run_by": "maintainer",
+    "error": null,
+    "forced": null,
+    "homepage": "https://arena.ai/leaderboard",
+    "id": "lmarena",
+    "last_attempt": "2026-12-09",
+    "last_success": "2026-12-09",
+    "license": "CC-BY-4.0",
+    "n_benchmarks": 6,
+    "n_models": 539,
+    "name": "LMArena (arena.ai) leaderboards",
+    "notes": {
+      "skipped": {
+        "agent": "0 non-overall or older rows (categories: later milestone)",
+        "document": "0 non-overall or older rows (categories: later milestone)",
+        "search": "0 non-overall or older rows (categories: later milestone)",
+        "text_style_control": "10893 non-overall or older rows (categories: later milestone)",
+        "vision_style_control": "1006 non-overall or older rows (categories: later milestone)",
+        "webdev": "552 non-overall or older rows (categories: later milestone)"
+      },
+      "unmapped": {}
+    },
+    "redistribute": true,
+    "requires_env": [],
+    "rows": 931,
+    "status": "ok",
+    "terms_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
+    "tier": "A"
+  },
+  "openrouter": {
+    "as_of": "2026-12-09",
+    "attribution": "Source: OpenRouter (openrouter.ai/rankings), as of {as_of}; benchmark data by Artificial Analysis (artificialanalysis.ai), Design Arena (www.designarena.ai) and OpenRouter evals. Licensed under CC BY 4.0.",
+    "cadence": "daily",
+    "data_url": "https://openrouter.ai/api/v1/benchmarks",
+    "default_run_by": "third_party",
+    "error": null,
+    "forced": null,
+    "homepage": "https://openrouter.ai/rankings",
+    "id": "openrouter",
+    "last_attempt": "2026-12-09",
+    "last_success": "2026-12-09",
+    "license": "CC-BY-4.0",
+    "n_benchmarks": 31,
+    "n_models": 359,
+    "name": "OpenRouter Data API (Artificial Analysis, Design Arena, OpenRouter evals)",
+    "notes": {
+      "skipped": {
+        "coding_index, agentic_index": "retired by Artificial Analysis (always null)"
+      },
+      "unmapped": {}
+    },
+    "redistribute": true,
+    "requires_env": [
+      "OPENROUTER_API_KEY"
+    ],
+    "rows": 2470,
+    "status": "ok",
+    "terms_url": "https://openrouter.ai/docs/cookbook/administration/data-api",
+    "tier": "A"
   }
 }

@@ -54,6 +54,7 @@ export async function initMatrix(): Promise<void> {
   const ui = {
     search: document.getElementById('f-search') as HTMLInputElement,
     category: document.getElementById('f-category') as HTMLSelectElement,
+    source: document.getElementById('f-source') as HTMLSelectElement,
     min: document.getElementById('f-min') as HTMLInputElement,
     allBench: document.getElementById('f-all-bench') as HTMLInputElement,
     indep: document.getElementById('f-indep') as HTMLInputElement,
@@ -71,10 +72,16 @@ export async function initMatrix(): Promise<void> {
   const { cells, flags } = M;
   const byModel = new Map<number, number[]>(); // model index -> its cell indices.
   cells.m.forEach((m, k) => (byModel.get(m) ?? byModel.set(m, []).get(m)!).push(k));
+  const benchSources = new Map<number, Set<string>>(); // benchmark index -> sources of its headline cells.
+  cells.b.forEach((j, k) => (benchSources.get(j) ?? benchSources.set(j, new Set()).get(j)!).add(M.sources[cells.s[k]]));
 
   /** Benchmarks shown as columns: category filter, then top-N by coverage unless "all" is ticked. */
   function columnsShown(): number[] {
-    let idx = M.benchmarks.map((_, j) => j).filter((j) => !ui.category.value || M.benchmarks[j][2] === ui.category.value);
+    const src = ui.source.value; // A source filter drops columns it leaves empty.
+    let idx = M.benchmarks
+      .map((_, j) => j)
+      .filter((j) => !ui.category.value || M.benchmarks[j][2] === ui.category.value)
+      .filter((j) => !src || benchSources.get(j)?.has(src));
     if (!ui.allBench.checked && !ui.category.value) {
       idx = [...idx].sort((a, b) => M.benchmarks[b][5] - M.benchmarks[a][5]).slice(0, top);
     }
@@ -89,6 +96,7 @@ export async function initMatrix(): Promise<void> {
       for (const k of byModel.get(i) ?? []) {
         const j = cells.b[k];
         if (!shown.has(j) || (ui.indep.checked && cells.f[k] & flags.not_independent)) continue;
+        if (ui.source.value && M.sources[cells.s[k]] !== ui.source.value) continue;
         row._c[j] = k;
         row[`b${j}`] = ui.pct.checked ? cells.p[k] : cells.v[k];
         row.n += 1;
@@ -215,6 +223,7 @@ export async function initMatrix(): Promise<void> {
     updateStatus();
   }
   ui.category.addEventListener('change', rebuild);
+  ui.source.addEventListener('change', rebuild);
   ui.allBench.addEventListener('change', rebuild);
   ui.indep.addEventListener('change', rebuild);
   ui.pct.addEventListener('change', rebuild);
