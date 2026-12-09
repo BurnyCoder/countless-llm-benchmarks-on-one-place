@@ -195,3 +195,15 @@ def test_conflicting_records_with_one_id_reach_the_gate():
     from llmbench.schema import validate_scores
 
     assert validate_scores(df) == ["1 duplicate score_id values"]
+
+
+def test_status_dates_have_day_precision_so_a_rerun_changes_nothing(registry):
+    # M3: the refresh workflow commits only when files change. Second-precision timestamps would make every
+    # run a commit; staleness is measured in days, so the date is all the status needs.
+    fetch_mod.run_fetch()
+    path = registry / "data" / "status" / "sources.json"
+    first = path.read_bytes()
+    st = status(registry)["dummy"]
+    assert len(st["last_attempt"]) == 10 and len(st["last_success"]) == 10  # YYYY-MM-DD
+    fetch_mod.run_fetch()
+    assert path.read_bytes() == first

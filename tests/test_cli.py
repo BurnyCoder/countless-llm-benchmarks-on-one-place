@@ -22,3 +22,30 @@ def test_info_writes_timestamped_log_and_masks_secrets(tmp_root):
     text = logs[0].read_text(encoding="utf-8")
     assert "OPENROUTER_API_KEY" in text and "set (len" in text
     assert "THISMUSTNOTLEAK" not in text  # The secret value never reaches the log.
+
+
+def test_refresh_runs_fetch_then_build_and_passes_force(monkeypatch, tmp_root):
+    import llmbench.fetch
+    from llmbench import pipeline
+
+    calls = []
+    monkeypatch.setattr(
+        llmbench.fetch, "run_fetch", lambda only, offline, force: calls.append(("fetch", only, force)) or {}
+    )
+    monkeypatch.setattr(pipeline, "cmd_build", lambda args: calls.append(("build", args.force)) or 0)
+    assert main(["refresh", "--only", "epoch", "--force"]) == 0
+    assert calls == [("fetch", {"epoch"}, True), ("build", True)]
+
+
+def test_refresh_fails_when_build_fails(monkeypatch, tmp_root):
+    import llmbench.fetch
+    from llmbench import pipeline
+
+    monkeypatch.setattr(llmbench.fetch, "run_fetch", lambda only, offline, force: {})
+    monkeypatch.setattr(pipeline, "cmd_build", lambda args: 1)  # Global gate failed: nothing to commit or deploy.
+    assert main(["refresh"]) == 1
+
+
+def test_status_prints_markdown(tmp_root, capsys):
+    assert main(["status"]) == 0
+    assert "No source has run yet" in capsys.readouterr().out

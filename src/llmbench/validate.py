@@ -16,7 +16,7 @@ Local explanation:
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pandas as pd
 
@@ -82,6 +82,12 @@ def _matched_row_changes(new: pd.DataFrame, old: pd.DataFrame, gates: GateSettin
     return reasons
 
 
+def _utc(stamp: str) -> datetime:
+    """Parse a status time: "2026-12-09" (midnight UTC, what fetch.py writes) or an ISO timestamp with Z/offset."""
+    parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=UTC)
+
+
 def global_gate_failures(
     n_cells: int, previous: dict | None, status: dict[str, dict], gates: GateSettings, now: datetime
 ) -> list[str]:
@@ -100,7 +106,7 @@ def global_gate_failures(
         for sid, st in status.items()
         if st.get("tier") == "A"
         and st.get("last_success")
-        and now - datetime.fromisoformat(st["last_success"].replace("Z", "+00:00")) <= timedelta(days=gates.stale_days)
+        and now - _utc(st["last_success"]) <= timedelta(days=gates.stale_days)
     ]
     if not fresh:  # Also when the status file is missing or empty: nothing proves the data is fresh.
         reasons.append(f"no tier-A source succeeded in the last {gates.stale_days} days")
