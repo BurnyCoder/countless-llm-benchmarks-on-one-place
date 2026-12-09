@@ -11,7 +11,7 @@ Local explanation:
     `run_fetch(only, offline, force)` is called by `llmbench fetch`. `force` skips only the gates
     that compare with last-good (for a reviewed parser change); schema validation still applies.
     LLMBENCH_DISABLE=a,b skips sources; LLMBENCH_FORCE_FAIL=a simulates a failure (used by tests,
-    and planned for the M3 refresh workflow's `force_fail` input to prove isolation works).
+    and by the refresh workflow's `force_fail` input to prove isolation works).
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ from llmbench.http import Http
 from llmbench.schema import BENCHMARK_COLUMNS, MODEL_COLUMNS, SCORE_COLUMNS, read_scores
 from llmbench.settings import get_settings, load_secrets, paths
 from llmbench.sources import REGISTRY
-from llmbench.sources.base import SourceAdapter, now_iso
+from llmbench.sources.base import SourceAdapter
 from llmbench.validate import source_gate_failures
 
 log = logging.getLogger(__name__)
@@ -65,6 +65,12 @@ def _latest_raw_dir(source_dir: Path) -> Path:
     return dated[-1]
 
 
+def _today() -> str:
+    """UTC date for the status file. Day precision on purpose: staleness is counted in days, and a second run on
+    the same day must leave the file byte-identical so the refresh workflow makes no commit (plan M3)."""
+    return datetime.now(UTC).strftime("%Y-%m-%d")
+
+
 def _redact(text: str) -> str:
     """Drop URL query strings from an error message before it is logged into the committed status file."""
     return _QUERY.sub(r"\1?<redacted>", text)
@@ -85,7 +91,7 @@ def run_source(
     """
     p, s = paths(), get_settings()
     sid = adapter_cls.id
-    status: dict = {"last_attempt": now_iso(), **adapter_cls.metadata()}
+    status: dict = {"last_attempt": _today(), **adapter_cls.metadata()}
     last_good_path = p["sources"] / f"{sid}.csv"
     missing_env = [k for k in adapter_cls.requires_env if not secrets.get(k)]
     if missing_env:

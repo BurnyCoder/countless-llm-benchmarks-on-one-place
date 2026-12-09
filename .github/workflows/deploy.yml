@@ -1,0 +1,68 @@
+# Build the site from the committed data and publish it to GitHub Pages.
+# Triggers: a merge to main (push), a manual run, or the daily refresh (workflow_call with the commit it made;
+# a push made with GITHUB_TOKEN does not trigger other workflows, so refresh.yml calls this one directly).
+# Docs: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+#       https://github.com/actions/upload-pages-artifact and https://github.com/actions/deploy-pages
+# Action versions checked 2026-12-09 against each action's latest GitHub release.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build (the refresh job's own commit); empty means the triggering commit.
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write      # Publish the Pages artifact.
+  id-token: write   # deploy-pages verifies the run with an OIDC token.
+
+concurrency:
+  group: pages      # One deployment at a time; a queued one waits instead of cancelling a running one.
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref || github.sha }}
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: true
+      - name: Install (locked)
+        run: uv sync --locked
+      - name: Build data and site JSON from committed inputs
+        # --force: the publish gate already ran in refresh.yml; here the committed data is published as is.
+        run: uv run llmbench build --force
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - name: Install site dependencies (locked)
+        working-directory: site
+        run: npm ci
+      - name: Build site
+        working-directory: site
+        run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

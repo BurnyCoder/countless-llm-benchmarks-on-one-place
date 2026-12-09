@@ -111,6 +111,32 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_refresh(args: argparse.Namespace) -> int:
+    """Scheduled job: fetch every source, then build. Non-zero exit (global gate) means no commit and no deploy.
+
+    --force applies to both phases: the fetch comparison gates and the build's global gate (refresh.yml's
+    `accept_drop` input, used after a maintainer has reviewed the change). A build with 0 cells still fails.
+    """
+    from llmbench.fetch import run_fetch
+
+    only = {s.strip() for s in args.only.split(",")} if args.only else None
+    run_fetch(only, offline=False, force=args.force)
+    return cmd_build(args)
+
+
+def cmd_status(args: argparse.Namespace) -> int:
+    """Print the run summary (Markdown) to stdout; refresh.yml appends it to the GitHub job summary."""
+    from llmbench.fileio import read_json
+    from llmbench.status import markdown
+
+    p = paths()
+    status_path, summary_path = p["status"] / "sources.json", p["processed"] / "summary.json"
+    status = read_json(status_path) if status_path.is_file() else {}
+    summary = read_json(summary_path) if summary_path.is_file() else None
+    sys.stdout.write(markdown(status, summary))  # Logs go to stderr, so stdout is the Markdown alone.
+    return 0
+
+
 def _force_arg(p: argparse.ArgumentParser) -> None:
     p.add_argument("--force", action="store_true", help="Write outputs even if the global gate fails.")
 
@@ -125,6 +151,15 @@ def _fetch_args(p: argparse.ArgumentParser) -> None:
     )
 
 
+def _refresh_args(p: argparse.ArgumentParser) -> None:
+    p.add_argument("--only", help="Comma-separated source ids to fetch (default: all registered sources).")
+    p.add_argument(
+        "--force",
+        action="store_true",
+        help="Accept a reviewed change: skip fetch comparison gates and the global gate.",
+    )
+
+
 def _no_args(p: argparse.ArgumentParser) -> None:
     """Sub-command without options."""
 
@@ -136,6 +171,8 @@ COMMANDS: dict[str, tuple[Callable[[argparse.Namespace], int], str, Configure]] 
     "fetch": (cmd_fetch, "Download, parse and gate all sources into data/sources/ (keeps last-good).", _fetch_args),
     "catalog-seed": (cmd_catalog_seed, "Append unaliased registry benchmarks to config/benchmarks.yaml.", _no_args),
     "build": (cmd_build, "Resolve, merge and export: data/processed/ plus the site's JSON.", _force_arg),
+    "refresh": (cmd_refresh, "Fetch all sources, then build (the daily scheduled job).", _refresh_args),
+    "status": (cmd_status, "Print a Markdown summary of source status and build counts.", _no_args),
 }
 
 

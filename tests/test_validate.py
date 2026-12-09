@@ -112,3 +112,10 @@ def test_run_by_drift_is_rejected():
     assert any("run_by" in r for r in source_gate_failures(drift, old, GateSettings()))
     few = frame({"b1": 100}, run_by={"b10": "unknown"})
     assert source_gate_failures(few, old, GateSettings()) == []
+
+
+def test_date_only_last_success_counts_as_fresh():
+    fresh = {"epoch": {"tier": "A", "last_success": NOW.strftime("%Y-%m-%d")}}
+    assert global_gate_failures(1000, None, fresh, GateSettings(), NOW) == []
+    stale = {"epoch": {"tier": "A", "last_success": "2026-11-01"}}
+    assert any("tier-A" in r for r in global_gate_failures(1000, None, stale, GateSettings(), NOW))
