@@ -30,6 +30,17 @@ const categories = Object.entries(summary.categories)
         </select>
       </label>
       <label>Min. benchmarks per model <input type="number" id="f-min" min="1" value="5" /></label>
+      <label>
+        Weights
+        <select id="f-open">
+          <option value="">All</option>
+          <option value="open">Open weights</option>
+          <option value="closed">Not open</option>
+        </select>
+      </label>
+      <label title="Models without a known release date are hidden while this is set."
+        >Released from <input type="date" id="f-from" /></label
+      >
       <label><input type="checkbox" id="f-all-bench" /> All benchmarks (default: the {TOP_BENCHMARKS} with most models)</label>
       <label title="Colours and percentiles stay relative to all headline scores of the benchmark."
         ><input type="checkbox" id="f-indep" /> Independent runs only</label

@@ -14,7 +14,7 @@ import type { CellComponent, ColumnComponent, ColumnDefinition } from 'tabulator
 import 'tabulator-tables/dist/css/tabulator_simple.min.css';
 import { fmt, pctClass } from '../lib/format';
 
-type ModelT = [id: string, name: string, org: string | null, released: string | null, open: boolean, n: number];
+type ModelT = [id: string, name: string, org: string | null, released: string | null, open: boolean | null, n: number];
 type BenchT = [id: string, name: string, category: string, unit: string | null, higherIsBetter: boolean, n: number];
 interface MatrixJson {
   models: ModelT[];
@@ -31,6 +31,7 @@ interface Row {
   name: string;
   org: string;
   rel: string;
+  open: boolean | null; // null = the source does not state the model's accessibility.
   n: number;
   _c: Record<number, number>; // benchmark index -> cell index (cells hidden by toggles are absent).
   [field: string]: unknown; // b<j>: number shown in column j (score or percentile), null when empty.
@@ -57,6 +58,8 @@ export async function initMatrix(): Promise<void> {
     allBench: document.getElementById('f-all-bench') as HTMLInputElement,
     indep: document.getElementById('f-indep') as HTMLInputElement,
     pct: document.getElementById('f-pct') as HTMLInputElement,
+    open: document.getElementById('f-open') as HTMLSelectElement,
+    from: document.getElementById('f-from') as HTMLInputElement,
   };
   const top = Number(app.dataset.top); // Default column count, set once in matrix.astro.
   const res = await fetch(app.dataset.matrix!);
@@ -81,8 +84,8 @@ export async function initMatrix(): Promise<void> {
 
   function rowsFor(cols: number[]): Row[] {
     const shown = new Set(cols);
-    return M.models.map(([id, name, org, rel], i) => {
-      const row: Row = { id, name, org: org ?? '', rel: rel ?? '', n: 0, _c: {} };
+    return M.models.map(([id, name, org, rel, open], i) => {
+      const row: Row = { id, name, org: org ?? '', rel: rel ?? '', open, n: 0, _c: {} };
       for (const k of byModel.get(i) ?? []) {
         const j = cells.b[k];
         if (!shown.has(j) || (ui.indep.checked && cells.f[k] & flags.not_independent)) continue;
@@ -177,6 +180,9 @@ export async function initMatrix(): Promise<void> {
   function rowFilter(data: Row): boolean {
     const q = ui.search.value.trim().toLowerCase();
     const min = Math.max(1, Number(ui.min.value) || 1);
+    if (ui.open.value === 'open' && data.open !== true) return false;
+    if (ui.open.value === 'closed' && data.open !== false) return false; // "Not stated" matches neither.
+    if (ui.from.value && !(data.rel && data.rel >= ui.from.value)) return false; // ISO dates compare as strings.
     return data.n >= min && (!q || data.name.toLowerCase().includes(q) || data.org.toLowerCase().includes(q));
   }
 
@@ -214,6 +220,8 @@ export async function initMatrix(): Promise<void> {
   ui.pct.addEventListener('change', rebuild);
   ui.search.addEventListener('input', () => table.setFilter(rowFilter));
   ui.min.addEventListener('input', () => table.setFilter(rowFilter));
+  ui.open.addEventListener('change', () => table.setFilter(rowFilter));
+  ui.from.addEventListener('change', () => table.setFilter(rowFilter));
 
   // Provenance dialog: every report behind the clicked cell, lazy-loaded per benchmark and cached.
   const dialog = document.getElementById('prov') as HTMLDialogElement;
