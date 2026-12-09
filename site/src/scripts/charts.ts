@@ -50,8 +50,9 @@ export function drawFrontier(): void {
   const fillOf = (colour: string) => (p: Point) => (p.ni ? css('--surface-1') : colour);
   const chart = Plot.plot({
     width: Math.max(320, host.clientWidth),
-    height: 340,
+    height: 360,
     marginLeft: 52,
+    marginBottom: 50, // Room below two-line date ticks ("Apr / 2023") for the axis title, which Plot puts at the margin's edge.
     style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
     x: { type: 'utc', label: 'Model release date' },
     y: { label: `${unitLabel} · ${data.hib ? 'higher' : 'lower'} is better${logY ? ' (log scale)' : ''}`, grid: true, type: logY ? 'log' : 'linear',
@@ -92,8 +93,9 @@ export function drawPercentiles(): void {
   const cats = [...new Set(cells.map((c) => c.c))].sort();
   const chart = Plot.plot({
     width: Math.max(320, host.clientWidth),
-    height: 50 + 30 * cats.length,
+    height: 64 + 30 * cats.length,
     marginLeft: 190,
+    marginBottom: 44, // The long axis title sits below the tick labels instead of on them.
     style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
     x: { domain: [0, 100], label: 'Percentile among models scored on the benchmark', grid: true },
     y: { domain: cats, label: null },
@@ -131,8 +133,9 @@ export function drawUsage(): void {
   };
   const chart = Plot.plot({
     width: Math.max(320, host.clientWidth),
-    height: 220,
+    height: 240,
     marginLeft: 52,
+    marginBottom: 50, // As in drawFrontier: two-line date ticks.
     style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
     color,
     x: { type: 'utc', label: 'Day (UTC)' },
