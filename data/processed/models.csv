@@ -1,52 +1,91 @@
 model_id,name,org,org_name,release_date,open_weights,known_names,n_benchmarks,n_independent,sources
-01-ai/yi-1-5-34b,Yi-1.5-34B,01-ai,01.AI,2024-05-13,True,Yi-1.5-34B|Yi-1.5-34B-Chat,2,2,epoch
-01-ai/yi-34b,Yi-34B,01-ai,01.AI,2023-11-02,True,Yi-34B|Yi-34B-Chat,5,3,epoch
+01-ai/yi-1-5-34b,Yi-1.5-34B,01-ai,01.AI,2024-05-13,True,Yi-1.5-34B|Yi-1.5-34B-Chat,3,3,epoch|lmarena
+01-ai/yi-34b,Yi-34B,01-ai,01.AI,2023-11-02,True,Yi-34B|Yi-34B-Chat,6,4,epoch|lmarena
 01-ai/yi-6b,Yi 6B,01-ai,01.AI,2023-11-02,True,Yi-6B|Yi-6B-Chat,7,2,epoch
 01-ai/yi-large,Yi-Large,01-ai,01.AI,2024-05-13,False,Yi-large,1,1,epoch
-01-ai/yi-lightning,Yi-Lightning,01-ai,01.AI,2024-12-02,False,yi-lightning,1,1,epoch
+01-ai/yi-lightning,Yi-Lightning,01-ai,01.AI,2024-12-02,False,yi-lightning,2,2,epoch|lmarena
+ai21/jamba-large-1-7,Jamba 1.7 Large,ai21,ai21,,,ai21/jamba-large-1.7,1,1,openrouter
+ai21/jamba-mini-1-7,Jamba 1.7 Mini,ai21,ai21,,,ai21/jamba-mini-1.7,1,1,openrouter
 allen-institute-for-ai/olmo-2-furious-13b,OLMo 2 Furious 13B,allen-institute-for-ai,Allen Institute for AI,2024-12-31,True,OLMo-2-1124-13B-Instruct,1,1,epoch
 allen-institute-for-ai/tulu-3-tülu-3-70b,Tulu 3 (Tülu 3) 70B,allen-institute-for-ai,Allen Institute for AI,2024-11-21,True,Llama-3.1-Tulu-3-70B-DPO,3,3,epoch
-amazon/amazon-ergo,Amazon Ergo,amazon,Amazon,2026-12-01,True,Ergo,7,7,epoch
+allenai/llama-3-1-tulu-3-70b,Llama 3.1 Tulu 3 70B,allenai,allenai,,,Llama 3.1 Tulu 3 70B,1,1,lmarena
+allenai/llama-3-1-tulu-3-8b,Llama 3.1 Tulu 3 8B,allenai,allenai,,,Llama 3.1 Tulu 3 8B,1,1,lmarena
+allenai/molmo-2-8b,Molmo 2 8B,allenai,allenai,,,Molmo 2 8B|allenai/molmo-2-8b-20260109,3,3,lmarena|openrouter
+allenai/molmo-72b,Molmo 72B,allenai,allenai,,,Molmo 72B (0924),1,1,lmarena
+allenai/molmo-7b-d,Molmo 7B-D,allenai,allenai,,,Molmo 7B-D (0924),1,1,lmarena
+allenai/olmo-2-0325-32b-instruct,OLMo 2 32B,allenai,allenai,,,allenai/olmo-2-0325-32b-instruct,1,1,openrouter
+allenai/olmo-2-32b-instruct,OLMo 2 32B Instruct,allenai,allenai,,,OLMo 2 32B Instruct (0325),1,1,lmarena
+allenai/olmo-3-1-32b-instruct,Olmo 3.1 32B Instruct,allenai,allenai,,,Olmo 3.1 32B Instruct,1,1,lmarena
+allenai/olmo-3-1-32b-think,Olmo 3.1 32B Think,allenai,allenai,,,Olmo 3.1 32B Think|allenai/olmo-3.1-32b-think-20251215,10,10,lmarena|openrouter
+allenai/olmo-3-32b-think,Olmo 3 32B Think,allenai,allenai,,,Olmo 3 32B Think|allenai/olmo-3-32b-think-20251121,2,2,lmarena|openrouter
+allenai/olmo-3-7b-think,Olmo 3 7B Think,allenai,allenai,,,allenai/olmo-3-7b-think-20251121,1,1,openrouter
+allenai/olmo-7b-instruct,OLMo 7B Instruct,allenai,allenai,,,OLMo 7B Instruct|allenai/olmo-7b-instruct,2,2,lmarena|openrouter
+amazon/amazon-ergo,Amazon Ergo,amazon,Amazon,2026-12-01,True,Ergo|amazon/ergo-1.0-20261201,17,17,epoch|lmarena|openrouter
+amazon/amazon-nova-2-lite,Amazon Nova 2 Lite,amazon,amazon,,,Amazon Nova 2 Lite,1,1,lmarena
+amazon/amazon-nova-experimental-chat,amazon-nova-experimental-chat,amazon,amazon,,,amazon-nova-experimental-chat (10-09)|amazon-nova-experimental-chat (10-20)|amazon-nova-experimental-chat (11-10)|amazon-nova-experimental-chat (12-10)|amazon-nova-experimental-chat (26-01-10)|amazon-nova-experimental-chat (26-02-10),1,1,lmarena
 amazon/amazon-nova-lite,Amazon Nova Lite,amazon,Amazon,2024-12-03,False,amazon.nova-lite-v1:0,4,4,epoch
+amazon/amazon-nova-lite-1-0,Amazon Nova Lite 1.0,amazon,amazon,,,Amazon Nova Lite 1.0,2,2,lmarena
 amazon/amazon-nova-micro,Amazon Nova Micro,amazon,Amazon,2024-12-03,False,amazon.nova-micro-v1:0,3,3,epoch
+amazon/amazon-nova-micro-1-0,Amazon Nova Micro 1.0,amazon,amazon,,,Amazon Nova Micro 1.0,1,1,lmarena
 amazon/amazon-nova-pro,Amazon Nova Pro,amazon,Amazon,2024-12-03,False,amazon.nova-pro-v1:0,5,5,epoch
+amazon/amazon-nova-pro-1-0,Amazon Nova Pro 1.0,amazon,amazon,,,Amazon Nova Pro 1.0,2,2,lmarena
+amazon/amazon-web-search-agent,Amazon-Web-Search-Agent,amazon,amazon,,,Amazon-Web-Search-Agent,1,1,lmarena
 amazon/nova-2-0-pro-preview,Nova 2.0 Pro Preview,amazon,Amazon,2025-12-02,False,nova-2.0-pro-preview_low|nova-2.0-pro-preview_medium|nova-2.0-pro-preview_none|nova-2.0-pro-preview_unknown,2,2,epoch
-ant-group/ring-2-6-1t,Ring-2.6-1T,ant-group,Ant Group,2026-05-14,True,Ring-2.6-1T,3,3,epoch
+amazon/nova-lite-1-0,Nova Lite 1.0,amazon,amazon,,False,amazon/nova-lite-v1,1,1,openrouter
+amazon/nova-micro-1-0,Nova Micro 1.0,amazon,amazon,,False,amazon/nova-micro-v1,3,3,openrouter
+amazon/nova-premier-v1,Nova Premier,amazon,amazon,,,amazon/nova-premier-v1,2,2,openrouter
+amazon/nova-pro-1-0,Nova Pro 1.0,amazon,amazon,,False,amazon/nova-pro-v1,2,2,openrouter
+ant-group/ling-flash-2-0,Ling-flash-2.0,ant-group,ant-group,,,Ling-flash-2.0,1,1,lmarena
+ant-group/ring-2-6-1t,Ring-2.6-1T,ant-group,Ant Group,2026-05-14,True,Ring-2.6-1T,5,5,epoch|openrouter
+ant-group/ring-flash-2-0,Ring-flash-2.0,ant-group,ant-group,,,Ring-flash-2.0,1,1,lmarena
 anthropic/claude-1-3,Claude 1.3,anthropic,Anthropic,2023-04-18,False,claude-1.3,2,0,epoch
 anthropic/claude-2,Claude 2,anthropic,Anthropic,2023-07-11,False,claude-2.0,7,5,epoch
 anthropic/claude-2-1,Claude 2.1,anthropic,Anthropic,2023-11-21,False,claude-2.1,5,5,epoch
-anthropic/claude-3-5-haiku,Claude 3.5 Haiku,anthropic,Anthropic,2024-10-22,False,claude-3-5-haiku-20241022,16,16,epoch
-anthropic/claude-3-5-sonnet,Claude 3.5 Sonnet,anthropic,Anthropic,2024-06-20,False,claude-3-5-sonnet-20240620,14,13,epoch
-anthropic/claude-3-5-sonnet-october-2024,Claude 3.5 Sonnet (October 2024),anthropic,Anthropic,2024-10-22,False,claude-3-5-sonnet-20241022,23,23,epoch
-anthropic/claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,Anthropic,2025-02-24,False,claude-3-7-sonnet-20250219|claude-3-7-sonnet-20250219_12K|claude-3-7-sonnet-20250219_15K|claude-3-7-sonnet-20250219_16K|claude-3-7-sonnet-20250219_1K|claude-3-7-sonnet-20250219_2K|claude-3-7-sonnet-20250219_32K|claude-3-7-sonnet-20250219_64K|claude-3-7-sonnet-20250219_8K|claude-3-7-sonnet-20250219_unknown,25,23,epoch
-anthropic/claude-3-haiku,Claude 3 Haiku,anthropic,Anthropic,2024-03-07,False,claude-3-haiku-20240307,11,9,epoch
-anthropic/claude-3-opus,Claude 3 Opus,anthropic,Anthropic,2024-02-29,False,claude-3-opus-20240229,16,14,epoch
-anthropic/claude-3-sonnet,Claude 3 Sonnet,anthropic,Anthropic,2024-02-29,False,claude-3-sonnet-20240229,8,7,epoch
-anthropic/claude-fable-5,Claude Fable 5,anthropic,Anthropic,2026-06-09,False,claude-fable-5|claude-fable-5-fallback_max|claude-fable-5_high|claude-fable-5_low|claude-fable-5_max|claude-fable-5_medium|claude-fable-5_unknown|claude-fable-5_xhigh,37,37,epoch
-anthropic/claude-fable-5-1,Claude Fable 5.1,anthropic,Anthropic,2026-09-01,False,claude-fable-5-1_high|claude-fable-5-1_low|claude-fable-5-1_max|claude-fable-5-1_medium|claude-fable-5-1_unknown|claude-fable-5-1_xhigh,37,37,epoch
-anthropic/claude-fable-5-2,Claude Fable 5.2,anthropic,Anthropic,2026-11-09,False,claude-fable-5-2-fallback_max|claude-fable-5-2_high|claude-fable-5-2_low|claude-fable-5-2_max|claude-fable-5-2_medium|claude-fable-5-2_unknown|claude-fable-5-2_xhigh,34,34,epoch
-anthropic/claude-haiku-4-5,Claude Haiku 4.5,anthropic,Anthropic,2025-10-15,False,claude-haiku-4-5-20251001|claude-haiku-4-5-20251001_16K|claude-haiku-4-5-20251001_1K|claude-haiku-4-5-20251001_32K|claude-haiku-4-5-20251001_59K|claude-haiku-4-5-20251001_8K|claude-haiku-4-5-20251001_low|claude-haiku-4-5-20251001_unknown,23,23,epoch
-anthropic/claude-haiku-5-5,Claude Haiku 5.5,anthropic,Anthropic,2026-10-07,False,claude-haiku-5-5_high|claude-haiku-5-5_low|claude-haiku-5-5_max|claude-haiku-5-5_medium|claude-haiku-5-5_none|claude-haiku-5-5_unknown|claude-haiku-5-5_xhigh,28,28,epoch
+anthropic/claude-3-5-haiku,Claude 3.5 Haiku,anthropic,Anthropic,2024-10-22,False,claude-3-5-haiku-20241022,18,18,epoch|lmarena
+anthropic/claude-3-5-sonnet,Claude 3.5 Sonnet,anthropic,Anthropic,2024-06-20,False,claude-3-5-sonnet-20240620,16,15,epoch|lmarena
+anthropic/claude-3-5-sonnet-october-2024,Claude 3.5 Sonnet (October 2024),anthropic,Anthropic,2024-10-22,False,claude-3-5-sonnet-20241022,25,25,epoch|lmarena
+anthropic/claude-3-7-sonnet,Claude 3.7 Sonnet,anthropic,Anthropic,2025-02-24,False,claude-3-7-sonnet-20250219|claude-3-7-sonnet-20250219_12K|claude-3-7-sonnet-20250219_15K|claude-3-7-sonnet-20250219_16K|claude-3-7-sonnet-20250219_1K|claude-3-7-sonnet-20250219_2K|claude-3-7-sonnet-20250219_32K|claude-3-7-sonnet-20250219_64K|claude-3-7-sonnet-20250219_8K|claude-3-7-sonnet-20250219_unknown,34,32,epoch|lmarena|openrouter
+anthropic/claude-3-haiku,Claude 3 Haiku,anthropic,Anthropic,2024-03-07,False,claude-3-haiku-20240307,13,11,epoch|lmarena
+anthropic/claude-3-opus,Claude 3 Opus,anthropic,Anthropic,2024-02-29,False,claude-3-opus-20240229,18,16,epoch|lmarena
+anthropic/claude-3-sonnet,Claude 3 Sonnet,anthropic,Anthropic,2024-02-29,False,claude-3-sonnet-20240229,10,9,epoch|lmarena
+anthropic/claude-4-opus,Claude Opus 4,anthropic,anthropic,,,anthropic/claude-4-opus-20250522,7,7,openrouter
+anthropic/claude-4-sonnet,Claude Sonnet 4,anthropic,anthropic,,,anthropic/claude-4-sonnet-20250522,7,7,openrouter
+anthropic/claude-fable-5,Claude Fable 5,anthropic,Anthropic,2026-06-09,False,anthropic/claude-5-fable-20260609|claude-fable-5|claude-fable-5-fallback_max|claude-fable-5_high|claude-fable-5_low|claude-fable-5_max|claude-fable-5_medium|claude-fable-5_unknown|claude-fable-5_xhigh,51,51,epoch|lmarena|openrouter
+anthropic/claude-fable-5-1,Claude Fable 5.1,anthropic,Anthropic,2026-09-01,False,anthropic/claude-fable-5.1-20260831|claude-fable-5-1_high|claude-fable-5-1_low|claude-fable-5-1_max|claude-fable-5-1_medium|claude-fable-5-1_unknown|claude-fable-5-1_xhigh,60,60,epoch|lmarena|openrouter
+anthropic/claude-fable-5-2,Claude Fable 5.2,anthropic,Anthropic,2026-11-09,False,anthropic/claude-fable-5.2-20261109|claude-fable-5-2-fallback_max|claude-fable-5-2_high|claude-fable-5-2_low|claude-fable-5-2_max|claude-fable-5-2_medium|claude-fable-5-2_unknown|claude-fable-5-2_xhigh,51,51,epoch|lmarena|openrouter
+anthropic/claude-haiku-4-5,Claude Haiku 4.5,anthropic,Anthropic,2025-10-15,False,anthropic/claude-4.5-haiku-20251001|claude-haiku-4-5-20251001|claude-haiku-4-5-20251001_16K|claude-haiku-4-5-20251001_1K|claude-haiku-4-5-20251001_32K|claude-haiku-4-5-20251001_59K|claude-haiku-4-5-20251001_8K|claude-haiku-4-5-20251001_low|claude-haiku-4-5-20251001_unknown,43,43,epoch|lmarena|openrouter
+anthropic/claude-haiku-5-5,Claude Haiku 5.5,anthropic,Anthropic,2026-10-07,False,anthropic/claude-haiku-5.5-20261007|claude-haiku-5-5_high|claude-haiku-5-5_low|claude-haiku-5-5_max|claude-haiku-5-5_medium|claude-haiku-5-5_none|claude-haiku-5-5_unknown|claude-haiku-5-5_xhigh,48,48,epoch|lmarena|openrouter
 anthropic/claude-instant,Claude Instant,anthropic,Anthropic,2023-08-09,False,claude-instant-1.1|claude-instant-1.2,6,3,epoch
 anthropic/claude-mythos-preview,Claude Mythos Preview,anthropic,Anthropic,2026-04-07,False,claude-mythos-preview|claude-mythos-preview-early,2,2,epoch
-anthropic/claude-opus-4,Claude Opus 4,anthropic,Anthropic,2025-05-22,False,claude-opus-4-20250514|claude-opus-4-20250514_12K|claude-opus-4-20250514_16K|claude-opus-4-20250514_1K|claude-opus-4-20250514_27K|claude-opus-4-20250514_2K|claude-opus-4-20250514_32K|claude-opus-4-20250514_8K|claude-opus-4-20250514_unknown,26,25,epoch
-anthropic/claude-opus-4-1,Claude Opus 4.1,anthropic,Anthropic,2025-08-05,False,claude-opus-4-1-20250805|claude-opus-4-1-20250805_16K|claude-opus-4-1-20250805_24K|claude-opus-4-1-20250805_27K|claude-opus-4-1-20250805_32K|claude-opus-4-1-20250805_unknown,26,25,epoch
-anthropic/claude-opus-4-5,Claude Opus 4.5,anthropic,Anthropic,2025-11-24,False,claude-opus-4-5-20251101|claude-opus-4-5-20251101_128K|claude-opus-4-5-20251101_16K|claude-opus-4-5-20251101_32K|claude-opus-4-5-20251101_48K|claude-opus-4-5-20251101_59K|claude-opus-4-5-20251101_64K|claude-opus-4-5-20251101_8K|claude-opus-4-5-20251101_high|claude-opus-4-5-20251101_low|claude-opus-4-5-20251101_unknown,39,37,epoch
-anthropic/claude-opus-4-6,Claude Opus 4.6,anthropic,Anthropic,2026-02-05,False,claude-opus-4-6|claude-opus-4-6_120K|claude-opus-4-6_32K|claude-opus-4-6_64K|claude-opus-4-6_high|claude-opus-4-6_low|claude-opus-4-6_max|claude-opus-4-6_medium|claude-opus-4-6_unknown,38,37,epoch
-anthropic/claude-opus-4-7,Claude Opus 4.7,anthropic,Anthropic,2026-04-16,False,claude-opus-4-7|claude-opus-4-7_high|claude-opus-4-7_low|claude-opus-4-7_max|claude-opus-4-7_medium|claude-opus-4-7_unknown|claude-opus-4-7_xhigh,36,36,epoch
-anthropic/claude-opus-4-8,Claude Opus 4.8,anthropic,Anthropic,2026-05-28,False,claude-opus-4-8_24K|claude-opus-4-8_high|claude-opus-4-8_low|claude-opus-4-8_max|claude-opus-4-8_medium|claude-opus-4-8_none|claude-opus-4-8_unknown|claude-opus-4-8_xhigh,38,38,epoch
-anthropic/claude-opus-5,Claude Opus 5,anthropic,Anthropic,2026-07-24,False,claude-opus-5|claude-opus-5_high|claude-opus-5_low|claude-opus-5_max|claude-opus-5_medium|claude-opus-5_unknown|claude-opus-5_xhigh,34,34,epoch
-anthropic/claude-opus-5-5,Claude Opus 5.5,anthropic,Anthropic,2026-09-22,False,claude-opus-5-5-fallback_max|claude-opus-5-5_high|claude-opus-5-5_low|claude-opus-5-5_max|claude-opus-5-5_medium|claude-opus-5-5_unknown|claude-opus-5-5_xhigh,36,36,epoch
-anthropic/claude-sonnet-4,Claude Sonnet 4,anthropic,Anthropic,2025-05-22,False,claude-sonnet-4-20250514|claude-sonnet-4-20250514_12K|claude-sonnet-4-20250514_16K|claude-sonnet-4-20250514_1K|claude-sonnet-4-20250514_2K|claude-sonnet-4-20250514_32K|claude-sonnet-4-20250514_59K|claude-sonnet-4-20250514_64K|claude-sonnet-4-20250514_8K|claude-sonnet-4-20250514_unknown|claude-strudel-v8-p|claude-strudel-v8-p_max,29,28,epoch
-anthropic/claude-sonnet-4-5,Claude Sonnet 4.5,anthropic,Anthropic,2025-09-29,False,claude-sonnet-4-5-20250929|claude-sonnet-4-5-20250929_12K|claude-sonnet-4-5-20250929_16K|claude-sonnet-4-5-20250929_1K|claude-sonnet-4-5-20250929_27K|claude-sonnet-4-5-20250929_2K|claude-sonnet-4-5-20250929_32K|claude-sonnet-4-5-20250929_48K|claude-sonnet-4-5-20250929_59K|claude-sonnet-4-5-20250929_8K|claude-sonnet-4-5-20250929_low|claude-sonnet-4-5-20250929_unknown,38,37,epoch
-anthropic/claude-sonnet-4-6,Claude Sonnet 4.6,anthropic,Anthropic,2026-02-17,False,claude-sonnet-4-6|claude-sonnet-4-6_16K|claude-sonnet-4-6_32K|claude-sonnet-4-6_60K|claude-sonnet-4-6_high|claude-sonnet-4-6_low|claude-sonnet-4-6_max|claude-sonnet-4-6_medium|claude-sonnet-4-6_unknown,31,31,epoch
-anthropic/claude-sonnet-5,Claude Sonnet 5,anthropic,Anthropic,2026-06-30,False,claude-sonnet-5|claude-sonnet-5_16K|claude-sonnet-5_high|claude-sonnet-5_low|claude-sonnet-5_max|claude-sonnet-5_medium|claude-sonnet-5_unknown|claude-sonnet-5_xhigh,27,27,epoch
-anthropic/claude-sonnet-5-5,Claude Sonnet 5.5,anthropic,Anthropic,2026-09-28,False,claude-sonnet-5-5_high|claude-sonnet-5-5_low|claude-sonnet-5-5_max|claude-sonnet-5-5_medium|claude-sonnet-5-5_unknown|claude-sonnet-5-5_xhigh,33,33,epoch
-arcee-ai/trinity-large-thinking,Trinity Large Thinking,arcee-ai,Arcee AI,2026-04-01,True,trinity-large-thinking,4,4,epoch
+anthropic/claude-opus-4,Claude Opus 4,anthropic,Anthropic,2025-05-22,False,claude-opus-4-20250514|claude-opus-4-20250514_12K|claude-opus-4-20250514_16K|claude-opus-4-20250514_1K|claude-opus-4-20250514_27K|claude-opus-4-20250514_2K|claude-opus-4-20250514_32K|claude-opus-4-20250514_8K|claude-opus-4-20250514_unknown,29,28,epoch|lmarena
+anthropic/claude-opus-4-1,Claude Opus 4.1,anthropic,Anthropic,2025-08-05,False,anthropic/claude-4.1-opus-20250805|claude-opus-4-1-20250805|claude-opus-4-1-20250805_16K|claude-opus-4-1-20250805_24K|claude-opus-4-1-20250805_27K|claude-opus-4-1-20250805_32K|claude-opus-4-1-20250805_unknown,36,35,epoch|lmarena|openrouter
+anthropic/claude-opus-4-5,Claude Opus 4.5,anthropic,Anthropic,2025-11-24,False,anthropic/claude-4.5-opus-20251124|claude-opus-4-5-20251101|claude-opus-4-5-20251101_128K|claude-opus-4-5-20251101_16K|claude-opus-4-5-20251101_32K|claude-opus-4-5-20251101_48K|claude-opus-4-5-20251101_59K|claude-opus-4-5-20251101_64K|claude-opus-4-5-20251101_8K|claude-opus-4-5-20251101_high|claude-opus-4-5-20251101_low|claude-opus-4-5-20251101_unknown,53,51,epoch|lmarena|openrouter
+anthropic/claude-opus-4-6,Claude Opus 4.6,anthropic,Anthropic,2026-02-05,False,anthropic/claude-4.6-opus-20260205|claude-opus-4-6|claude-opus-4-6_120K|claude-opus-4-6_32K|claude-opus-4-6_64K|claude-opus-4-6_high|claude-opus-4-6_low|claude-opus-4-6_max|claude-opus-4-6_medium|claude-opus-4-6_unknown,52,51,epoch|lmarena|openrouter
+anthropic/claude-opus-4-7,Claude Opus 4.7,anthropic,Anthropic,2026-04-16,False,anthropic/claude-4.7-opus-20260416|claude-opus-4-7|claude-opus-4-7_high|claude-opus-4-7_low|claude-opus-4-7_max|claude-opus-4-7_medium|claude-opus-4-7_unknown|claude-opus-4-7_xhigh,41,41,epoch|lmarena|openrouter
+anthropic/claude-opus-4-8,Claude Opus 4.8,anthropic,Anthropic,2026-05-28,False,anthropic/claude-4.8-opus-20260528|claude-opus-4-8_24K|claude-opus-4-8_high|claude-opus-4-8_low|claude-opus-4-8_max|claude-opus-4-8_medium|claude-opus-4-8_none|claude-opus-4-8_unknown|claude-opus-4-8_xhigh,51,51,epoch|lmarena|openrouter
+anthropic/claude-opus-5,Claude Opus 5,anthropic,Anthropic,2026-07-24,False,anthropic/claude-opus-5-20260723|claude-opus-5|claude-opus-5_high|claude-opus-5_low|claude-opus-5_max|claude-opus-5_medium|claude-opus-5_unknown|claude-opus-5_xhigh,59,59,epoch|lmarena|openrouter
+anthropic/claude-opus-5-5,Claude Opus 5.5,anthropic,Anthropic,2026-09-22,False,anthropic/claude-opus-5.5-20260921|claude-opus-5-5-fallback_max|claude-opus-5-5_high|claude-opus-5-5_low|claude-opus-5-5_max|claude-opus-5-5_medium|claude-opus-5-5_unknown|claude-opus-5-5_xhigh,57,57,epoch|lmarena|openrouter
+anthropic/claude-sonnet-4,Claude Sonnet 4,anthropic,Anthropic,2025-05-22,False,claude-sonnet-4-20250514|claude-sonnet-4-20250514_12K|claude-sonnet-4-20250514_16K|claude-sonnet-4-20250514_1K|claude-sonnet-4-20250514_2K|claude-sonnet-4-20250514_32K|claude-sonnet-4-20250514_59K|claude-sonnet-4-20250514_64K|claude-sonnet-4-20250514_8K|claude-sonnet-4-20250514_unknown|claude-strudel-v8-p|claude-strudel-v8-p_max,31,30,epoch|lmarena
+anthropic/claude-sonnet-4-5,Claude Sonnet 4.5,anthropic,Anthropic,2025-09-29,False,anthropic/claude-4.5-sonnet-20250929|claude-sonnet-4-5-20250929|claude-sonnet-4-5-20250929_12K|claude-sonnet-4-5-20250929_16K|claude-sonnet-4-5-20250929_1K|claude-sonnet-4-5-20250929_27K|claude-sonnet-4-5-20250929_2K|claude-sonnet-4-5-20250929_32K|claude-sonnet-4-5-20250929_48K|claude-sonnet-4-5-20250929_59K|claude-sonnet-4-5-20250929_8K|claude-sonnet-4-5-20250929_low|claude-sonnet-4-5-20250929_unknown,52,51,epoch|lmarena|openrouter
+anthropic/claude-sonnet-4-6,Claude Sonnet 4.6,anthropic,Anthropic,2026-02-17,False,anthropic/claude-4.6-sonnet-20260217|claude-sonnet-4-6|claude-sonnet-4-6_16K|claude-sonnet-4-6_32K|claude-sonnet-4-6_60K|claude-sonnet-4-6_high|claude-sonnet-4-6_low|claude-sonnet-4-6_max|claude-sonnet-4-6_medium|claude-sonnet-4-6_unknown,45,45,epoch|lmarena|openrouter
+anthropic/claude-sonnet-5,Claude Sonnet 5,anthropic,Anthropic,2026-06-30,False,anthropic/claude-sonnet-5-20260630|claude-sonnet-5|claude-sonnet-5_16K|claude-sonnet-5_high|claude-sonnet-5_low|claude-sonnet-5_max|claude-sonnet-5_medium|claude-sonnet-5_unknown|claude-sonnet-5_xhigh,41,41,epoch|lmarena|openrouter
+anthropic/claude-sonnet-5-5,Claude Sonnet 5.5,anthropic,Anthropic,2026-09-28,False,anthropic/claude-sonnet-5.5-20260928|claude-sonnet-5-5_high|claude-sonnet-5-5_low|claude-sonnet-5-5_max|claude-sonnet-5-5_medium|claude-sonnet-5-5_unknown|claude-sonnet-5-5_xhigh,52,52,epoch|lmarena|openrouter
+arcee-ai/trinity-large-thinking,Trinity Large Thinking,arcee-ai,Arcee AI,2026-04-01,True,trinity-large-thinking,14,14,epoch|lmarena|openrouter
 baichuan/baichuan-1-13b,Baichuan 1-13B,baichuan,Baichuan,2023-07-11,True,Baichuan-13B-Base,3,0,epoch
 baichuan/baichuan-2-7b,Baichuan 2-7B,baichuan,Baichuan,2023-09-20,True,Baichuan-2-7B-Base,8,1,epoch
 baichuan/baichuan1-7b,Baichuan1-7B,baichuan,Baichuan,2023-06-01,True,Baichuan-7B,4,0,epoch
 baichuan/baichuan2-13b,Baichuan2-13B,baichuan,Baichuan,2023-09-06,True,Baichuan-2-13B-Base,9,1,epoch
+baidu/ernie-4-5-300b-a47b,ERNIE 4.5 300B A47B,baidu,baidu,,,baidu/ernie-4.5-300b-a47b,1,1,openrouter
+baidu/ernie-5-0,ERNIE 5.0,baidu,baidu,,,ERNIE 5.0 (0110),1,1,lmarena
+baidu/ernie-5-0-preview,ERNIE-5.0-Preview,baidu,baidu,,,ERNIE-5.0-Preview (1022)|ERNIE-5.0-Preview (1203)|ERNIE-5.0-Preview (1220),2,2,lmarena
+baidu/ernie-5-1,ERNIE 5.1,baidu,baidu,,,ERNIE 5.1,2,2,lmarena
+baidu/ernie-5-5-flash-preview,ERNIE-5.5-Flash-Preview,baidu,baidu,,True,baidu/ernie-5.5-flash-preview-20261110,9,9,lmarena|openrouter
+baseten/elephant-1,Elephant 9B,baseten,baseten,,,baseten/elephant-1-20261021,1,1,openrouter
+baseten/mammoth-1,Mammoth 27B,baseten,baseten,,,baseten/mammoth-1-20261021,1,1,openrouter
+black-forest-labs/flux-2-flex,FLUX.2 [flex],black-forest-labs,black-forest-labs,,,black-forest-labs/flux.2-flex,0,0,
+black-forest-labs/flux-2-klein-4b,FLUX.2 Klein 4B Distilled,black-forest-labs,black-forest-labs,,,black-forest-labs/flux.2-klein-4b,0,0,
+black-forest-labs/flux-2-pro,FLUX.2 Pro Edit,black-forest-labs,black-forest-labs,,,black-forest-labs/flux.2-pro,0,0,
+bytedance/dola-seed-2-0-pro,Dola Seed 2.0 Pro,bytedance,bytedance,,,Dola Seed 2.0 Pro,2,2,lmarena
 bytedance/doubao-seed-1-6,Doubao-Seed-1.6,bytedance,ByteDance,2025-06-11,False,seed-1.6|seed-1.6_none|seed-1.6_unknown,4,4,epoch
 bytedance/doubao-seed-1-8,Doubao Seed 1.8,bytedance,ByteDance,2025-12-18,False,seed-1.8_high|seed-1.8_low|seed-1.8_medium|seed-1.8_minimal|seed-1.8_unknown,5,5,epoch
 bytedance/doubao-seed-2-0-lite-apr-2026,Doubao Seed 2.0 Lite (Apr 2026),bytedance,ByteDance,2026-04-28,False,doubao-seed-2.0-lite-260428_high|doubao-seed-2.0-lite-260428_low|doubao-seed-2.0-lite-260428_medium|doubao-seed-2.0-lite-260428_none|doubao-seed-2.0-lite-260428_unknown,4,4,epoch
@@ -54,391 +93,630 @@ bytedance/doubao-seed-2-0-pro,Doubao-Seed-2.0 Pro,bytedance,ByteDance,2026-02-14
 bytedance/doubao-seed-2-1-pro,Doubao Seed 2.1 Pro,bytedance,ByteDance,2026-06-23,False,doubao-seed-2.1-pro-260628_high|doubao-seed-2.1-pro-260628_low|doubao-seed-2.1-pro-260628_medium|doubao-seed-2.1-pro-260628_none|doubao-seed-2.1-pro-260628_unknown,4,4,epoch
 bytedance/doubao-seed-2-1-turbo,Doubao Seed 2.1 Turbo,bytedance,ByteDance,2026-06-23,False,doubao-seed-2.1-turbo-260628_high|doubao-seed-2.1-turbo-260628_low|doubao-seed-2.1-turbo-260628_medium|doubao-seed-2.1-turbo-260628_none|doubao-seed-2.1-turbo-260628_unknown,4,4,epoch
 bytedance/doubao-seed-evolving-nov-2026,Doubao Seed Evolving (Nov 2026),bytedance,ByteDance,2026-11-02,False,doubao-seed-evolving_high|doubao-seed-evolving_low|doubao-seed-evolving_medium|doubao-seed-evolving_none|doubao-seed-evolving_unknown,4,4,epoch
-bytedance/video-salmonn-2,video-SALMONN 2+,bytedance,ByteDance,2025-06-18,,video-SALMONN-2plus,1,1,epoch
+bytedance/seed2-1-pro-preview,Seed2.1 Pro Preview,bytedance,bytedance,,,Seed2.1 Pro Preview,1,1,lmarena
+bytedance/video-salmonn-2-plus,video-SALMONN 2+,bytedance,ByteDance,2025-06-18,,video-SALMONN-2plus,1,1,epoch
 cerebras-systems/cerebras-gpt-13b,Cerebras-GPT-13B,cerebras-systems,Cerebras Systems,2023-03-20,True,Cerebras-GPT-13B,8,1,epoch
+cloudflare/clef,Clef,cloudflare,cloudflare,,,cloudflare/clef,1,1,openrouter
+cloudflare/clef-omni,Clef-Omni,cloudflare,cloudflare,,,cloudflare/clef-omni-20261009,1,1,openrouter
 cognition/swe-1-6,SWE-1.6,cognition,Cognition,2026-04-07,False,swe-1.6,1,1,epoch
 cognition/swe-1-7,SWE-1.7,cognition,Cognition,2026-07-08,,swe-1.7,1,1,epoch
 cognition/swe-2,SWE-2,cognition,Cognition,2026-09-10,False,swe-2_max,1,1,epoch
+cohere/aya-expanse-32b,Aya Expanse 32B,cohere,cohere,,,Aya Expanse 32B,1,1,lmarena
+cohere/aya-expanse-8b,Aya Expanse 8B,cohere,cohere,,,Aya Expanse 8B,1,1,lmarena
+cohere/aya-vision-32b,Aya Vision 32B,cohere,cohere,,,Aya Vision 32B,1,1,lmarena
 cohere/cohere-command-a,Cohere Command A,cohere,Cohere,2025-03-13,True,c4ai-command-a-03-2025,4,4,epoch
-cohere/command-a,Command A+,cohere,Cohere,2026-05-20,True,command-a-plus-05-2026,2,2,epoch
-cohere/command-r,Command R+,cohere,Cohere,2024-08-30,True,c4ai-command-r-plus-08-2024,5,5,epoch
+cohere/command-a,Command A,cohere,cohere,,True,cohere/command-a-03-2025,2,2,lmarena|openrouter
+cohere/command-a-plus,Command A+,cohere,Cohere,2026-05-20,True,cohere/command-a-plus-05-2026|command-a-plus-05-2026,10,10,epoch|openrouter
+cohere/command-r,Command R (08-2024),cohere,cohere,,True,cohere/command-r-08-2024,1,1,lmarena
+cohere/command-r-plus,Command R+,cohere,Cohere,2024-08-30,True,c4ai-command-r-plus-08-2024|cohere/command-r-plus-08-2024,6,6,epoch|lmarena
+cohere/north-mini-code,North Mini Code,cohere,cohere,,,cohere/north-mini-code-20260617,8,8,openrouter
 cursor/composer-2-5,Composer 2.5,cursor,Cursor,2026-05-18,False,Composer 2.5,1,1,epoch
 databricks/dbrx,DBRX,databricks,Databricks,2024-03-27,True,dbrx-base|dbrx-instruct,2,2,epoch
-databricks/dolly-2-0-12b,Dolly 2.0-12b,databricks,Databricks,2023-04-11,True,dolly-v2-12b,8,1,epoch
+databricks/dolly-2-0-12b,Dolly 2.0-12b,databricks,Databricks,2023-04-11,True,dolly-v2-12b,9,2,epoch|lmarena
 deep-cogito/cogito-v2-1,Cogito v2.1,deep-cogito,Deep Cogito,2025-11-19,True,cogito-671b-v2.1,2,2,epoch
+deepcogito/cogito-v2-1-671b,Cogito v2.1,deepcogito,deepcogito,,,deepcogito/cogito-v2.1-671b-20251118,1,1,openrouter
 deepseek/deepseek-coder-1-3b,DeepSeek Coder 1.3B,deepseek,DeepSeek,2023-11-02,True,deepseek-coder-1.3b-base|deepseek-coder-1.3b-instruct,4,0,epoch
 deepseek/deepseek-coder-33b,DeepSeek Coder 33B,deepseek,DeepSeek,2023-11-02,True,deepseek-coder-33b-base|deepseek-coder-33b-instruct,5,1,epoch
 deepseek/deepseek-coder-6-7b,DeepSeek Coder 6.7B,deepseek,DeepSeek,2023-11-02,True,deepseek-coder-6.7b-base|deepseek-coder-6.7b-instruct|deepseek-coder-7b-base-v1.5,5,1,epoch
+deepseek/deepseek-coder-v2,DeepSeek-Coder-V2,deepseek,deepseek,,,DeepSeek-Coder-V2,1,1,lmarena
 deepseek/deepseek-coder-v2-236b,DeepSeek-Coder-V2 236B,deepseek,DeepSeek,2024-06-17,True,DeepSeek-Coder-V2-Base|DeepSeek-Coder-V2-Instruct,3,0,epoch
-deepseek/deepseek-llm-67b,DeepSeek LLM 67B,deepseek,DeepSeek,2023-11-29,True,deepseek-llm-67b-base|deepseek-llm-67b-chat,3,3,epoch
-deepseek/deepseek-r1,DeepSeek-R1,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1,17,17,epoch
-deepseek/deepseek-r1-distill-llama-70b,DeepSeek-R1-Distill-Llama-70B,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1-Distill-Llama-70B,4,4,epoch
+deepseek/deepseek-llm-67b,DeepSeek LLM 67B,deepseek,DeepSeek,2023-11-29,True,deepseek-llm-67b-base|deepseek-llm-67b-chat,4,4,epoch|lmarena
+deepseek/deepseek-r1,DeepSeek-R1,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1,18,18,epoch|lmarena
+deepseek/deepseek-r1-distill-llama-70b,DeepSeek-R1-Distill-Llama-70B,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1-Distill-Llama-70B,5,5,epoch|openrouter
 deepseek/deepseek-r1-distill-qwen-1-5b,DeepSeek-R1-Distill-Qwen-1.5B,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1-Distill-Qwen-1.5B,2,2,epoch
 deepseek/deepseek-r1-distill-qwen-14b,DeepSeek-R1-Distill-Qwen-14B,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1-Distill-Qwen-14B,3,3,epoch
 deepseek/deepseek-r1-distill-qwen-32b,DeepSeek-R1-Distill-Qwen-32B,deepseek,DeepSeek,2025-01-20,True,DeepSeek-R1-Distill-Qwen-32B,4,4,epoch
-deepseek/deepseek-r1-may-2025,DeepSeek-R1 (May 2025),deepseek,DeepSeek,2025-05-28,True,DeepSeek-R1-0528|chutes/DeepSeek-R1-0528,14,14,epoch
-deepseek/deepseek-v2-5-sep-2024,DeepSeek-V2.5 (Sep 2024),deepseek,DeepSeek,2024-09-06,True,DeepSeek-V2.5,1,1,epoch
+deepseek/deepseek-r1-may-2025,DeepSeek-R1 (May 2025),deepseek,DeepSeek,2025-05-28,True,DeepSeek-R1-0528|chutes/DeepSeek-R1-0528|deepseek/deepseek-r1-0528,25,25,epoch|lmarena|openrouter
+deepseek/deepseek-v2-5-dec-2024,DeepSeek-V2.5 (Dec 2024),deepseek,DeepSeek,2024-12-10,True,DeepSeek-V2.5-1210,1,1,lmarena
+deepseek/deepseek-v2-5-sep-2024,DeepSeek-V2.5 (Sep 2024),deepseek,DeepSeek,2024-09-06,True,DeepSeek-V2.5,2,2,epoch|lmarena
 deepseek/deepseek-v2-moe-236b-may-2024,"DeepSeek-V2 (MoE-236B, May 2024)",deepseek,DeepSeek,2024-05-07,True,DeepSeek-V2,8,1,epoch
-deepseek/deepseek-v3,DeepSeek-V3,deepseek,DeepSeek,2024-12-26,True,DeepSeek-V3|DeepSeek-V3-Base,18,12,epoch
-deepseek/deepseek-v3-1,DeepSeek-V3.1,deepseek,DeepSeek,2025-08-21,True,DeepSeek-V3.1|DeepSeek-V3.1_thinking,6,6,epoch
-deepseek/deepseek-v3-1-terminus,DeepSeek-V3.1-Terminus,deepseek,DeepSeek,2025-09-22,True,DeepSeek-V3.1-Terminus,5,5,epoch
-deepseek/deepseek-v3-2,DeepSeek-V3.2,deepseek,DeepSeek,2025-12-01,True,deepseek-chat|deepseek-reasoner|deepseek/deepseek-v3.2|fireworks/deepseek-v3p2,16,16,epoch
-deepseek/deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,DeepSeek,2025-09-29,True,DeepSeek-V3.2-Exp|DeepSeek-V3.2-Exp_high|DeepSeek-V3.2-Exp_thinking|DeepSeek-V3.2-Exp_unknown,13,13,epoch
-deepseek/deepseek-v3-2-speciale,DeepSeek-V3.2-Speciale,deepseek,DeepSeek,2025-12-01,True,DeepSeek-V3.2-Speciale,2,2,epoch
-deepseek/deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,DeepSeek,2025-03-24,True,DeepSeek-V3-0324|chutes/DeepSeek-V3-0324,15,15,epoch
-deepseek/deepseek-v4-1-flash,DeepSeek V4.1 Flash,deepseek,DeepSeek,2026-09-09,True,deepseek-v4.1-flash_high|deepseek-v4.1-flash_low|deepseek-v4.1-flash_max|deepseek-v4.1-flash_none|deepseek-v4.1-flash_unknown,25,25,epoch
-deepseek/deepseek-v4-1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,2026-10-17,True,deepseek-v4.1-flash-1017_high|deepseek-v4.1-flash-1017_low|deepseek-v4.1-flash-1017_max|deepseek-v4.1-flash-1017_medium|deepseek-v4.1-flash-1017_none|deepseek-v4.1-flash-1017_unknown,15,15,epoch
-deepseek/deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-flash_high|deepseek-v4-flash_max|deepseek-v4-flash_none|deepseek-v4-flash_unknown,9,9,epoch
-deepseek/deepseek-v4-flash-0731,DeepSeek V4 Flash 0731,deepseek,DeepSeek,2026-07-31,True,deepseek-v4-flash-0731_high|deepseek-v4-flash-0731_low|deepseek-v4-flash-0731_max|deepseek-v4-flash-0731_none|deepseek-v4-flash-0731_unknown,20,20,epoch
-deepseek/deepseek-v4-pro,DeepSeek-V4-Pro,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-pro_high|deepseek-v4-pro_max|deepseek-v4-pro_none|deepseek-v4-pro_unknown,21,21,epoch
-deepseek/deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,deepseek,DeepSeek,2026-08-13,True,deepseek-v4-pro-0813_high|deepseek-v4-pro-0813_low|deepseek-v4-pro-0813_max|deepseek-v4-pro-0813_none|deepseek-v4-pro-0813_unknown,21,21,epoch
+deepseek/deepseek-v3,DeepSeek-V3,deepseek,DeepSeek,2024-12-26,True,DeepSeek-V3|DeepSeek-V3-Base|deepseek/deepseek-chat-v3,27,21,epoch|lmarena|openrouter
+deepseek/deepseek-v3-1,DeepSeek-V3.1,deepseek,DeepSeek,2025-08-21,True,DeepSeek-V3.1|DeepSeek-V3.1_thinking|deepseek/deepseek-chat-v3.1,16,16,epoch|lmarena|openrouter
+deepseek/deepseek-v3-1-terminus,DeepSeek-V3.1-Terminus,deepseek,DeepSeek,2025-09-22,True,DeepSeek-V3.1-Terminus|deepseek/deepseek-v3.1-terminus,15,15,epoch|lmarena|openrouter
+deepseek/deepseek-v3-2,DeepSeek-V3.2,deepseek,DeepSeek,2025-12-01,True,deepseek-chat|deepseek-reasoner|deepseek/deepseek-v3.2|deepseek/deepseek-v3.2-20251201|fireworks/deepseek-v3p2,27,27,epoch|lmarena|openrouter
+deepseek/deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,DeepSeek,2025-09-29,True,DeepSeek-V3.2-Exp|DeepSeek-V3.2-Exp_high|DeepSeek-V3.2-Exp_thinking|DeepSeek-V3.2-Exp_unknown|deepseek/deepseek-v3.2-exp,23,23,epoch|lmarena|openrouter
+deepseek/deepseek-v3-2-speciale,DeepSeek-V3.2-Speciale,deepseek,DeepSeek,2025-12-01,True,DeepSeek-V3.2-Speciale,3,3,epoch|openrouter
+deepseek/deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,DeepSeek,2025-03-24,True,DeepSeek-V3-0324|chutes/DeepSeek-V3-0324|deepseek/deepseek-chat-v3-0324,16,16,epoch|lmarena|openrouter
+deepseek/deepseek-v4-1-flash,DeepSeek V4.1 Flash,deepseek,DeepSeek,2026-09-09,True,deepseek-v4.1-flash_high|deepseek-v4.1-flash_low|deepseek-v4.1-flash_max|deepseek-v4.1-flash_none|deepseek-v4.1-flash_unknown|deepseek/deepseek-v4.1-flash-20260910,30,30,epoch|lmarena|openrouter
+deepseek/deepseek-v4-1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,2026-10-17,True,deepseek-v4.1-flash-1017_high|deepseek-v4.1-flash-1017_low|deepseek-v4.1-flash-1017_max|deepseek-v4.1-flash-1017_medium|deepseek-v4.1-flash-1017_none|deepseek-v4.1-flash-1017_unknown|deepseek/deepseek-v4.1-flash-20261017,35,35,epoch|lmarena|openrouter
+deepseek/deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-flash_high|deepseek-v4-flash_max|deepseek-v4-flash_none|deepseek-v4-flash_unknown,10,10,epoch|lmarena
+deepseek/deepseek-v4-flash-0423,DeepSeek V4 Flash 0423,deepseek,deepseek,,True,deepseek/deepseek-v4-flash-20260423,11,11,openrouter
+deepseek/deepseek-v4-flash-0731,DeepSeek V4 Flash 0731,deepseek,DeepSeek,2026-07-31,True,deepseek-v4-flash-0731_high|deepseek-v4-flash-0731_low|deepseek-v4-flash-0731_max|deepseek-v4-flash-0731_none|deepseek-v4-flash-0731_unknown|deepseek/deepseek-v4-flash-20260731,33,33,epoch|openrouter
+deepseek/deepseek-v4-flash-preview,DeepSeek-V4-Flash Preview,deepseek,deepseek,,,DeepSeek-V4-Flash Preview (High),2,2,lmarena
+deepseek/deepseek-v4-flash-vision-exp,DeepSeek V4 Flash Vision Exp,deepseek,deepseek,,True,deepseek/deepseek-v4-flash-vision-exp-20260821,2,2,openrouter
+deepseek/deepseek-v4-pro,DeepSeek-V4-Pro,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-pro_high|deepseek-v4-pro_max|deepseek-v4-pro_none|deepseek-v4-pro_unknown,22,22,epoch|lmarena
+deepseek/deepseek-v4-pro-0423,DeepSeek V4 Pro 0423,deepseek,deepseek,,True,deepseek/deepseek-v4-pro-20260423,17,17,openrouter
+deepseek/deepseek-v4-pro-0813,DeepSeek V4 Pro 0813,deepseek,DeepSeek,2026-08-13,True,deepseek-v4-pro-0813_high|deepseek-v4-pro-0813_low|deepseek-v4-pro-0813_max|deepseek-v4-pro-0813_none|deepseek-v4-pro-0813_unknown|deepseek/deepseek-v4-pro-20260813,31,31,epoch|lmarena|openrouter
+deepseek/deepseek-v4-pro-preview,DeepSeek-V4-Pro Preview,deepseek,deepseek,,,DeepSeek-V4-Pro Preview (High),2,2,lmarena
+diffbot/diffbot-small-xl,Diffbot-Small-XL,diffbot,diffbot,,,Diffbot-Small-XL,1,1,lmarena
 eleutherai/gpt-j-6b,GPT-J-6B,eleutherai,EleutherAI,2021-08-05,True,gpt-j-6b,7,0,epoch
 eleutherai/gpt-neo-2-7b,GPT-Neo-2.7B,eleutherai,EleutherAI,2021-03-30,True,gpt-neo-2.7B,4,0,epoch
 eleutherai/gpt-neox-20b,GPT-NeoX-20B,eleutherai,EleutherAI,2022-04-07,True,gpt-neox-20b,6,0,epoch
+fish-audio/drama-3,Fish Audio Drama 3,fish-audio,fish-audio,,,fish-audio/drama-3-20261013,0,0,
+fish-audio/s2-1-pro,Fish Audio S2.1 Pro,fish-audio,fish-audio,,,fish-audio/s2.1-pro-20260729,0,0,
 google/ai-co-mathematician,AI Co-Mathematician,google,Google DeepMind,2026-05-08,False,gdm-ai-co-mathematician,2,2,epoch
 google/chinchilla,Chinchilla,google,Google DeepMind,2022-03-29,False,Chinchilla (70B),6,0,epoch
 google/gemini-1-0-pro,Gemini 1.0 Pro,google,Google DeepMind,2023-12-13,False,gemini-1.0-pro-001,5,5,epoch
 google/gemini-1-0-pro-vision,Gemini 1.0 Pro Vision,google,Google DeepMind,2024-01-04,False,gemini-1.0-pro-vision,1,0,epoch
-google/gemini-1-5-flash-8b,Gemini 1.5 Flash 8B,google,Google DeepMind,2024-10-03,False,gemini-1.5-flash-8b-001,3,3,epoch
-google/gemini-1-5-flash-may-2024,Gemini 1.5 Flash (May 2024),google,Google DeepMind,2024-05-14,False,gemini-1.5-flash-001|gemini-1.5-flash-0514,9,7,epoch
-google/gemini-1-5-flash-sep-2024,Gemini 1.5 Flash (Sep 2024),google,Google DeepMind,2024-08-27,False,gemini-1.5-flash-002|gemini-1.5-flash-exp-0827,11,10,epoch
+google/gemini-1-5-flash-8b,Gemini 1.5 Flash 8B,google,Google DeepMind,2024-10-03,False,gemini-1.5-flash-8b-001,5,5,epoch|lmarena
+google/gemini-1-5-flash-may-2024,Gemini 1.5 Flash (May 2024),google,Google DeepMind,2024-05-14,False,gemini-1.5-flash-001|gemini-1.5-flash-0514,11,9,epoch|lmarena
+google/gemini-1-5-flash-sep-2024,Gemini 1.5 Flash (Sep 2024),google,Google DeepMind,2024-08-27,False,gemini-1.5-flash-002|gemini-1.5-flash-exp-0827,13,12,epoch|lmarena
 google/gemini-1-5-pro-feb-2024,Gemini 1.5 Pro (Feb 2024),google,Google DeepMind,2024-02-15,False,gemini-1.5-pro-001-feb24,4,2,epoch
-google/gemini-1-5-pro-may-2024,Gemini 1.5 Pro (May 2024),google,Google DeepMind,2024-05-14,False,gemini-1.5-pro-001,8,6,epoch
-google/gemini-1-5-pro-sept-2024,Gemini 1.5 Pro (Sept 2024),google,Google DeepMind,2024-09-24,False,gemini-1.5-pro-002,13,13,epoch
+google/gemini-1-5-pro-may-2024,Gemini 1.5 Pro (May 2024),google,Google DeepMind,2024-05-14,False,gemini-1.5-pro-001,10,8,epoch|lmarena
+google/gemini-1-5-pro-sept-2024,Gemini 1.5 Pro (Sept 2024),google,Google DeepMind,2024-09-24,False,gemini-1.5-pro-002,15,15,epoch|lmarena
 google/gemini-2-0-flash-dec-2024,Gemini 2.0 Flash (Dec 2024),google,Google DeepMind,2024-12-06,False,gemini-2.0-flash-exp|gemini-exp-1206,5,5,epoch
-google/gemini-2-0-flash-feb-2025,Gemini 2.0 Flash (Feb 2025),google,Google DeepMind,2025-02-05,False,gemini-2.0-flash-001|gemini-2.0-flash-02-05,14,14,epoch
-google/gemini-2-0-flash-lite,Gemini 2.0 Flash-Lite,google,Google DeepMind,2025-02-05,False,gemini-2.0-flash-lite|gemini-2.0-flash-lite-001|gemini-2.0-flash-lite-preview-02-05,2,2,epoch
+google/gemini-2-0-flash-feb-2025,Gemini 2.0 Flash (Feb 2025),google,Google DeepMind,2025-02-05,False,gemini-2.0-flash-001|gemini-2.0-flash-02-05,16,16,epoch|lmarena
+google/gemini-2-0-flash-lite,Gemini 2.0 Flash-Lite,google,Google DeepMind,2025-02-05,False,gemini-2.0-flash-lite|gemini-2.0-flash-lite-001|gemini-2.0-flash-lite-preview-02-05,4,4,epoch|lmarena
 google/gemini-2-0-flash-thinking-jan-2025,Gemini 2.0 Flash Thinking (Jan 2025),google,Google DeepMind,2025-01-21,False,gemini-2.0-flash-thinking-exp-01-21,11,11,epoch
 google/gemini-2-0-pro,Gemini 2.0 Pro,google,Google DeepMind,2025-02-05,False,gemini-2.0-pro-exp-02-05,8,8,epoch
 google/gemini-2-5-deep-think,Gemini 2.5 Deep Think,google,Google DeepMind,2025-08-01,False,gemini-2.5-deep-think-2025-08-01-webapp,2,2,epoch
 google/gemini-2-5-flash-apr-2025,Gemini 2.5 Flash (Apr 2025),google,Google DeepMind,2025-04-17,False,gemini-2.5-flash-preview-04-17|gemini-2.5-flash-preview-04-17 (16K thinking)|gemini-2.5-flash-preview-04-17 (24K thinking),10,10,epoch
-google/gemini-2-5-flash-jun-2025,Gemini 2.5 Flash (Jun 2025),google,Google DeepMind,2025-06-17,False,gemini-2.5-flash,12,11,epoch
-google/gemini-2-5-flash-lite-jun-2025,Gemini 2.5 Flash-Lite (Jun 2025),google,Google DeepMind,2025-06-17,False,gemini-2.5-flash-lite-preview-06-17-thinking|gemini-2.5-flash-lite-preview-06-17_16K,6,6,epoch
-google/gemini-2-5-flash-lite-sep-2025,Gemini 2.5 Flash-Lite (Sep 2025),google,Google DeepMind,2025-09-25,False,gemini-2.5-flash-lite-preview-09-2025,1,1,epoch
+google/gemini-2-5-flash-jun-2025,Gemini 2.5 Flash (Jun 2025),google,Google DeepMind,2025-06-17,False,gemini-2.5-flash,25,24,epoch|lmarena|openrouter
+google/gemini-2-5-flash-lite,Gemini 2.5 Flash Lite,google,google,,False,google/gemini-2.5-flash-lite,4,4,openrouter
+google/gemini-2-5-flash-lite-jun-2025,Gemini 2.5 Flash-Lite (Jun 2025),google,Google DeepMind,2025-06-17,False,gemini-2.5-flash-lite-preview-06-17-thinking|gemini-2.5-flash-lite-preview-06-17_16K,8,8,epoch|lmarena
+google/gemini-2-5-flash-lite-sep-2025,Gemini 2.5 Flash-Lite (Sep 2025),google,Google DeepMind,2025-09-25,False,gemini-2.5-flash-lite-preview-09-2025,9,9,epoch|lmarena|openrouter
 google/gemini-2-5-flash-may-2025,Gemini 2.5 Flash (May 2025),google,Google DeepMind,2025-05-20,False,gemini-2.5-flash-preview-05-20|gemini-2.5-flash-preview-05-20_16K|gemini-2.5-flash-preview-05-20_1K|gemini-2.5-flash-preview-05-20_23K|gemini-2.5-flash-preview-05-20_8K,10,10,epoch
-google/gemini-2-5-flash-sep-2025,Gemini 2.5 Flash (Sep 2025),google,Google DeepMind,2025-09-25,False,gemini-2.5-flash-preview-09-2025|gemini-2.5-flash-preview-09-2025_16k,5,5,epoch
-google/gemini-2-5-pro-jun-2025,Gemini 2.5 Pro (Jun 2025),google,Google DeepMind,2025-06-05,False,gemini-2.5-pro|gemini-2.5-pro-preview-06-05|gemini-2.5-pro-preview-06-05_1K|gemini-2.5-pro-preview-06-05_32K|gemini-2.5-pro_16K|gemini-2.5-pro_32K|gemini-2.5-pro_8K,34,33,epoch
+google/gemini-2-5-flash-sep-2025,Gemini 2.5 Flash (Sep 2025),google,Google DeepMind,2025-09-25,False,gemini-2.5-flash-preview-09-2025|gemini-2.5-flash-preview-09-2025_16k,7,7,epoch|lmarena
+google/gemini-2-5-pro-jun-2025,Gemini 2.5 Pro (Jun 2025),google,Google DeepMind,2025-06-05,False,gemini-2.5-pro|gemini-2.5-pro-preview-06-05|gemini-2.5-pro-preview-06-05_1K|gemini-2.5-pro-preview-06-05_32K|gemini-2.5-pro_16K|gemini-2.5-pro_32K|gemini-2.5-pro_8K|google/gemini-2.5-pro-preview-06-05,47,46,epoch|lmarena|openrouter
 google/gemini-2-5-pro-mar-2025,Gemini 2.5 Pro (Mar 2025),google,Google DeepMind,2025-03-25,False,gemini-2.5-pro-exp-03-25|gemini-2.5-pro-preview-03-25,15,15,epoch
 google/gemini-2-5-pro-may-2025,Gemini 2.5 Pro (May 2025),google,Google DeepMind,2025-05-06,False,gemini-2.5-pro-preview-05-06,11,11,epoch
-google/gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,google,Google DeepMind,2026-03-03,False,gemini-3.1-flash-lite|gemini-3.1-flash-lite_high|gemini-3.1-flash-lite_low|gemini-3.1-flash-lite_minimal,15,15,epoch
-google/gemini-3-1-pro,Gemini 3.1 Pro,google,Google DeepMind,2026-02-19,False,gemini-3.1-pro-preview|gemini-3.1-pro-preview-customtools|gemini-3.1-pro-preview_high|gemini-3.1-pro-preview_low|gemini-3.1-pro-preview_medium,43,43,epoch
-google/gemini-3-5-flash,Gemini 3.5 Flash,google,Google DeepMind,2026-05-19,False,gemini-3.5-flash_high|gemini-3.5-flash_low|gemini-3.5-flash_medium|gemini-3.5-flash_minimal|gemini-3.5-flash_unknown,31,31,epoch
-google/gemini-3-5-flash-lite,Gemini 3.5 Flash-Lite,google,Google DeepMind,2026-07-21,False,gemini-3.5-flash-lite|gemini-3.5-flash-lite_high|gemini-3.5-flash-lite_low|gemini-3.5-flash-lite_medium|gemini-3.5-flash-lite_minimal,18,18,epoch
-google/gemini-3-6-flash,Gemini 3.6 Flash,google,Google DeepMind,2026-07-21,False,gemini-3.6-flash_high|gemini-3.6-flash_low|gemini-3.6-flash_medium|gemini-3.6-flash_minimal|gemini-3.6-flash_unknown,24,24,epoch
-google/gemini-3-7-flash,Gemini 3.7 Flash,google,Google DeepMind,2026-08-13,False,gemini-3.7-flash_high|gemini-3.7-flash_low|gemini-3.7-flash_medium|gemini-3.7-flash_unknown,24,24,epoch
-google/gemini-3-8-flash,Gemini 3.8 Flash,google,Google DeepMind,2026-09-02,False,gemini-3.8-flash_high|gemini-3.8-flash_low|gemini-3.8-flash_medium|gemini-3.8-flash_unknown,34,34,epoch
+google/gemini-3-1-flash-lite,Gemini 3.1 Flash-Lite,google,Google DeepMind,2026-03-03,False,gemini-3.1-flash-lite|gemini-3.1-flash-lite_high|gemini-3.1-flash-lite_low|gemini-3.1-flash-lite_minimal|google/gemini-3.1-flash-lite-20260507,16,16,epoch|openrouter
+google/gemini-3-1-flash-lite-preview,Gemini 3.1 Flash Lite Preview,google,google,,False,google/gemini-3.1-flash-lite-preview-20260303,18,18,lmarena|openrouter
+google/gemini-3-1-pro,Gemini 3.1 Pro,google,Google DeepMind,2026-02-19,False,gemini-3.1-pro-preview|gemini-3.1-pro-preview-customtools|gemini-3.1-pro-preview_high|gemini-3.1-pro-preview_low|gemini-3.1-pro-preview_medium|google/gemini-3.1-pro-preview-20260219,59,59,epoch|lmarena|openrouter
+google/gemini-3-5-flash,Gemini 3.5 Flash,google,Google DeepMind,2026-05-19,False,gemini-3.5-flash_high|gemini-3.5-flash_low|gemini-3.5-flash_medium|gemini-3.5-flash_minimal|gemini-3.5-flash_unknown|google/gemini-3.5-flash-20260519,43,43,epoch|lmarena|openrouter
+google/gemini-3-5-flash-lite,Gemini 3.5 Flash-Lite,google,Google DeepMind,2026-07-21,False,gemini-3.5-flash-lite|gemini-3.5-flash-lite_high|gemini-3.5-flash-lite_low|gemini-3.5-flash-lite_medium|gemini-3.5-flash-lite_minimal|google/gemini-3.5-flash-lite-20260721,28,28,epoch|lmarena|openrouter
+google/gemini-3-6-flash,Gemini 3.6 Flash,google,Google DeepMind,2026-07-21,False,gemini-3.6-flash_high|gemini-3.6-flash_low|gemini-3.6-flash_medium|gemini-3.6-flash_minimal|gemini-3.6-flash_unknown|google/gemini-3.6-flash-20260721,35,35,epoch|lmarena|openrouter
+google/gemini-3-7-flash,Gemini 3.7 Flash,google,Google DeepMind,2026-08-13,False,gemini-3.7-flash_high|gemini-3.7-flash_low|gemini-3.7-flash_medium|gemini-3.7-flash_unknown|google/gemini-3.7-flash-20260813,37,37,epoch|lmarena|openrouter
+google/gemini-3-8-flash,Gemini 3.8 Flash,google,Google DeepMind,2026-09-02,False,gemini-3.8-flash_high|gemini-3.8-flash_low|gemini-3.8-flash_medium|gemini-3.8-flash_unknown|google/gemini-3.8-flash-20260902,55,55,epoch|lmarena|openrouter
+google/gemini-3-8-flash-tts,Google Gemini 3.8 Flash TTS,google,google,,,google/gemini-3.8-flash-tts-20260922,0,0,
 google/gemini-3-deep-think,Gemini 3 Deep Think,google,Google DeepMind,2026-02-12,False,gemini-3-deep-think-preview,3,3,epoch
-google/gemini-3-flash,Gemini 3 Flash,google,Google DeepMind,2025-12-17,False,gemini-3-flash-preview|gemini-3-flash-preview_high|gemini-3-flash-preview_low|gemini-3-flash-preview_minimal,28,28,epoch
-google/gemini-3-pro,Gemini 3 Pro,google,Google DeepMind,2025-11-18,False,gemini-3-pro-preview|gemini-3-pro-preview_low,28,28,epoch
-google/gemini-4-argon,Gemini 4 Argon,google,Google DeepMind,2026-10-13,False,gemini-4-argon_high|gemini-4-argon_low|gemini-4-argon_medium|gemini-4-argon_minimal|gemini-4-argon_unknown,36,36,epoch
-google/gemini-4-carbon,Gemini 4 Carbon,google,Google DeepMind,2026-11-10,False,gemini-4-carbon_high|gemini-4-carbon_low|gemini-4-carbon_medium|gemini-4-carbon_unknown,30,30,epoch
-google/gemini-4-hydrogen,Gemini 4 Hydrogen,google,Google DeepMind,2026-11-12,False,gemini-4-hydrogen_high|gemini-4-hydrogen_low|gemini-4-hydrogen_medium|gemini-4-hydrogen_unknown|gemini-4-hydrogen_xhigh,25,25,epoch
-google/gemini-4-neon,Gemini 4 Neon,google,Google DeepMind,2026-11-18,False,gemini-4-neon_high|gemini-4-neon_low|gemini-4-neon_medium|gemini-4-neon_unknown|gemini-4-neon_xhigh,27,27,epoch
+google/gemini-3-flash,Gemini 3 Flash,google,Google DeepMind,2025-12-17,False,gemini-3-flash-preview|gemini-3-flash-preview_high|gemini-3-flash-preview_low|gemini-3-flash-preview_minimal|google/gemini-3-flash-preview-20251217,38,38,epoch|lmarena|openrouter
+google/gemini-3-pro,Gemini 3 Pro,google,Google DeepMind,2025-11-18,False,gemini-3-pro-preview|gemini-3-pro-preview_low,32,32,epoch|lmarena
+google/gemini-4-argon,Gemini 4 Argon,google,Google DeepMind,2026-10-13,False,gemini-4-argon_high|gemini-4-argon_low|gemini-4-argon_medium|gemini-4-argon_minimal|gemini-4-argon_unknown|google/gemini-4-argon-20261013,53,53,epoch|lmarena|openrouter
+google/gemini-4-carbon,Gemini 4 Carbon,google,Google DeepMind,2026-11-10,False,gemini-4-carbon_high|gemini-4-carbon_low|gemini-4-carbon_medium|gemini-4-carbon_unknown|google/gemini-4-carbon-20261110,47,47,epoch|lmarena|openrouter
+google/gemini-4-hydrogen,Gemini 4 Hydrogen,google,Google DeepMind,2026-11-12,False,gemini-4-hydrogen_high|gemini-4-hydrogen_low|gemini-4-hydrogen_medium|gemini-4-hydrogen_unknown|gemini-4-hydrogen_xhigh|google/gemini-4-hydrogen-20261112,42,42,epoch|lmarena|openrouter
+google/gemini-4-neon,Gemini 4 Neon,google,Google DeepMind,2026-11-18,False,gemini-4-neon_high|gemini-4-neon_low|gemini-4-neon_medium|gemini-4-neon_unknown|gemini-4-neon_xhigh|google/gemini-4-neon-20261118,44,44,epoch|lmarena|openrouter
+google/gemini-advanced,Gemini Advanced,google,google,,,Gemini Advanced (0514),1,1,lmarena
+google/gemini-decision-1,Gemini Decision 1,google,google,,,google/gemini-decision-1-20261111,1,1,openrouter
+google/gemini-pro,Gemini Pro,google,google,,,Gemini Pro,1,1,lmarena
+google/gemini-pro-dev-api,Gemini Pro (Dev API),google,google,,,Gemini Pro (Dev API),1,1,lmarena
 google/gemini-robotics-er-1-6,Gemini Robotics-ER 1.6,google,Google DeepMind,2026-04-14,False,gemini-robotics-er-1.6-preview,1,1,epoch
-google/gemma-2-27b,Gemma 2 27B,google,Google DeepMind,2024-06-24,True,gemma-2-27b|gemma-2-27b-it|gemma2:27b-instruct-q8_0,8,8,epoch
-google/gemma-2-9b,Gemma 2 9B,google,Google DeepMind,2024-06-24,True,gemma-2-9b|gemma-2-9b-it,9,6,epoch
+google/gemma-1-1-2b-it,Gemma 1.1 2B IT,google,google,,,Gemma 1.1 2B IT,1,1,lmarena
+google/gemma-1-1-7b-it,Gemma 1.1 7B IT,google,google,,,Gemma 1.1 7B IT,1,1,lmarena
+google/gemma-2-27b,Gemma 2 27B,google,Google DeepMind,2024-06-24,True,gemma-2-27b|gemma-2-27b-it|gemma2:27b-instruct-q8_0|google/gemma-2-27b-it,9,9,epoch|lmarena
+google/gemma-2-2b-it,Gemma 2 2B IT,google,google,,,Gemma 2 2B IT,1,1,lmarena
+google/gemma-2-9b,Gemma 2 9B,google,Google DeepMind,2024-06-24,True,gemma-2-9b|gemma-2-9b-it,10,7,epoch|lmarena
 google/gemma-2b,Gemma 2B,google,Google DeepMind,2024-02-21,True,gemma-2b,10,1,epoch
-google/gemma-3-12b,Gemma 3 12B,google,Google DeepMind,2025-03-12,True,gemma-3-12b-it,7,7,epoch
-google/gemma-3-1b,Gemma 3 1B,google,Google DeepMind,2025-03-12,True,gemma-3-1b-it,2,2,epoch
+google/gemma-2b-it,Gemma 2B IT,google,google,,,Gemma 2B IT,1,1,lmarena
+google/gemma-3-12b,Gemma 3 12B,google,Google DeepMind,2025-03-12,True,gemma-3-12b-it|google/gemma-3-12b-it,11,11,epoch|lmarena|openrouter
+google/gemma-3-1b,Gemma 3 1B,google,Google DeepMind,2025-03-12,True,gemma-3-1b-it,4,4,epoch|openrouter
 google/gemma-3-270m,Gemma 3 270M,google,Google DeepMind,2025-08-14,True,gemma-3-270m-it,1,1,epoch
-google/gemma-3-27b,Gemma 3 27B,google,Google DeepMind,2025-03-11,True,chutes/Gemma-3-27b-It|gemma-3-27b-it,13,13,epoch
-google/gemma-3-4b,Gemma 3 4B,google,Google DeepMind,2025-03-12,True,gemma-3-4b-it,4,4,epoch
-google/gemma-4-26b-a4b,Gemma 4 26B A4B,google,Google DeepMind,2026-04-02,True,gemma-4-26b-a4b|gemma-4-26b-a4b-it_minimal|gemma-4-26b-a4b_minimal,10,10,epoch
+google/gemma-3-27b,Gemma 3 27B,google,Google DeepMind,2025-03-11,True,chutes/Gemma-3-27b-It|gemma-3-27b-it|google/gemma-3-27b-it,17,17,epoch|lmarena|openrouter
+google/gemma-3-4b,Gemma 3 4B,google,Google DeepMind,2025-03-12,True,gemma-3-4b-it|google/gemma-3-4b-it,7,7,epoch|lmarena|openrouter
+google/gemma-3n-e2b-it,Gemma 3n E2B Instruct,google,google,,,google/gemma-3n-e2b-it,1,1,openrouter
+google/gemma-3n-e4b-it,Gemma 3n E4B IT,google,google,,,Gemma 3n E4B IT|google/gemma-3n-e4b-it,2,2,lmarena|openrouter
+google/gemma-4-26b-a4b,Gemma 4 26B A4B,google,Google DeepMind,2026-04-02,True,gemma-4-26b-a4b|gemma-4-26b-a4b-it_minimal|gemma-4-26b-a4b_minimal|google/gemma-4-26b-a4b-it-20260403,20,20,epoch|lmarena|openrouter
+google/gemma-4-31b,Gemma 4 31B,google,google,,True,google/gemma-4-31b-it-20260402,13,13,lmarena|openrouter
 google/gemma-4-31b-it,Gemma 4 31B IT,google,Google DeepMind,2026-04-02,True,gemma-4-31b-it|gemma-4-31b-it_minimal,12,12,epoch
 google/gemma-7b,Gemma 7B,google,Google DeepMind,2024-02-21,True,gemma-7b,12,2,epoch
+google/gemma-7b-it,Gemma 7B IT,google,google,,,Gemma 7B IT,1,1,lmarena
 google/glam,GLaM,google,Google DeepMind,2021-12-13,False,GLaM (MoE),4,0,epoch
 google/gopher-280b,Gopher (280B),google,Google DeepMind,2021-12-08,False,Gopher (280B),7,0,epoch
+google/nano-banana-2-1,Nano Banana 2.1,google,google,,False,google/gemini-nano-banana-2.1-20261006,2,2,openrouter
+google/nano-banana-2-gemini-3-1-flash-image-preview,Nano Banana 2 (Gemini 3.1 Flash Image Preview),google,google,,False,google/gemini-3.1-flash-image-preview-20260226,0,0,
+google/nano-banana-2-lite-gemini-3-1-flash-lite-image,Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image),google,google,,False,google/gemini-3.1-flash-lite-image-20260630,1,1,openrouter
+google/nano-banana-gemini-2-5-flash-image,Nano Banana (Gemini 2.5 Flash Image),google,google,,False,google/gemini-2.5-flash-image,0,0,
+google/nano-banana-pro-gemini-3-pro-image-preview,Nano Banana Pro (Gemini 3 Pro Image Preview),google,google,,False,google/gemini-3-pro-image-preview-20251120,0,0,
+google/palm-2,PaLM 2,google,google,,,PaLM 2,1,1,lmarena
 google/palm-540b,PaLM (540B),google,Google DeepMind,2022-04-04,False,PaLM 540B,10,0,epoch
 google/t5-11b,T5-11B,google,Google DeepMind,2019-10-23,True,T5-11B,3,1,epoch
 google/t5-3b,T5-3B,google,Google DeepMind,2019-10-23,True,T5-3B,3,0,epoch
+heygen/heygen-voice-1-turbo,HeyGen Voice Turbo,heygen,heygen,,,heygen/heygen-voice-1-turbo-20261009,0,0,
 hugging-face/bloom-176b,BLOOM-176B,hugging-face,Hugging Face,2022-07-06,True,bloom,3,3,epoch
 hugging-face/starcoder-2-15b,StarCoder 2 15B,hugging-face,Hugging Face,2024-02-20,True,starcoder2-15b,5,1,epoch
 hugging-face/starcoder-2-3b,StarCoder 2 3B,hugging-face,Hugging Face,2024-02-22,True,starcoder2-3b,5,1,epoch
 hugging-face/starcoder-2-7b,StarCoder 2 7B,hugging-face,Hugging Face,2024-02-20,True,starcoder2-7b,5,1,epoch
-ibm/granite-4-1-30b,Granite 4.1 30B,ibm,IBM,2026-04-29,True,granite-4.1-30b,2,2,epoch
-inception-labs/mercury-2,Mercury 2,inception-labs,Inception Labs,2026-02-20,False,mercury-2,5,5,epoch
+ibm-granite/granite-3-0-2b-instruct,Granite 3.0 2B Instruct,ibm-granite,ibm,,,Granite 3.0 2B Instruct,1,1,lmarena
+ibm-granite/granite-3-0-8b-instruct,Granite 3.0 8B Instruct,ibm-granite,ibm,,,Granite 3.0 8B Instruct,1,1,lmarena
+ibm-granite/granite-3-1-2b-instruct,Granite 3.1 2B Instruct,ibm-granite,ibm,,,Granite 3.1 2B Instruct,1,1,lmarena
+ibm-granite/granite-3-1-8b-instruct,Granite 3.1 8B Instruct,ibm-granite,ibm,,,Granite 3.1 8B Instruct,1,1,lmarena
+ibm-granite/granite-4-0-h-micro,Granite 4.0 Micro,ibm-granite,ibm-granite,,,ibm-granite/granite-4.0-h-micro,1,1,openrouter
+ibm-granite/granite-4-0-h-small,Granite-4.0-H-Small,ibm-granite,ibm,,,Granite-4.0-H-Small,1,1,lmarena
+ibm-granite/granite-4-1-30b,Granite 4.1 30B,ibm-granite,IBM,2026-04-29,True,granite-4.1-30b,2,2,epoch
+ibm-granite/granite-4-1-8b,Granite 4.1 8B,ibm-granite,ibm,,,Granite 4.1 8B|ibm-granite/granite-4.1-8b-20260429,3,3,lmarena|openrouter
+ibm-granite/granite-4-2-30b,Granite 4.2 30B,ibm-granite,ibm,,,Granite 4.2 30B,1,1,lmarena
+ibm-granite/granite-4-2-3b,Granite 4.2 3B,ibm-granite,ibm,,,Granite 4.2 3B,1,1,lmarena
+ibm-granite/granite-4-2-8b,Granite 4.2 8B,ibm-granite,ibm-granite,,True,ibm-granite/granite-4.2-8b-20260831,8,8,lmarena|openrouter
+inception-ai/mercury,Mercury,inception-ai,inception-ai,,,Mercury,1,1,lmarena
+inception-labs/mercury-2,Mercury 2,inception-labs,Inception Labs,2026-02-20,False,mercury-2,14,14,epoch|lmarena|openrouter
 inception-labs/mercury-2-5,Mercury 2.5,inception-labs,Inception Labs,2026-09-08,False,mercury-2.5_high|mercury-2.5_unknown,4,4,epoch
+inception/mercury-3,Mercury 3,inception,inception,,,inception/mercury-3-20261019,7,7,openrouter
+inception/mercury-decide,Mercury Decide,inception,inception,,,inception/mercury-decide-20260930,1,1,openrouter
+inclusionai/ling-2-6-1t,Ling-2.6-1T,inclusionai,inclusionai,,,inclusionai/ling-2.6-1t-20260423,1,1,openrouter
+inclusionai/ling-2-6-flash,Ling 2.6 Flash,inclusionai,inclusionai,,,inclusionai/ling-2.6-flash-20260421,1,1,openrouter
+inclusionai/ling-3-0-flash,Ling 3.0 Flash,inclusionai,inclusionai,,True,inclusionai/ling-3.0-flash-20260723,3,3,openrouter
+inclusionai/ling-3-0-flash-fin,Ling 3.0 Flash Fin,inclusionai,inclusionai,,,inclusionai/ling-3.0-flash-fin-20260827,3,3,openrouter
+inclusionai/ling-3-0-flash-vl,Ling 3.0 Flash VL,inclusionai,inclusionai,,True,inclusionai/ling-3.0-flash-vl-20260910,3,3,openrouter
+inclusionai/ling-3-0-tiny,Ling 3.0 Tiny,inclusionai,inclusionai,,,inclusionai/ling-3.0-tiny-20260806,2,2,openrouter
+inclusionai/ling-3-1-flash,Ling 3.1 Flash,inclusionai,inclusionai,,True,inclusionai/ling-3.1-flash-20261002,10,10,openrouter
+inclusionai/ling-3-2-air,Ling 3.2 Air,inclusionai,inclusionai,,True,inclusionai/ling-3.2-air-20261125,7,7,openrouter
+inclusionai/ling-3-2-flash,Ling 3.2 Flash,inclusionai,inclusionai,,True,inclusionai/ling-3.2-flash-20261113,7,7,openrouter
 inflection-ai/inflection-1,Inflection-1,inflection-ai,Inflection AI,2023-06-22,False,Inflection-1,4,0,epoch
+kt/mi-dm-k-3-0-pro,Mi:dm K 3.0 Pro,kt,kt,,False,kt/midm-k-3.0-pro,6,6,openrouter
+kwaikat/kat-coder-pro-v1,KAT-Coder-Pro V1,kwaikat,kwaikat,,,KAT-Coder-Pro V1,1,1,lmarena
+kwaipilot/kat-coder-pro-v1,KAT-Coder-Pro V1,kwaipilot,kwaipilot,,,kwaipilot/kat-coder-pro-v1,1,1,openrouter
 large-model-systems-organization/vicuna-13b-v1-3,Vicuna-13B-v1.3,large-model-systems-organization,Large Model Systems Organization,2023-06-18,True,vicuna-13b-v1.3,2,2,epoch
-meta/llama-13b,LLaMA-13B,meta,Meta AI,2023-02-24,True,LLaMA-13B,13,3,epoch
-meta/llama-2-13b,Llama 2-13B,meta,Meta AI,2023-07-18,True,Llama-2-13b|Llama-2-13b-chat,14,5,epoch
+liquid/d1,d1,liquid,liquid,,,liquid/d1-20260930,1,1,openrouter
+liquid/d1-1,d1.1,liquid,liquid,,,liquid/d1.1-20261027,1,1,openrouter
+liquid/d1-2,d1.2,liquid,liquid,,,liquid/d1.2-20261116,1,1,openrouter
+liquid/d1-2-ultra,d1.2-ultra,liquid,liquid,,,liquid/d1.2-ultra-20261116,1,1,openrouter
+liquid/d1-3-ultra,d1.3-ultra,liquid,liquid,,,liquid/d1.3-ultra-20261130,1,1,openrouter
+liquid/d1-ultra,d1-ultra,liquid,liquid,,,liquid/d1-ultra-20261015,1,1,openrouter
+liquid/lfm-2-2-6b,LFM2 2.6B,liquid,liquid,,,liquid/lfm-2.2-6b,2,2,openrouter
+liquid/lfm-2-24b-a2b,LFM2 24B A2B,liquid,liquid,,,liquid/lfm-2-24b-a2b-20260224,1,1,openrouter
+liquid/lfm-2-5-1-2b-instruct,LFM2.5-1.2B-Instruct,liquid,liquid,,,liquid/lfm-2.5-1.2b-instruct-20260120,1,1,openrouter
+liquid/lfm-2-5-1-2b-thinking,LFM2.5-1.2B-Thinking,liquid,liquid,,,liquid/lfm-2.5-1.2b-thinking-20260120,1,1,openrouter
+liquid/lfm-2-5-2-6b,LFM2.5-2.6B,liquid,liquid,,,liquid/lfm-2.5-2.6b-20260811,1,1,openrouter
+liquid/lfm2-8b-a1b,LFM2 8B A1B,liquid,liquid,,,liquid/lfm2-8b-a1b,1,1,openrouter
+liquid/lfm3-1-7b,LFM3-1.7B,liquid,liquid,,True,liquid/lfm-3-1.7b-20261106,7,7,openrouter
+llava/llava-1-6-34b,LLaVA 1.6 34B,llava,llava,,,LLaVA 1.6 34B,1,1,lmarena
+llava/llava-onevision-qwen2-72b-ov,LLaVA-OneVision Qwen2 72B OV,llava,llava,,,LLaVA-OneVision Qwen2 72B OV,1,1,lmarena
+meituan/longcat-2-0,LongCat 2.0,meituan,meituan,,,meituan/longcat-2.0-20260720,1,1,openrouter
+meituan/longcat-flash-chat,LongCat-Flash-Chat,meituan,meituan,,,LongCat-Flash-Chat,1,1,lmarena
+meituan/longcat-flash-chat-exp,LongCat-Flash-Chat Exp,meituan,meituan,,,LongCat-Flash-Chat Exp (2602),1,1,lmarena
+meta/code-llama-34b-instruct,Code Llama 34B Instruct,meta,meta,,,Code Llama 34B Instruct,1,1,lmarena
+meta/code-llama-70b-instruct,Code Llama 70B Instruct,meta,meta,,,Code Llama 70B Instruct,1,1,lmarena
+meta/llama-13b,LLaMA-13B,meta,Meta AI,2023-02-24,True,LLaMA-13B,14,4,epoch|lmarena
+meta/llama-2-13b,Llama 2-13B,meta,Meta AI,2023-07-18,True,Llama-2-13b|Llama-2-13b-chat,15,6,epoch|lmarena
 meta/llama-2-34b,Llama 2-34B,meta,Meta AI,2023-07-18,False,Llama-2-34b,10,1,epoch
-meta/llama-2-70b,Llama 2-70B,meta,Meta AI,2023-07-18,True,/HFEndpoint/Llama 2-70B|Llama-2-70b-chat|Llama-2-70b-chat-hf|Llama-2-70b-hf,17,8,epoch
-meta/llama-2-7b,Llama 2-7B,meta,Meta AI,2023-07-18,True,Llama-2-7b|llama-2-7b-chat,13,3,epoch
-meta/llama-3-1-405b,Llama 3.1-405B,meta,Meta AI,2024-07-23,True,Llama-3.1-405B|Llama-3.1-405B-Instruct|llama3.1:405b-instruct-q4_K_M,17,10,epoch
-meta/llama-3-1-70b,Llama 3.1-70B,meta,Meta AI,2024-07-23,True,Llama-3.1-70B-Instruct,10,10,epoch
-meta/llama-3-1-8b,Llama 3.1-8B,meta,Meta AI,2024-07-23,True,Llama-3.1-8B-Instruct|llama3.1:8b-instruct-q8_0,14,11,epoch
-meta/llama-3-2-11b,Llama 3.2 11B,meta,Meta AI,2024-09-24,True,Llama-3.2-11B-Vision-Instruct,3,3,epoch
-meta/llama-3-2-1b,Llama 3.2 1B,meta,Meta AI,2024-09-24,True,Llama-3.2-1B-Instruct,3,3,epoch
-meta/llama-3-2-3b,Llama 3.2 3B,meta,Meta AI,2024-09-24,True,Llama-3.2-3B-Instruct|llama-3.2-3b-instruct,1,1,epoch
-meta/llama-3-2-90b,Llama 3.2 90B,meta,Meta AI,2024-09-24,True,Llama-3.2-90B-Vision-Instruct,8,8,epoch
-meta/llama-3-3-70b,Llama 3.3 70B,meta,Meta AI,2024-12-06,True,Llama-3.3-70B-Instruct|Llama-3.3-70B-Instruct-Q8_0-GGUF-draft|llama3.3:70b-instruct-q8_0,14,14,epoch
+meta/llama-2-70b,Llama 2-70B,meta,Meta AI,2023-07-18,True,/HFEndpoint/Llama 2-70B|Llama-2-70b-chat|Llama-2-70b-chat-hf|Llama-2-70b-hf,18,9,epoch|lmarena
+meta/llama-2-7b,Llama 2-7B,meta,Meta AI,2023-07-18,True,Llama-2-7b|llama-2-7b-chat,14,4,epoch|lmarena
+meta/llama-3-1-405b,Llama 3.1-405B,meta,Meta AI,2024-07-23,True,Llama-3.1-405B|Llama-3.1-405B-Instruct|llama3.1:405b-instruct-q4_K_M,18,11,epoch|openrouter
+meta/llama-3-1-405b-instruct-bf16,Llama 3.1 405B Instruct (BF16),meta,meta,,,Llama 3.1 405B Instruct (BF16),1,1,lmarena
+meta/llama-3-1-405b-instruct-fp8,Llama 3.1 405B Instruct (FP8),meta,meta,,,Llama 3.1 405B Instruct (FP8),1,1,lmarena
+meta/llama-3-1-70b,Llama 3.1-70B,meta,Meta AI,2024-07-23,True,Llama-3.1-70B-Instruct|meta-llama/llama-3.1-70b-instruct,11,11,epoch|lmarena
+meta/llama-3-1-8b,Llama 3.1-8B,meta,Meta AI,2024-07-23,True,Llama-3.1-8B-Instruct|llama3.1:8b-instruct-q8_0|meta-llama/llama-3.1-8b-instruct,17,14,epoch|lmarena|openrouter
+meta/llama-3-2-11b,Llama 3.2 11B,meta,Meta AI,2024-09-24,True,Llama-3.2-11B-Vision-Instruct,5,5,epoch|lmarena|openrouter
+meta/llama-3-2-1b,Llama 3.2 1B,meta,Meta AI,2024-09-24,True,Llama-3.2-1B-Instruct,4,4,epoch|lmarena
+meta/llama-3-2-3b,Llama 3.2 3B,meta,Meta AI,2024-09-24,True,Llama-3.2-3B-Instruct|llama-3.2-3b-instruct|meta-llama/llama-3.2-3b-instruct,3,3,epoch|lmarena|openrouter
+meta/llama-3-2-90b,Llama 3.2 90B,meta,Meta AI,2024-09-24,True,Llama-3.2-90B-Vision-Instruct,10,10,epoch|lmarena|openrouter
+meta/llama-3-3-70b,Llama 3.3 70B,meta,Meta AI,2024-12-06,True,Llama-3.3-70B-Instruct|Llama-3.3-70B-Instruct-Q8_0-GGUF-draft|llama3.3:70b-instruct-q8_0|meta-llama/llama-3.3-70b-instruct,18,18,epoch|lmarena|openrouter
 meta/llama-3-70b,Llama 3-70B,meta,Meta AI,2024-04-18,True,Meta-Llama-3-70B|Meta-Llama-3-70B-Instruct,8,6,epoch
+meta/llama-3-70b-instruct,Llama 3 70B Instruct,meta,meta,,,Llama 3 70B Instruct,1,1,lmarena
 meta/llama-3-8b,Llama 3-8B,meta,Meta AI,2024-04-18,True,Meta-Llama-3-8B|Meta-Llama-3-8B-Instruct,11,6,epoch
+meta/llama-3-8b-instruct,Llama 3 8B Instruct,meta,meta,,,Llama 3 8B Instruct,1,1,lmarena
 meta/llama-33b,LLaMA-33B,meta,Meta AI,2023-02-24,True,LLaMA-33B,12,3,epoch
-meta/llama-4-maverick,Llama 4 Maverick,meta,Meta AI,2025-04-05,True,Llama-4-Maverick-17B-128E-Instruct|Llama-4-Maverick-17B-128E-Instruct-FP8|chutes/Llama-4-Maverick-17B-128E-Instruct,21,20,epoch
-meta/llama-4-scout,Llama 4 Scout,meta,Meta AI,2025-04-05,True,Llama-4-Scout-17B-16E-Instruct|chutes/Llama-4-Scout-17B-16E Instruct,13,12,epoch
+meta/llama-4-maverick,Llama 4 Maverick,meta,Meta AI,2025-04-05,True,Llama-4-Maverick-17B-128E-Instruct|Llama-4-Maverick-17B-128E-Instruct-FP8|chutes/Llama-4-Maverick-17B-128E-Instruct|meta-llama/llama-4-maverick-17b-128e-instruct,32,31,epoch|lmarena|openrouter
+meta/llama-4-scout,Llama 4 Scout,meta,Meta AI,2025-04-05,True,Llama-4-Scout-17B-16E-Instruct|chutes/Llama-4-Scout-17B-16E Instruct|meta-llama/llama-4-scout-17b-16e-instruct,22,21,epoch|lmarena|openrouter
 meta/llama-65b,LLaMA-65B,meta,Meta AI,2023-02-24,True,LLaMA-65B,12,3,epoch
 meta/llama-7b,LLaMA-7B,meta,Meta AI,2023-02-24,True,LLaMA-7B,13,3,epoch
-meta/muse-ember,Muse Ember,meta,Meta AI,2026-11-09,False,muse-ember-1.0_high|muse-ember-1.0_low|muse-ember-1.0_max|muse-ember-1.0_medium|muse-ember-1.0_minimal|muse-ember-1.0_unknown|muse-ember-1.0_xhigh,15,15,epoch
-meta/muse-glimmer,Muse Glimmer,meta,Meta AI,2026-08-10,True,muse-glimmer_high,2,2,epoch
-meta/muse-spark,Muse Spark,meta,Meta AI,2026-04-08,False,muse-spark,10,10,epoch
-meta/muse-spark-1-1,Muse Spark 1.1,meta,Meta AI,2026-07-09,False,muse-spark-1.1|muse-spark-1.1_high|muse-spark-1.1_medium|muse-spark-1.1_xhigh,14,14,epoch
-meta/muse-spark-1-2,Muse Spark 1.2,meta,Meta AI,2026-08-05,False,muse-spark-1.2|muse-spark-1.2_xhigh,14,14,epoch
-meta/muse-spark-1-3,Muse Spark 1.3,meta,Meta AI,2026-09-02,False,muse-spark-1.3_high|muse-spark-1.3_low|muse-spark-1.3_max|muse-spark-1.3_medium|muse-spark-1.3_minimal|muse-spark-1.3_unknown|muse-spark-1.3_xhigh,21,21,epoch
-meta/muse-spark-open,Muse Spark Open,meta,Meta AI,2026-10-15,True,Muse-Spark-Open-816B-A42B_high|Muse-Spark-Open-816B-A42B_low|Muse-Spark-Open-816B-A42B_medium|Muse-Spark-Open-816B-A42B_unknown|Muse-Spark-Open-816B-A42B_xhigh,12,12,epoch
-meta/muse-wonder,Muse Wonder,meta,Meta AI,2026-10-12,False,muse-wonder-1.0_high|muse-wonder-1.0_low|muse-wonder-1.0_max|muse-wonder-1.0_medium|muse-wonder-1.0_minimal|muse-wonder-1.0_unknown|muse-wonder-1.0_xhigh,20,20,epoch
+meta/muse-ember,Muse Ember,meta,Meta AI,2026-11-09,False,meta/muse-ember-20261109|muse-ember-1.0_high|muse-ember-1.0_low|muse-ember-1.0_max|muse-ember-1.0_medium|muse-ember-1.0_minimal|muse-ember-1.0_unknown|muse-ember-1.0_xhigh,30,30,epoch|lmarena|openrouter
+meta/muse-ember-1-1,Muse Ember 1.1,meta,meta,,False,meta/muse-ember-1.1-20261208,1,1,lmarena
+meta/muse-glimmer,Muse Glimmer,meta,Meta AI,2026-08-10,True,muse-glimmer_high,4,4,epoch|lmarena
+meta/muse-glimmer-30b,Muse Glimmer 30B,meta,meta,,True,meta/muse-glimmer-30b-20260810,16,16,openrouter
+meta/muse-spark,Muse Spark,meta,Meta AI,2026-04-08,False,muse-spark,13,13,epoch|lmarena
+meta/muse-spark-1-1,Muse Spark 1.1,meta,Meta AI,2026-07-09,False,meta/muse-spark-1.1-20260709|muse-spark-1.1|muse-spark-1.1_high|muse-spark-1.1_medium|muse-spark-1.1_xhigh,26,26,epoch|lmarena|openrouter
+meta/muse-spark-1-2,Muse Spark 1.2,meta,Meta AI,2026-08-05,False,meta/muse-spark-1.2-20260805|muse-spark-1.2|muse-spark-1.2_xhigh,25,25,epoch|lmarena|openrouter
+meta/muse-spark-1-3,Muse Spark 1.3,meta,Meta AI,2026-09-02,False,meta/muse-spark-1.3-20260902|muse-spark-1.3_high|muse-spark-1.3_low|muse-spark-1.3_max|muse-spark-1.3_medium|muse-spark-1.3_minimal|muse-spark-1.3_unknown|muse-spark-1.3_xhigh,41,41,epoch|lmarena|openrouter
+meta/muse-spark-open,Muse Spark Open,meta,Meta AI,2026-10-15,True,Muse-Spark-Open-816B-A42B_high|Muse-Spark-Open-816B-A42B_low|Muse-Spark-Open-816B-A42B_medium|Muse-Spark-Open-816B-A42B_unknown|Muse-Spark-Open-816B-A42B_xhigh|meta/muse-spark-open-20261015,28,28,epoch|lmarena|openrouter
+meta/muse-wonder,Muse Wonder,meta,Meta AI,2026-10-12,False,meta/muse-wonder-20261012|muse-wonder-1.0_high|muse-wonder-1.0_low|muse-wonder-1.0_max|muse-wonder-1.0_medium|muse-wonder-1.0_minimal|muse-wonder-1.0_unknown|muse-wonder-1.0_xhigh,37,37,epoch|lmarena|openrouter
+meta/muse-wonder-full,Muse Wonder Full,meta,meta,,,Muse Wonder Full (Max),2,2,lmarena
 meta/opt-1-3b,OPT-1.3B,meta,Meta AI,2022-05-11,True,opt-1.3b,6,0,epoch
 meta/opt-175b,OPT-175B,meta,Meta AI,2022-05-02,True,opt-175b,3,3,epoch
 meta/opt-66b,OPT-66B,meta,Meta AI,2022-05-03,True,opt-66b,3,3,epoch
+microsoft/mai-image-2-5,MAI-Image-2.5,microsoft,microsoft,,,microsoft/mai-image-2.5,0,0,
+microsoft/mai-image-2-6,MAI-Image-2.6,microsoft,microsoft,,,microsoft/mai-image-2.6-20260904,0,0,
+microsoft/mai-image-2-6-flash,MAI-Image-2.6 Flash,microsoft,microsoft,,,microsoft/mai-image-2.6-flash-20260904,0,0,
+microsoft/mai-image-2-7,MAI-Image-2.7,microsoft,microsoft,,,microsoft/mai-image-2.7-20261117,0,0,
+microsoft/mai-image-2-7-flash,MAI-Image-2.7 Flash,microsoft,microsoft,,,microsoft/mai-image-2.7-flash-20261117,0,0,
+microsoft/mai-voice-2,MAI-Voice-2,microsoft,microsoft,,,microsoft/mai-voice-2,0,0,
+microsoft/mai-voice-2-flash,MAI-Voice-2-Flash,microsoft,microsoft,,,microsoft/mai-voice-2-flash-20260723,0,0,
 microsoft/megatron-turing-nlg-530b,Megatron-Turing NLG 530B,microsoft,Microsoft,2021-10-11,False,Megatron-Turing NLG 530B,6,0,epoch
+microsoft/microsoft-decision-1,Microsoft-Decision-1,microsoft,microsoft,,,microsoft/microsoft-decision-1-20261009,1,1,openrouter
+microsoft/microsoft-decision-1-1,Microsoft-Decision-1.1,microsoft,microsoft,,,microsoft/microsoft-decision-1.1-20261117,1,1,openrouter
 microsoft/phi-1-5,Phi-1.5,microsoft,Microsoft,2023-09-11,True,phi-1_5,7,1,epoch
 microsoft/phi-2,Phi-2,microsoft,Microsoft,2023-12-12,True,phi-2,9,2,epoch
 microsoft/phi-3-5-mini,Phi-3.5-mini,microsoft,Microsoft,2024-08-16,True,Phi-3.5-mini-instruct,3,0,epoch
 microsoft/phi-3-5-moe,Phi-3.5-MoE,microsoft,Microsoft,2024-08-17,True,Phi-3.5-MoE-instruct,3,0,epoch
 microsoft/phi-3-medium-14b,phi-3-medium 14B,microsoft,Microsoft,2024-04-23,True,Phi-3-medium-128k-instruct,11,4,epoch
-microsoft/phi-3-mini-3-8b,phi-3-mini 3.8B,microsoft,Microsoft,2024-04-23,True,Phi-3-mini-128k-instruct|Phi-3-mini-4k-instruct,10,2,epoch
-microsoft/phi-3-small-7-4b,phi-3-small 7.4B,microsoft,Microsoft,2024-04-23,True,Phi-3-small-8k-instruct,10,2,epoch
-microsoft/phi-4,Phi-4,microsoft,Microsoft,2024-12-12,True,phi-4|phi4:14b-q8_0,9,8,epoch
-microsoft/phi-4-mini,Phi-4 Mini,microsoft,Microsoft,2025-02-27,True,Phi-4-mini-instruct,2,2,epoch
+microsoft/phi-3-medium-4k-instruct,Phi-3 Medium 4K Instruct,microsoft,microsoft,,,Phi-3 Medium 4K Instruct,1,1,lmarena
+microsoft/phi-3-mini-3-8b,phi-3-mini 3.8B,microsoft,Microsoft,2024-04-23,True,Phi-3-mini-128k-instruct|Phi-3-mini-4k-instruct,11,3,epoch|lmarena
+microsoft/phi-3-small-7-4b,phi-3-small 7.4B,microsoft,Microsoft,2024-04-23,True,Phi-3-small-8k-instruct,11,3,epoch|lmarena
+microsoft/phi-3-vision-128k-instruct,Phi-3 Vision 128K Instruct,microsoft,microsoft,,,Phi-3 Vision 128K Instruct,1,1,lmarena
+microsoft/phi-4,Phi-4,microsoft,Microsoft,2024-12-12,True,microsoft/phi-4|phi-4|phi4:14b-q8_0,11,10,epoch|lmarena|openrouter
+microsoft/phi-4-mini,Phi-4 Mini,microsoft,Microsoft,2025-02-27,True,Phi-4-mini-instruct,3,3,epoch|openrouter
+microsoft/phi-4-multimodal-instruct,Phi-4 Multimodal Instruct,microsoft,microsoft,,,microsoft/phi-4-multimodal-instruct,1,1,openrouter
+microsoft/wizardlm-13b,WizardLM 13B,microsoft,microsoft,,,WizardLM 13B,1,1,lmarena
 microsoft/wizardlm-2-8x22b,WizardLM-2 8x22B,microsoft,Microsoft,2024-04-15,True,WizardLM-2-8x22B,2,2,epoch
+microsoft/wizardlm-70b,WizardLM 70B,microsoft,microsoft,,,WizardLM 70B,1,1,lmarena
+minimax/minimax-m1,MiniMax-M1,minimax,minimax,,,MiniMax-M1,1,1,lmarena
 minimax/minimax-m1-80k,MiniMax-M1-80k,minimax,MiniMax,2025-06-13,True,MiniMax-M1-80k,1,1,epoch
-minimax/minimax-m2,MiniMax-M2,minimax,MiniMax,2025-10-27,True,MiniMax-M2,4,4,epoch
-minimax/minimax-m2-1,MiniMax-M2.1,minimax,MiniMax,2025-12-23,True,MiniMax-M2.1,4,4,epoch
-minimax/minimax-m2-5,MiniMax-M2.5,minimax,MiniMax,2026-02-12,True,MiniMax-M2.5,9,9,epoch
-minimax/minimax-m2-7,MiniMax-M2.7,minimax,MiniMax,2026-03-18,True,MiniMax-M2.7,9,9,epoch
-minimax/minimax-m3,MiniMax-M3,minimax,MiniMax,2026-06-01,True,MiniMax-M3|MiniMax-M3_none,19,19,epoch
-mistralai/codestral,Codestral,mistralai,Mistral AI,2025-01-13,True,codestral-2501|codestral-2508,2,2,epoch
+minimax/minimax-m2,MiniMax-M2,minimax,MiniMax,2025-10-27,True,MiniMax-M2,14,14,epoch|lmarena|openrouter
+minimax/minimax-m2-1,MiniMax-M2.1,minimax,MiniMax,2025-12-23,True,MiniMax-M2.1,13,13,epoch|openrouter
+minimax/minimax-m2-1-preview,MiniMax-M2.1 Preview,minimax,minimax,,,MiniMax-M2.1 Preview,2,2,lmarena
+minimax/minimax-m2-5,MiniMax-M2.5,minimax,MiniMax,2026-02-12,True,MiniMax-M2.5|minimax/minimax-m2.5-20260211,19,19,epoch|lmarena|openrouter
+minimax/minimax-m2-7,MiniMax-M2.7,minimax,MiniMax,2026-03-18,True,MiniMax-M2.7|minimax/minimax-m2.7-20260318,21,21,epoch|lmarena|openrouter
+minimax/minimax-m3,MiniMax-M3,minimax,MiniMax,2026-06-01,True,MiniMax-M3|MiniMax-M3_none|minimax/minimax-m3-20260531,41,41,epoch|lmarena|openrouter
+minimax/minimax-m3-1-flash,MiniMax M3.1 Flash,minimax,minimax,,True,minimax/minimax-m3.1-flash-20261019,12,12,lmarena|openrouter
+minimax/minimax-m4,MiniMax M4,minimax,minimax,,False,minimax/minimax-m4-20261203,8,8,lmarena|openrouter
+mistralai/codestral,Codestral,mistralai,Mistral AI,2025-01-13,True,codestral-2501|codestral-2508|mistralai/codestral-2508,8,8,epoch|openrouter
+mistralai/devstral,Devstral 2,mistralai,mistralai,,,mistralai/devstral-2512,2,2,openrouter
+mistralai/devstral-2,Devstral 2,mistralai,mistral,,,Devstral 2,1,1,lmarena
+mistralai/devstral-medium,Devstral Medium,mistralai,mistral,,,Devstral Medium (2507)|mistralai/devstral-medium-2507,8,8,lmarena|openrouter
 mistralai/devstral-small-2,Devstral Small 2,mistralai,Mistral AI,2025-12-09,True,devstral-small-2512,2,2,epoch
-mistralai/magistral-medium-1-1,Magistral Medium 1.1,mistralai,Mistral AI,2025-06-10,False,magistral-medium-2506,2,2,epoch
+mistralai/magistral-medium-1-1,Magistral Medium 1.1,mistralai,Mistral AI,2025-06-10,False,magistral-medium-2506,3,3,epoch|lmarena
 mistralai/magistral-medium-1-2,Magistral Medium 1.2,mistralai,Mistral AI,2025-09-18,False,magistral-medium-2509,2,2,epoch
 mistralai/magistral-small-1-0,Magistral Small 1.0,mistralai,Mistral AI,2025-06-10,True,magistral-small-2506,4,4,epoch
 mistralai/magistral-small-1-2,Magistral Small 1.2,mistralai,Mistral AI,2025-09-18,True,magistral-small-2509,5,5,epoch
+mistralai/ministral-3-14b-2512,Ministral 3 14B 2512,mistralai,mistralai,,True,mistralai/ministral-14b-2512,6,6,openrouter
+mistralai/ministral-3-3b-2512,Ministral 3 3B 2512,mistralai,mistralai,,True,mistralai/ministral-3b-2512,6,6,openrouter
+mistralai/ministral-3-8b-2512,Ministral 3 8B 2512,mistralai,mistralai,,True,mistralai/ministral-8b-2512,6,6,openrouter
 mistralai/ministral-3b,Ministral 3B,mistralai,Mistral AI,2024-10-16,False,Ministral-3B|ministral-3b-2410,4,4,epoch
-mistralai/ministral-8b,Ministral 8B,mistralai,Mistral AI,2024-10-16,True,Ministral-8B-Instruct-2410|ministral-8b-2410,3,3,epoch
+mistralai/ministral-8b,Ministral 8B,mistralai,Mistral AI,2024-10-16,True,Ministral-8B-Instruct-2410|ministral-8b-2410,4,4,epoch|lmarena
+mistralai/mistral-7b-instruct,Mistral 7B Instruct,mistralai,mistral,,,Mistral 7B Instruct,1,1,lmarena
 mistralai/mistral-7b-v0-1,Mistral 7B v0.1,mistralai,Mistral AI,2023-09-27,True,Mistral-7B-Instruct-v0.1|Mistral-7B-v0.1,12,4,epoch
-mistralai/mistral-7b-v0-2,Mistral 7B v0.2,mistralai,Mistral AI,2023-12-11,True,Mistral-7B-Instruct-v0.2,4,0,epoch
+mistralai/mistral-7b-v0-2,Mistral 7B v0.2,mistralai,Mistral AI,2023-12-11,True,Mistral-7B-Instruct-v0.2,5,1,epoch|lmarena
 mistralai/mistral-7b-v0-3,Mistral 7B v0.3,mistralai,Mistral AI,2023-09-27,True,Mistral-7B-Instruct-v0.3|Mistral-7B-v0.3|open-mistral-7b,5,5,epoch
-mistralai/mistral-large,Mistral Large,mistralai,Mistral AI,2024-02-26,False,mistral-large-2402,6,6,epoch
+mistralai/mistral-large,Mistral Large,mistralai,Mistral AI,2024-02-26,False,mistral-large-2402,7,7,epoch|lmarena
+mistralai/mistral-large-2,Mistral Large 2,mistralai,mistral,,,Mistral Large 2 (2407),1,1,lmarena
 mistralai/mistral-large-2-jul-2024,Mistral Large 2 (Jul 2024),mistralai,Mistral AI,2024-07-24,True,Mistral-Large-Instruct-2407|mistral-large-2407,8,8,epoch
-mistralai/mistral-large-2-nov-2024,Mistral Large 2 (Nov 2024),mistralai,Mistral AI,2024-11-15,True,Mistral-Large-Instruct-2411|mistral-large-2411,6,6,epoch
-mistralai/mistral-large-3,Mistral Large 3,mistralai,Mistral AI,2025-12-02,True,mistral-large-2512,7,7,epoch
-mistralai/mistral-large-4,Mistral Large 4,mistralai,Mistral AI,2026-10-29,True,mistral-large-4-0-oss_high|mistral-large-4-0-oss_medium|mistral-large-4-0-oss_unknown,9,9,epoch
+mistralai/mistral-large-2-nov-2024,Mistral Large 2 (Nov 2024),mistralai,Mistral AI,2024-11-15,True,Mistral-Large-Instruct-2411|mistral-large-2411,12,12,epoch|lmarena|openrouter
+mistralai/mistral-large-3,Mistral Large 3,mistralai,Mistral AI,2025-12-02,True,mistral-large-2512|mistralai/mistral-large-2512,19,19,epoch|lmarena|openrouter
+mistralai/mistral-large-4,Mistral Large 4,mistralai,Mistral AI,2026-10-29,True,mistral-large-4-0-oss_high|mistral-large-4-0-oss_medium|mistral-large-4-0-oss_unknown|mistralai/mistral-large-4-0-20261006,30,30,epoch|lmarena|openrouter
 mistralai/mistral-large-4-preview,Mistral Large 4 Preview,mistralai,Mistral AI,2026-10-06,True,mistral-large-4-0_high|mistral-large-4-0_none|mistral-large-4-0_unknown,21,21,epoch
-mistralai/mistral-medium,Mistral Medium,mistralai,Mistral AI,2023-12-11,False,mistral-medium-2312,1,1,epoch
-mistralai/mistral-medium-3,Mistral Medium 3,mistralai,Mistral AI,2025-05-07,False,mistral-medium-2505,8,8,epoch
-mistralai/mistral-medium-3-1,Mistral Medium 3.1,mistralai,Mistral AI,2025-08-12,False,mistral-medium-2508,6,6,epoch
-mistralai/mistral-medium-3-5,Mistral Medium 3.5,mistralai,Mistral AI,2026-04-28,True,mistral-medium-2604,11,11,epoch
-mistralai/mistral-nemo,Mistral NeMo,mistralai,Mistral AI,2024-07-18,True,Mistral-Nemo-Base-2407|Mistral-Nemo-Instruct-2407|open-mistral-nemo-2407,8,5,epoch
-mistralai/mistral-small-3,Mistral Small 3,mistralai,Mistral AI,2025-01-25,True,mistral-small-2501|mistral-small-3-2501,4,4,epoch
+mistralai/mistral-medium,Mistral Medium,mistralai,Mistral AI,2023-12-11,False,mistral-medium-2312,2,2,epoch|lmarena
+mistralai/mistral-medium-3,Mistral Medium 3,mistralai,Mistral AI,2025-05-07,False,mistral-medium-2505,16,16,epoch|lmarena|openrouter
+mistralai/mistral-medium-3-1,Mistral Medium 3.1,mistralai,Mistral AI,2025-08-12,False,mistral-medium-2508,17,17,epoch|lmarena|openrouter
+mistralai/mistral-medium-3-5,Mistral Medium 3.5,mistralai,Mistral AI,2026-04-28,True,mistral-medium-2604|mistralai/mistral-medium-3.5-20260430,22,22,epoch|lmarena|openrouter
+mistralai/mistral-nemo,Mistral NeMo,mistralai,Mistral AI,2024-07-18,True,Mistral-Nemo-Base-2407|Mistral-Nemo-Instruct-2407|mistralai/mistral-nemo|open-mistral-nemo-2407,8,5,epoch
+mistralai/mistral-small-3,Mistral Small 3,mistralai,Mistral AI,2025-01-25,True,mistral-small-2501|mistral-small-3-2501|mistralai/mistral-small-24b-instruct-2501,5,5,epoch|lmarena
 mistralai/mistral-small-3-1,Mistral Small 3.1,mistralai,Mistral AI,2025-03-17,True,mistral-small-2503|mistral-small-3.1-2503,7,7,epoch
-mistralai/mistral-small-3-2,Mistral Small 3.2,mistralai,Mistral AI,2025-06-20,True,mistral-small-2506|mistral-small-3.2-2506,5,5,epoch
-mistralai/mistral-small-4,Mistral Small 4,mistralai,Mistral AI,2026-03-16,True,mistral-small-2603,3,3,epoch
+mistralai/mistral-small-3-1-24b,Mistral Small 3.1 24B,mistralai,mistralai,,True,mistralai/mistral-small-3.1-24b-instruct-2503,2,2,lmarena
+mistralai/mistral-small-3-2,Mistral Small 3.2,mistralai,Mistral AI,2025-06-20,True,mistral-small-2506|mistral-small-3.2-2506,7,7,epoch|lmarena
+mistralai/mistral-small-3-2-24b,Mistral Small 3.2 24B,mistralai,mistralai,,True,mistralai/mistral-small-3.2-24b-instruct-2506,7,7,openrouter
+mistralai/mistral-small-4,Mistral Small 4,mistralai,Mistral AI,2026-03-16,True,mistral-small-2603|mistralai/mistral-small-2603,13,13,epoch|openrouter
 mistralai/mistral-small-v24-09,Mistral Small v24.09,mistralai,Mistral AI,2024-09-17,True,mistral-small-2409,1,1,epoch
-mistralai/mixtral-8x22b,Mixtral 8x22B,mistralai,Mistral AI,2024-04-17,True,Mixtral-8x22B-Instruct-v0.1|Mixtral-8x22B-v0.1|open-mixtral-8x22b,7,6,epoch
-mistralai/mixtral-8x7b,Mixtral 8x7B,mistralai,Mistral AI,2023-12-11,True,Mixtral-8x7B-Instruct-v0.1|Mixtral-8x7B-v0.1|open-mixtral-8x7b,13,4,epoch
-mistralai/pixtral-12b,Pixtral 12B,mistralai,Mistral AI,2024-09-17,True,Pixtral-12B-2409,1,1,epoch
-mistralai/pixtral-large,Pixtral Large,mistralai,Mistral AI,2024-11-18,True,pixtral-large-2411,1,1,epoch
-moonshotai/kimi-k2-5,Kimi K2.5,moonshotai,Moonshot,2026-01-27,True,fireworks/kimi-k2p5|kimi-k2.5|kimi-k2.5_none,23,23,epoch
-moonshotai/kimi-k2-6,Kimi K2.6,moonshotai,Moonshot,2026-04-20,True,kimi-k2.6|kimi-k2.6_none,26,26,epoch
-moonshotai/kimi-k2-7-code,Kimi K2.7 Code,moonshotai,Moonshot,2026-06-12,True,kimi-k2.7-code,19,19,epoch
+mistralai/mixtral-8x22b,Mixtral 8x22B,mistralai,Mistral AI,2024-04-17,True,Mixtral-8x22B-Instruct-v0.1|Mixtral-8x22B-v0.1|open-mixtral-8x22b,8,7,epoch|lmarena
+mistralai/mixtral-8x7b,Mixtral 8x7B,mistralai,Mistral AI,2023-12-11,True,Mixtral-8x7B-Instruct-v0.1|Mixtral-8x7B-v0.1|open-mixtral-8x7b,14,5,epoch|lmarena
+mistralai/pixtral-12b,Pixtral 12B,mistralai,Mistral AI,2024-09-17,True,Pixtral-12B-2409,2,2,epoch|lmarena
+mistralai/pixtral-large,Pixtral Large,mistralai,Mistral AI,2024-11-18,True,pixtral-large-2411,2,2,epoch|lmarena
+moonshotai/kimi-k2-5,Kimi K2.5,moonshotai,Moonshot,2026-01-27,True,fireworks/kimi-k2p5|kimi-k2.5|kimi-k2.5_none|moonshotai/kimi-k2.5-0127,37,37,epoch|lmarena|openrouter
+moonshotai/kimi-k2-5-instant,Kimi K2.5 (Instant),moonshotai,moonshot,,,Kimi K2.5 (Instant),3,3,lmarena
+moonshotai/kimi-k2-6,Kimi K2.6,moonshotai,Moonshot,2026-04-20,True,kimi-k2.6|kimi-k2.6_none|moonshotai/kimi-k2.6-20260420,39,39,epoch|lmarena|openrouter
+moonshotai/kimi-k2-7-code,Kimi K2.7 Code,moonshotai,Moonshot,2026-06-12,True,kimi-k2.7-code|moonshotai/kimi-k2.7-code-20260612,29,29,epoch|lmarena|openrouter
 moonshotai/kimi-k2-jul-2025,Kimi K2 (Jul 2025),moonshotai,Moonshot,2025-07-12,True,Kimi-K2-Instruct|kimi-k2-0711-preview,8,8,epoch
-moonshotai/kimi-k2-sep-2025,Kimi K2 (Sep 2025),moonshotai,Moonshot,2025-09-05,True,Kimi-K2-Instruct-0905|fireworks/Kimi-K2-Instruct-0905|kimi-k2-turbo-preview|moonshotai/kimi-k2-0905,4,4,epoch
-moonshotai/kimi-k2-thinking,Kimi K2 Thinking,moonshotai,Moonshot,2025-11-06,True,accounts/fireworks/models/kimi-k2-thinking|kimi-k2-thinking|kimi-k2-thinking-turbo|moonshotai/Kimi-K2-Thinking|moonshotai/kimi-k2-thinking,12,12,epoch
-moonshotai/kimi-k3,Kimi K3,moonshotai,Moonshot,2026-07-16,True,kimi-k3_high|kimi-k3_low|kimi-k3_max|kimi-k3_unknown,32,32,epoch
-moonshotai/kimi-k3-1-pro,Kimi K3.1 Pro,moonshotai,Moonshot,2026-10-23,True,kimi-k3.1-pro-together_high|kimi-k3.1-pro-together_low|kimi-k3.1-pro-together_max|kimi-k3.1-pro_high|kimi-k3.1-pro_low|kimi-k3.1-pro_max|kimi-k3.1-pro_unknown|kimi-k3.1-pro_xhigh,23,23,epoch
+moonshotai/kimi-k2-preview,Kimi K2 Preview,moonshotai,moonshot,,,Kimi K2 Preview (0711)|Kimi K2 Preview (0905),1,1,lmarena
+moonshotai/kimi-k2-sep-2025,Kimi K2 (Sep 2025),moonshotai,Moonshot,2025-09-05,True,Kimi-K2-Instruct-0905|fireworks/Kimi-K2-Instruct-0905|kimi-k2-turbo-preview|moonshotai/kimi-k2-0905,11,11,epoch|openrouter
+moonshotai/kimi-k2-thinking,Kimi K2 Thinking,moonshotai,Moonshot,2025-11-06,True,accounts/fireworks/models/kimi-k2-thinking|kimi-k2-thinking|kimi-k2-thinking-turbo|moonshotai/Kimi-K2-Thinking|moonshotai/kimi-k2-thinking,16,16,epoch|lmarena|openrouter
+moonshotai/kimi-k3,Kimi K3,moonshotai,Moonshot,2026-07-16,True,kimi-k3_high|kimi-k3_low|kimi-k3_max|kimi-k3_unknown|moonshotai/kimi-k3-20260715,52,52,epoch|lmarena|openrouter
+moonshotai/kimi-k3-1-pro,Kimi K3.1 Pro,moonshotai,Moonshot,2026-10-23,True,kimi-k3.1-pro-together_high|kimi-k3.1-pro-together_low|kimi-k3.1-pro-together_max|kimi-k3.1-pro_high|kimi-k3.1-pro_low|kimi-k3.1-pro_max|kimi-k3.1-pro_unknown|kimi-k3.1-pro_xhigh|moonshotai/kimi-k3.1-pro-20261023,44,44,epoch|lmarena|openrouter
 mosaicml/mpt-30b,MPT-30B,mosaicml,MosaicML,2023-06-22,True,mpt-30b|mpt-30b-instruct,10,3,epoch
 mosaicml/mpt-7b,MPT-7B,mosaicml,MosaicML,2023-05-05,True,mpt-7b|mpt-7b-instruct,12,1,epoch
+motif-technologies/motif-3,Motif 3,motif-technologies,motif-technologies,,True,motif-technologies/motif-3,1,1,openrouter
+nace-ai/drex-v2-0,Drex 2.0,nace-ai,nace-ai,,,nace-ai/drex-v2.0-20261009,1,1,openrouter
+nex-agi/nex-n2-pro,Nex N2 Pro,nex-agi,nex-agi,,,nex-agi/nex-n2-pro,9,9,openrouter
 nous-research/hermes-2-theta-llama-3-70b,Hermes 2 Theta Llama-3 70B,nous-research,Nous Research,2024-06-20,True,Hermes-2-Theta-Llama-3-70B,3,3,epoch
-nvidia/nemotron-3-super,Nemotron 3 Super,nvidia,Nvidia,2026-03-11,True,nemotron-3-super,4,4,epoch
-nvidia/nemotron-3-ultra,Nemotron 3 Ultra,nvidia,Nvidia,2026-06-04,True,nemotron-3-ultra,13,13,epoch
+nousresearch/deephermes-3-llama-3-8b-preview,DeepHermes 3 - Llama-3.1 8B Preview,nousresearch,nousresearch,,,nousresearch/deephermes-3-llama-3-8b-preview,1,1,openrouter
+nousresearch/deephermes-3-mistral-24b-preview,DeepHermes 3 - Mistral 24B Preview,nousresearch,nousresearch,,,nousresearch/deephermes-3-mistral-24b-preview,1,1,openrouter
+nousresearch/hermes-4-405b,Hermes 4 405B,nousresearch,nousresearch,,True,nousresearch/hermes-4-405b,1,1,openrouter
+nousresearch/hermes-4-70b,Hermes 4 - Llama-3.1 70B,nousresearch,nousresearch,,,nousresearch/hermes-4-70b,1,1,openrouter
+nvidia/llama-2-70b-steerlm-chat,Llama 2 70B SteerLM Chat,nvidia,nvidia,,,Llama 2 70B SteerLM Chat,1,1,lmarena
+nvidia/llama-3-1-nemotron-51b-instruct,Llama 3.1 Nemotron 51B Instruct,nvidia,nvidia,,,Llama 3.1 Nemotron 51B Instruct,1,1,lmarena
+nvidia/llama-3-1-nemotron-70b-instruct,Llama-3.1-Nemotron-70B-Instruct,nvidia,Nvidia,2024-12-18,True,llama-3.1-nemotron-70b-instruct,2,2,lmarena|openrouter
+nvidia/llama-3-1-nemotron-ultra-253b-v1,Llama 3.1 Nemotron Ultra 253B v1,nvidia,nvidia,,,Llama 3.1 Nemotron Ultra 253B v1|nvidia/llama-3.1-nemotron-ultra-253b-v1,6,6,lmarena|openrouter
+nvidia/llama-3-3-nemotron-super-49b-v1,Llama 3.3 Nemotron Super 49B v1,nvidia,nvidia,,,Llama 3.3 Nemotron Super 49B v1|nvidia/llama-3.3-nemotron-super-49b-v1,2,2,lmarena|openrouter
+nvidia/llama-3-3-nemotron-super-49b-v1-5,Llama 3.3 Nemotron Super 49B v1.5,nvidia,nvidia,,,Llama 3.3 Nemotron Super 49B v1.5|nvidia/llama-3.3-nemotron-super-49b-v1.5,3,3,lmarena|openrouter
+nvidia/nemotron-3-5-lightning,Nemotron 3.5 Lightning,nvidia,nvidia,,True,nvidia/nemotron-3.5-lightning-20260807,10,10,openrouter
+nvidia/nemotron-3-5-super-vl,Nemotron 3.5 Super VL,nvidia,nvidia,,True,nvidia/nemotron-3.5-super-vl-20261015,17,17,openrouter
+nvidia/nemotron-3-nano-30b-a3b,Nemotron 3 Nano 30B A3B,nvidia,nvidia,,True,nvidia/nemotron-3-nano-30b-a3b,4,4,openrouter
+nvidia/nemotron-3-nano-omni,Nemotron 3 Nano Omni,nvidia,nvidia,,True,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428,1,1,openrouter
+nvidia/nemotron-3-super,Nemotron 3 Super,nvidia,Nvidia,2026-03-11,True,nemotron-3-super|nvidia/nemotron-3-super-120b-a12b-20230311,5,5,epoch|openrouter
+nvidia/nemotron-3-ultra,Nemotron 3 Ultra,nvidia,Nvidia,2026-06-04,True,nemotron-3-ultra|nvidia/nemotron-3-ultra-550b-a55b-20260604,31,31,epoch|lmarena|openrouter
 nvidia/nemotron-4-15b,Nemotron-4 15B,nvidia,Nvidia,2024-02-26,False,Nemotron-4 15B,8,1,epoch
+nvidia/nemotron-4-340b,Nemotron-4 340B,nvidia,Nvidia,2024-06-14,True,nemotron-4-340b-Instruct,1,1,lmarena
+nvidia/nemotron-nano-12b-v2-vl,NVIDIA Nemotron Nano 12B v2 VL,nvidia,nvidia,,,nvidia/nemotron-nano-12b-v2-vl,1,1,openrouter
+nvidia/nemotron-nano-9b-v2,NVIDIA Nemotron Nano 9B V2,nvidia,nvidia,,,nvidia/nemotron-nano-9b-v2,1,1,openrouter
+nvidia/nvidia-nemotron-3-5-lightning-30b-a3b-nvfp4,NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4),nvidia,nvidia,,,NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4),1,1,lmarena
+nvidia/nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),nvidia,nvidia,,,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),4,4,lmarena
+nvidia/nvidia-nemotron-3-nano-30b-a3b-bf16,NVIDIA-Nemotron-3-Nano-30B-A3B (BF16),nvidia,nvidia,,,NVIDIA-Nemotron-3-Nano-30B-A3B (BF16),1,1,lmarena
+nvidia/nvidia-nemotron-3-super-120b-a12b,NVIDIA-Nemotron-3-Super-120B-A12B,nvidia,nvidia,,,NVIDIA-Nemotron-3-Super-120B-A12B,1,1,lmarena
+nvidia/nvidia-nemotron-3-ultra-550b-a55b-nvfp4,NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4),nvidia,nvidia,,,NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4),1,1,lmarena
 nvidia/nvila-8b,NVILA 8B,nvidia,Nvidia,2024-12-10,True,NVILA-8B,1,1,epoch
+nvidia/nvila-internal-15b-v1,nvila-internal-15b-v1,nvidia,nvidia,,,nvila-internal-15b-v1,1,1,lmarena
+openai/chatgpt-4o-latest,ChatGPT-4o Latest,openai,openai,,,ChatGPT-4o Latest (20250326),2,2,lmarena
 openai/davinci-002,davinci-002,openai,OpenAI,2022-03-15,False,code-davinci-002|text-davinci-002,6,3,epoch
 openai/davinci-003,davinci-003,openai,OpenAI,2022-11-28,,text-davinci-003,3,3,epoch
 openai/gpt-2-1-5b,GPT-2 (1.5B),openai,OpenAI,2019-11-05,True,gpt2-xl,7,1,epoch
 openai/gpt-3-175b-davinci,GPT-3 175B (davinci),openai,OpenAI,2020-05-28,False,davinci|davinci-002,4,4,epoch
 openai/gpt-3-5-turbo-instruct,GPT-3.5 Turbo Instruct,openai,OpenAI,2023-09-18,False,gpt-3.5-turbo-instruct,1,1,epoch
-openai/gpt-3-5-turbo-jan-2024,GPT-3.5 Turbo (Jan 2024),openai,OpenAI,2024-01-25,False,gpt-3.5-turbo-0125,10,10,epoch
+openai/gpt-3-5-turbo-jan-2024,GPT-3.5 Turbo (Jan 2024),openai,OpenAI,2024-01-25,False,gpt-3.5-turbo-0125,11,11,epoch|lmarena
 openai/gpt-3-5-turbo-jun-2023,GPT-3.5 Turbo (Jun 2023),openai,OpenAI,2023-06-13,False,gpt-3.5-turbo-0613|gpt-3.5-turbo-16k-0613,7,4,epoch
-openai/gpt-3-5-turbo-nov-2023,GPT-3.5 Turbo (Nov 2023),openai,OpenAI,2023-11-06,False,gpt-3.5-turbo-1106,9,3,epoch
+openai/gpt-3-5-turbo-nov-2023,GPT-3.5 Turbo (Nov 2023),openai,OpenAI,2023-11-06,False,gpt-3.5-turbo-1106,10,4,epoch|lmarena
 openai/gpt-3-6-7b,GPT-3 6.7B,openai,OpenAI,2020-06-22,,curie,3,3,epoch
 openai/gpt-3-medium,GPT-3 Medium,openai,OpenAI,2020-06-22,,ada,3,3,epoch
 openai/gpt-3-xl-babbage,GPT-3 XL (babbage),openai,OpenAI,2020-06-22,,babbage,3,3,epoch
-openai/gpt-4-1,GPT-4.1,openai,OpenAI,2025-04-14,False,gpt-4.1-2025-04-14,23,23,epoch
-openai/gpt-4-1-mini,GPT-4.1 mini,openai,OpenAI,2025-04-14,False,gpt-4.1-mini-2025-04-14,19,19,epoch
-openai/gpt-4-1-nano,GPT-4.1 nano,openai,OpenAI,2025-04-14,False,gpt-4.1-nano-2025-04-14,16,16,epoch
-openai/gpt-4-5,GPT-4.5,openai,OpenAI,2025-02-27,False,gpt-4.5-preview-2025-02-27,16,15,epoch
-openai/gpt-4-jun-2023,GPT-4 (Jun 2023),openai,OpenAI,2023-06-13,False,gpt-4-0613|gpt-4-32k-0613,12,9,epoch
-openai/gpt-4-mar-2023,GPT-4 (Mar 2023),openai,OpenAI,2023-03-14,False,gpt-4-0314|gpt-4-32k-0314,8,4,epoch
-openai/gpt-4-turbo-apr-2024,GPT-4 Turbo (Apr 2024),openai,OpenAI,2024-04-09,False,gpt-4-turbo-2024-04-09,9,9,epoch
+openai/gpt-4-1,GPT-4.1,openai,OpenAI,2025-04-14,False,gpt-4.1-2025-04-14|openai/gpt-4.1-2025-04-14,32,32,epoch|lmarena|openrouter
+openai/gpt-4-1-mini,GPT-4.1 mini,openai,OpenAI,2025-04-14,False,gpt-4.1-mini-2025-04-14|openai/gpt-4.1-mini-2025-04-14,28,28,epoch|lmarena|openrouter
+openai/gpt-4-1-nano,GPT-4.1 nano,openai,OpenAI,2025-04-14,False,gpt-4.1-nano-2025-04-14|openai/gpt-4.1-nano-2025-04-14,25,25,epoch|lmarena|openrouter
+openai/gpt-4-5,GPT-4.5,openai,OpenAI,2025-02-27,False,gpt-4.5-preview-2025-02-27,18,17,epoch|lmarena
+openai/gpt-4-jun-2023,GPT-4 (Jun 2023),openai,OpenAI,2023-06-13,False,gpt-4-0613|gpt-4-32k-0613,13,10,epoch|lmarena
+openai/gpt-4-mar-2023,GPT-4 (Mar 2023),openai,OpenAI,2023-03-14,False,gpt-4-0314|gpt-4-32k-0314,9,5,epoch|lmarena
+openai/gpt-4-turbo-apr-2024,GPT-4 Turbo (Apr 2024),openai,OpenAI,2024-04-09,False,gpt-4-turbo-2024-04-09,11,11,epoch|lmarena
 openai/gpt-4-turbo-nov-2023,GPT-4 Turbo (Nov 2023),openai,OpenAI,2023-11-06,False,gpt-4-0125-preview|gpt-4-1106-preview|gpt-4-turbo,7,7,epoch
-openai/gpt-4o-aug-2024,GPT-4o (Aug 2024),openai,OpenAI,2024-08-06,False,gpt-4o-2024-08-06,14,14,epoch
+openai/gpt-4-turbo-preview,GPT-4 Turbo Preview,openai,openai,,,GPT-4 Turbo Preview (0125)|GPT-4 Turbo Preview (1106),1,1,lmarena
+openai/gpt-4o,GPT-4o,openai,openai,,False,openai/gpt-4o,8,8,openrouter
+openai/gpt-4o-aug-2024,GPT-4o (Aug 2024),openai,OpenAI,2024-08-06,False,gpt-4o-2024-08-06|openai/gpt-4o-2024-08-06,17,17,epoch|lmarena|openrouter
 openai/gpt-4o-jan-2025,GPT-4o (Jan 2025),openai,OpenAI,2025-01-29,False,chatgpt-4o-01-29-2025,2,2,epoch
 openai/gpt-4o-mar-2025,GPT-4o (Mar 2025),openai,OpenAI,2025-03-27,False,chatgpt-4o-03-27-2025,1,1,epoch
-openai/gpt-4o-may-2024,GPT-4o (May 2024),openai,OpenAI,2024-05-13,False,gpt-4o-2024-05-13,10,9,epoch
-openai/gpt-4o-mini,GPT-4o mini,openai,OpenAI,2024-07-18,False,gpt-4o-mini-2024-07-18,24,21,epoch
-openai/gpt-4o-nov-2024,GPT-4o (Nov 2024),openai,OpenAI,2024-11-20,False,chatgpt-4o-11-20-2024|gpt-4o-2024-11-20,23,21,epoch
+openai/gpt-4o-may-2024,GPT-4o (May 2024),openai,OpenAI,2024-05-13,False,gpt-4o-2024-05-13|openai/gpt-4o-2024-05-13,12,11,epoch|lmarena
+openai/gpt-4o-mini,GPT-4o mini,openai,OpenAI,2024-07-18,False,gpt-4o-mini-2024-07-18|openai/gpt-4o-mini|openai/gpt-4o-mini-2024-07-18,27,24,epoch|lmarena|openrouter
+openai/gpt-4o-nov-2024,GPT-4o (Nov 2024),openai,OpenAI,2024-11-20,False,chatgpt-4o-11-20-2024|gpt-4o-2024-11-20|openai/gpt-4o-2024-11-20,23,21,epoch
 openai/gpt-4v,GPT-4V,openai,OpenAI,2023-11-06,False,gpt-4-1106-vision-preview,1,1,epoch
-openai/gpt-5,GPT-5,openai,OpenAI,2025-08-07,False,gpt-5-2025-08-07_high|gpt-5-2025-08-07_low|gpt-5-2025-08-07_medium|gpt-5-2025-08-07_minimal|gpt-5-2025-08-07_unknown|gpt-5-chat,40,40,epoch
-openai/gpt-5-1,GPT-5.1,openai,OpenAI,2025-11-13,False,gpt-5.1-2025-11-13_high|gpt-5.1-2025-11-13_low|gpt-5.1-2025-11-13_medium|gpt-5.1-2025-11-13_none|gpt-5.1-2025-11-13_unknown,29,29,epoch
-openai/gpt-5-1-codex,GPT-5.1-Codex,openai,OpenAI,2025-11-12,False,gpt-5.1-codex,3,3,epoch
-openai/gpt-5-1-codex-max,GPT-5.1-Codex-Max,openai,OpenAI,2025-11-19,False,gpt-5.1-codex-max|gpt-5.1-codex-max_xhigh,4,4,epoch
-openai/gpt-5-1-codex-mini,GPT-5.1-Codex-mini,openai,OpenAI,2025-11-12,False,gpt-5.1-codex-mini,2,2,epoch
-openai/gpt-5-2,GPT-5.2,openai,OpenAI,2025-12-11,False,gpt-5.2-2025-12-11_high|gpt-5.2-2025-12-11_low|gpt-5.2-2025-12-11_medium|gpt-5.2-2025-12-11_none|gpt-5.2-2025-12-11_unknown|gpt-5.2-2025-12-11_xhigh|robin-alpha-next-2025-11-24_high|robin-alpha-next-2025-11-24_xhigh,36,36,epoch
-openai/gpt-5-2-codex,GPT-5.2 Codex,openai,OpenAI,2025-12-18,False,gpt-5.2-codex,3,3,epoch
-openai/gpt-5-2-pro,GPT-5.2 Pro,openai,OpenAI,2025-12-11,False,gpt-5.2-pro-2025-12-11|gpt-5.2-pro-2025-12-11-webapp|gpt-5.2-pro-2025-12-11_high|gpt-5.2-pro-2025-12-11_medium|gpt-5.2-pro-2025-12-11_xhigh|robin-alpha-pro-2025-11-24|robin-alpha-pro-2025-11-24_high|robin-alpha-pro-2025-11-24_xhigh,8,8,epoch
-openai/gpt-5-3-codex,GPT-5.3 Codex,openai,OpenAI,2026-02-05,False,gpt-5.3-codex|gpt-5.3-codex_high|gpt-5.3-codex_xhigh,8,8,epoch
-openai/gpt-5-4,GPT-5.4,openai,OpenAI,2026-03-05,False,gpt-5.4-2026-03-05_high|gpt-5.4-2026-03-05_low|gpt-5.4-2026-03-05_medium|gpt-5.4-2026-03-05_none|gpt-5.4-2026-03-05_unknown|gpt-5.4-2026-03-05_xhigh,39,39,epoch
-openai/gpt-5-4-mini,GPT-5.4 Mini,openai,OpenAI,2026-03-17,False,gpt-5.4-mini-2026-03-17_high|gpt-5.4-mini-2026-03-17_low|gpt-5.4-mini-2026-03-17_medium|gpt-5.4-mini-2026-03-17_none|gpt-5.4-mini-2026-03-17_unknown|gpt-5.4-mini-2026-03-17_xhigh,22,22,epoch
-openai/gpt-5-4-nano,GPT-5.4 Nano,openai,OpenAI,2026-03-17,False,gpt-5.4-nano-2026-03-17_high|gpt-5.4-nano-2026-03-17_low|gpt-5.4-nano-2026-03-17_medium|gpt-5.4-nano-2026-03-17_none|gpt-5.4-nano-2026-03-17_unknown|gpt-5.4-nano-2026-03-17_xhigh,19,19,epoch
-openai/gpt-5-4-pro,GPT-5.4 Pro,openai,OpenAI,2026-03-05,False,gpt-5.4-pro-2026-03-05-web-app|gpt-5.4-pro-2026-03-05_none|gpt-5.4-pro-2026-03-05_unknown|gpt-5.4-pro-2026-03-05_xhigh,15,15,epoch
-openai/gpt-5-5,GPT-5.5,openai,OpenAI,2026-04-23,False,gpt-5.5-pre-release_xhigh|gpt-5.5_high|gpt-5.5_low|gpt-5.5_medium|gpt-5.5_none|gpt-5.5_unknown|gpt-5.5_xhigh,41,41,epoch
-openai/gpt-5-5-instant,GPT-5.5 Instant,openai,OpenAI,2026-05-05,False,gpt-5.5-instant,6,6,epoch
-openai/gpt-5-5-pro,GPT-5.5 Pro,openai,OpenAI,2026-04-23,False,gpt-5.5-pro-pre-release_high|gpt-5.5-pro-pre-release_xhigh|gpt-5.5-pro_high|gpt-5.5-pro_unknown|gpt-5.5-pro_xhigh,14,14,epoch
-openai/gpt-5-6-luna,GPT-5.6 Luna,openai,OpenAI,2026-07-09,False,gpt-5.6-luna_high|gpt-5.6-luna_low|gpt-5.6-luna_max|gpt-5.6-luna_medium|gpt-5.6-luna_none|gpt-5.6-luna_unknown|gpt-5.6-luna_xhigh,29,29,epoch
-openai/gpt-5-6-sol,GPT-5.6 Sol,openai,OpenAI,2026-07-09,False,gpt-5.6-sol_high|gpt-5.6-sol_low|gpt-5.6-sol_max|gpt-5.6-sol_medium|gpt-5.6-sol_none|gpt-5.6-sol_promax|gpt-5.6-sol_prounknown|gpt-5.6-sol_proxhigh|gpt-5.6-sol_unknown|gpt-5.6-sol_xhigh,39,39,epoch
-openai/gpt-5-6-terra,GPT-5.6 Terra,openai,OpenAI,2026-07-09,False,gpt-5.6-terra_high|gpt-5.6-terra_low|gpt-5.6-terra_max|gpt-5.6-terra_medium|gpt-5.6-terra_none|gpt-5.6-terra_unknown|gpt-5.6-terra_xhigh,28,28,epoch
-openai/gpt-5-codex,GPT-5-Codex,openai,OpenAI,2025-09-15,False,gpt-5-codex|gpt-5-codex_high,2,2,epoch
-openai/gpt-5-mini,GPT-5 mini,openai,OpenAI,2025-08-07,False,gpt-5-mini-2025-08-07_high|gpt-5-mini-2025-08-07_low|gpt-5-mini-2025-08-07_medium|gpt-5-mini-2025-08-07_minimal|gpt-5-mini-2025-08-07_unknown,29,29,epoch
-openai/gpt-5-nano,GPT-5 nano,openai,OpenAI,2025-08-07,False,gpt-5-nano-2025-08-07_high|gpt-5-nano-2025-08-07_low|gpt-5-nano-2025-08-07_medium|gpt-5-nano-2025-08-07_minimal|gpt-5-nano-2025-08-07_unknown,21,21,epoch
-openai/gpt-5-pro,GPT-5 Pro,openai,OpenAI,2025-10-07,False,gpt-5-pro-2025-10-06_high|gpt-5-pro-2025-10-06_medium|gpt-5-pro-2025-10-06_unknown,12,12,epoch
-openai/gpt-6-1-sol,GPT-6.1 Sol,openai,OpenAI,2026-09-29,False,gpt-6.1-sol_high|gpt-6.1-sol_low|gpt-6.1-sol_max|gpt-6.1-sol_medium|gpt-6.1-sol_unknown|gpt-6.1-sol_xhigh,33,33,epoch
-openai/gpt-6-1-terra,GPT-6.1 Terra,openai,OpenAI,2026-10-26,False,gpt-6.1-terra_high|gpt-6.1-terra_low|gpt-6.1-terra_max|gpt-6.1-terra_medium|gpt-6.1-terra_none|gpt-6.1-terra_unknown|gpt-6.1-terra_xhigh,23,23,epoch
-openai/gpt-6-2-astra,GPT-6.2 Astra,openai,OpenAI,2026-11-17,False,gpt-6.2-astra_high|gpt-6.2-astra_low|gpt-6.2-astra_max|gpt-6.2-astra_medium|gpt-6.2-astra_promax|gpt-6.2-astra_unknown|gpt-6.2-astra_xhigh,25,25,epoch
-openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh,24,24,epoch
-openai/gpt-6-astra,GPT-6 Astra,openai,OpenAI,2026-09-03,False,gpt-6-astra_high|gpt-6-astra_low|gpt-6-astra_max|gpt-6-astra_medium|gpt-6-astra_none|gpt-6-astra_promax|gpt-6-astra_unknown|gpt-6-astra_xhigh,40,40,epoch
-openai/gpt-6-luna,GPT-6 Luna,openai,OpenAI,2026-09-22,False,gpt-6-luna_high|gpt-6-luna_low|gpt-6-luna_max|gpt-6-luna_medium|gpt-6-luna_none|gpt-6-luna_unknown|gpt-6-luna_xhigh,26,26,epoch
-openai/gpt-6-sol,GPT-6 Sol,openai,OpenAI,2026-09-22,False,gpt-6-sol_high|gpt-6-sol_low|gpt-6-sol_max|gpt-6-sol_medium|gpt-6-sol_none|gpt-6-sol_unknown|gpt-6-sol_xhigh,30,30,epoch
-openai/gpt-oss-120b,gpt-oss-120b,openai,OpenAI,2025-08-05,True,chutes/gpt-oss-120b|chutes/gpt-oss-120b_high|gpt-oss-120b|gpt-oss-120b_high|gpt-oss-120b_low|gpt-oss-120b_medium|gpt-oss-120b_unknown|openai/gpt-oss-120b_high|openai/gpt-oss-120b_low,20,20,epoch
-openai/gpt-oss-20b,gpt-oss-20b,openai,OpenAI,2025-08-05,True,gpt-oss-20b|gpt-oss-20b_high|gpt-oss-20b_low|gpt-oss-20b_medium|gpt-oss-20b_unknown,10,10,epoch
+openai/gpt-5,GPT-5,openai,OpenAI,2025-08-07,False,gpt-5-2025-08-07_high|gpt-5-2025-08-07_low|gpt-5-2025-08-07_medium|gpt-5-2025-08-07_minimal|gpt-5-2025-08-07_unknown|gpt-5-chat|openai/gpt-5-2025-08-07,54,54,epoch|lmarena|openrouter
+openai/gpt-5-1,GPT-5.1,openai,OpenAI,2025-11-13,False,gpt-5.1-2025-11-13_high|gpt-5.1-2025-11-13_low|gpt-5.1-2025-11-13_medium|gpt-5.1-2025-11-13_none|gpt-5.1-2025-11-13_unknown|openai/gpt-5.1-20251113,44,44,epoch|lmarena|openrouter
+openai/gpt-5-1-codex,GPT-5.1-Codex,openai,OpenAI,2025-11-12,False,gpt-5.1-codex|openai/gpt-5.1-codex-20251113,9,9,epoch|lmarena|openrouter
+openai/gpt-5-1-codex-max,GPT-5.1-Codex-Max,openai,OpenAI,2025-11-19,False,gpt-5.1-codex-max|gpt-5.1-codex-max_xhigh|openai/gpt-5.1-codex-max-20251204,4,4,epoch
+openai/gpt-5-1-codex-mini,GPT-5.1-Codex-mini,openai,OpenAI,2025-11-12,False,gpt-5.1-codex-mini|openai/gpt-5.1-codex-mini-20251113,11,11,epoch|lmarena|openrouter
+openai/gpt-5-2,GPT-5.2,openai,OpenAI,2025-12-11,False,gpt-5.2-2025-12-11_high|gpt-5.2-2025-12-11_low|gpt-5.2-2025-12-11_medium|gpt-5.2-2025-12-11_none|gpt-5.2-2025-12-11_unknown|gpt-5.2-2025-12-11_xhigh|openai/gpt-5.2-20251211|robin-alpha-next-2025-11-24_high|robin-alpha-next-2025-11-24_xhigh,49,49,epoch|lmarena|openrouter
+openai/gpt-5-2-chat,GPT-5.2 Chat,openai,openai,,False,openai/gpt-5.2-chat-20251211,2,2,lmarena
+openai/gpt-5-2-codex,GPT-5.2 Codex,openai,OpenAI,2025-12-18,False,gpt-5.2-codex|openai/gpt-5.2-codex-20260114,3,3,epoch|lmarena
+openai/gpt-5-2-pro,GPT-5.2 Pro,openai,OpenAI,2025-12-11,False,gpt-5.2-pro-2025-12-11|gpt-5.2-pro-2025-12-11-webapp|gpt-5.2-pro-2025-12-11_high|gpt-5.2-pro-2025-12-11_medium|gpt-5.2-pro-2025-12-11_xhigh|openai/gpt-5.2-pro-20251211|robin-alpha-pro-2025-11-24|robin-alpha-pro-2025-11-24_high|robin-alpha-pro-2025-11-24_xhigh,8,8,epoch
+openai/gpt-5-3-chat,GPT-5.3 Chat,openai,openai,,,GPT-5.3 Chat,1,1,lmarena
+openai/gpt-5-3-codex,GPT-5.3 Codex,openai,OpenAI,2026-02-05,False,gpt-5.3-codex|gpt-5.3-codex_high|gpt-5.3-codex_xhigh|openai/gpt-5.3-codex-20260224,17,17,epoch|openrouter
+openai/gpt-5-4,GPT-5.4,openai,OpenAI,2026-03-05,False,gpt-5.4-2026-03-05_high|gpt-5.4-2026-03-05_low|gpt-5.4-2026-03-05_medium|gpt-5.4-2026-03-05_none|gpt-5.4-2026-03-05_unknown|gpt-5.4-2026-03-05_xhigh|openai/gpt-5.4-20260305,52,52,epoch|lmarena|openrouter
+openai/gpt-5-4-mini,GPT-5.4 Mini,openai,OpenAI,2026-03-17,False,gpt-5.4-mini-2026-03-17_high|gpt-5.4-mini-2026-03-17_low|gpt-5.4-mini-2026-03-17_medium|gpt-5.4-mini-2026-03-17_none|gpt-5.4-mini-2026-03-17_unknown|gpt-5.4-mini-2026-03-17_xhigh|openai/gpt-5.4-mini-20260317,26,26,epoch|lmarena|openrouter
+openai/gpt-5-4-nano,GPT-5.4 Nano,openai,OpenAI,2026-03-17,False,gpt-5.4-nano-2026-03-17_high|gpt-5.4-nano-2026-03-17_low|gpt-5.4-nano-2026-03-17_medium|gpt-5.4-nano-2026-03-17_none|gpt-5.4-nano-2026-03-17_unknown|gpt-5.4-nano-2026-03-17_xhigh|openai/gpt-5.4-nano-20260317,22,22,epoch|lmarena|openrouter
+openai/gpt-5-4-pro,GPT-5.4 Pro,openai,OpenAI,2026-03-05,False,gpt-5.4-pro-2026-03-05-web-app|gpt-5.4-pro-2026-03-05_none|gpt-5.4-pro-2026-03-05_unknown|gpt-5.4-pro-2026-03-05_xhigh|openai/gpt-5.4-pro-20260305,15,15,epoch
+openai/gpt-5-5,GPT-5.5,openai,OpenAI,2026-04-23,False,gpt-5.5-pre-release_xhigh|gpt-5.5_high|gpt-5.5_low|gpt-5.5_medium|gpt-5.5_none|gpt-5.5_unknown|gpt-5.5_xhigh|openai/gpt-5.5-20260423,54,54,epoch|lmarena|openrouter
+openai/gpt-5-5-instant,GPT-5.5 Instant,openai,OpenAI,2026-05-05,False,gpt-5.5-instant,9,9,epoch|lmarena
+openai/gpt-5-5-pro,GPT-5.5 Pro,openai,OpenAI,2026-04-23,False,gpt-5.5-pro-pre-release_high|gpt-5.5-pro-pre-release_xhigh|gpt-5.5-pro_high|gpt-5.5-pro_unknown|gpt-5.5-pro_xhigh|openai/gpt-5.5-pro-20260423,14,14,epoch
+openai/gpt-5-6-luna,GPT-5.6 Luna,openai,OpenAI,2026-07-09,False,gpt-5.6-luna_high|gpt-5.6-luna_low|gpt-5.6-luna_max|gpt-5.6-luna_medium|gpt-5.6-luna_none|gpt-5.6-luna_unknown|gpt-5.6-luna_xhigh|openai/gpt-5.6-luna-20260709,44,44,epoch|lmarena|openrouter
+openai/gpt-5-6-luna-pro,GPT-5.6 Luna Pro,openai,openai,,False,openai/gpt-5.6-luna-pro-20260709,2,2,openrouter
+openai/gpt-5-6-sol,GPT-5.6 Sol,openai,OpenAI,2026-07-09,False,gpt-5.6-sol_high|gpt-5.6-sol_low|gpt-5.6-sol_max|gpt-5.6-sol_medium|gpt-5.6-sol_none|gpt-5.6-sol_promax|gpt-5.6-sol_prounknown|gpt-5.6-sol_proxhigh|gpt-5.6-sol_unknown|gpt-5.6-sol_xhigh|openai/gpt-5.6-sol-20260709|openai/gpt-5.6-sol-pro-20260709,49,49,epoch|lmarena|openrouter
+openai/gpt-5-6-terra,GPT-5.6 Terra,openai,OpenAI,2026-07-09,False,gpt-5.6-terra_high|gpt-5.6-terra_low|gpt-5.6-terra_max|gpt-5.6-terra_medium|gpt-5.6-terra_none|gpt-5.6-terra_unknown|gpt-5.6-terra_xhigh|openai/gpt-5.6-terra-20260709,40,40,epoch|lmarena|openrouter
+openai/gpt-5-codex,GPT-5-Codex,openai,OpenAI,2025-09-15,False,gpt-5-codex|gpt-5-codex_high,3,3,epoch|openrouter
+openai/gpt-5-image,GPT-5 Image,openai,openai,,False,openai/gpt-5-image,0,0,
+openai/gpt-5-image-mini,GPT-Image-1 Mini,openai,openai,,,openai/gpt-5-image-mini,0,0,
+openai/gpt-5-mini,GPT-5 mini,openai,OpenAI,2025-08-07,False,gpt-5-mini-2025-08-07_high|gpt-5-mini-2025-08-07_low|gpt-5-mini-2025-08-07_medium|gpt-5-mini-2025-08-07_minimal|gpt-5-mini-2025-08-07_unknown|openai/gpt-5-mini-2025-08-07,42,42,epoch|lmarena|openrouter
+openai/gpt-5-nano,GPT-5 nano,openai,OpenAI,2025-08-07,False,gpt-5-nano-2025-08-07_high|gpt-5-nano-2025-08-07_low|gpt-5-nano-2025-08-07_medium|gpt-5-nano-2025-08-07_minimal|gpt-5-nano-2025-08-07_unknown|openai/gpt-5-nano-2025-08-07,32,32,epoch|lmarena|openrouter
+openai/gpt-5-pro,GPT-5 Pro,openai,OpenAI,2025-10-07,False,gpt-5-pro-2025-10-06_high|gpt-5-pro-2025-10-06_medium|gpt-5-pro-2025-10-06_unknown|openai/gpt-5-pro-2025-10-06,12,12,epoch
+openai/gpt-6-1-sol,GPT-6.1 Sol,openai,OpenAI,2026-09-29,False,gpt-6.1-sol_high|gpt-6.1-sol_low|gpt-6.1-sol_max|gpt-6.1-sol_medium|gpt-6.1-sol_unknown|gpt-6.1-sol_xhigh|openai/gpt-6.1-sol-20260929,53,53,epoch|lmarena|openrouter
+openai/gpt-6-1-terra,GPT-6.1 Terra,openai,OpenAI,2026-10-26,False,gpt-6.1-terra_high|gpt-6.1-terra_low|gpt-6.1-terra_max|gpt-6.1-terra_medium|gpt-6.1-terra_none|gpt-6.1-terra_unknown|gpt-6.1-terra_xhigh|openai/gpt-6.1-terra-20261026,35,35,epoch|lmarena|openrouter
+openai/gpt-6-2-astra,GPT-6.2 Astra,openai,OpenAI,2026-11-17,False,gpt-6.2-astra_high|gpt-6.2-astra_low|gpt-6.2-astra_max|gpt-6.2-astra_medium|gpt-6.2-astra_promax|gpt-6.2-astra_unknown|gpt-6.2-astra_xhigh|openai/gpt-6.2-astra-20261117|openai/gpt-6.2-astra-pro-20261117,37,37,epoch|lmarena|openrouter
+openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh|openai/gpt-6.2-sol-20261117,36,36,epoch|lmarena|openrouter
+openai/gpt-6-astra,GPT-6 Astra,openai,OpenAI,2026-09-03,False,gpt-6-astra_high|gpt-6-astra_low|gpt-6-astra_max|gpt-6-astra_medium|gpt-6-astra_none|gpt-6-astra_promax|gpt-6-astra_unknown|gpt-6-astra_xhigh|openai/gpt-6-astra-20260903|openai/gpt-6-astra-pro-20260903,54,54,epoch|lmarena|openrouter
+openai/gpt-6-luna,GPT-6 Luna,openai,OpenAI,2026-09-22,False,gpt-6-luna_high|gpt-6-luna_low|gpt-6-luna_max|gpt-6-luna_medium|gpt-6-luna_none|gpt-6-luna_unknown|gpt-6-luna_xhigh|openai/gpt-6-luna-20260922,40,40,epoch|lmarena|openrouter
+openai/gpt-6-luna-decisions,GPT-6 Luna Decisions,openai,OpenAI,2026-09-22,False,gpt-6-luna-decisions,1,1,openrouter
+openai/gpt-6-luna-pro,GPT-6 Luna Pro,openai,openai,,False,openai/gpt-6-luna-pro-20260922,2,2,openrouter
+openai/gpt-6-sol,GPT-6 Sol,openai,OpenAI,2026-09-22,False,gpt-6-sol_high|gpt-6-sol_low|gpt-6-sol_max|gpt-6-sol_medium|gpt-6-sol_none|gpt-6-sol_unknown|gpt-6-sol_xhigh|openai/gpt-6-sol-20260922,43,43,epoch|lmarena|openrouter
+openai/gpt-image-1,GPT-Image-1,openai,openai,,,openai/gpt-image-1,0,0,
+openai/gpt-oss-120b,gpt-oss-120b,openai,OpenAI,2025-08-05,True,chutes/gpt-oss-120b|chutes/gpt-oss-120b_high|gpt-oss-120b|gpt-oss-120b_high|gpt-oss-120b_low|gpt-oss-120b_medium|gpt-oss-120b_unknown|openai/gpt-oss-120b|openai/gpt-oss-120b_high|openai/gpt-oss-120b_low,37,37,epoch|lmarena|openrouter
+openai/gpt-oss-20b,gpt-oss-20b,openai,OpenAI,2025-08-05,True,gpt-oss-20b|gpt-oss-20b_high|gpt-oss-20b_low|gpt-oss-20b_medium|gpt-oss-20b_unknown|openai/gpt-oss-20b,16,16,epoch|lmarena|openrouter
 openai/instructgpt-1-3b,InstructGPT 1.3B,openai,OpenAI,2022-01-27,False,text-babbage-001,3,3,epoch
 openai/instructgpt-175b,InstructGPT 175B,openai,OpenAI,2022-01-27,False,text-davinci-001,13,0,epoch
 openai/instructgpt-350m,InstructGPT 350M,openai,OpenAI,2022-01-27,,text-ada-001,3,3,epoch
 openai/instructgpt-6b,InstructGPT 6B,openai,OpenAI,2022-01-27,False,text-curie-001,3,3,epoch
-openai/o1,o1,openai,OpenAI,2024-12-17,False,o1-2024-12-17_high|o1-2024-12-17_low|o1-2024-12-17_medium|o1-2024-12-17_unknown,24,23,epoch
-openai/o1-mini,o1-mini,openai,OpenAI,2024-09-12,False,o1-mini-2024-09-12_high|o1-mini-2024-09-12_low|o1-mini-2024-09-12_medium|o1-mini-2024-09-12_unknown,13,12,epoch
-openai/o1-preview,o1-preview,openai,OpenAI,2024-09-12,False,o1-preview-2024-09-12,9,8,epoch
+openai/o1,o1,openai,OpenAI,2024-12-17,False,o1-2024-12-17_high|o1-2024-12-17_low|o1-2024-12-17_medium|o1-2024-12-17_unknown,26,25,epoch|lmarena
+openai/o1-mini,o1-mini,openai,OpenAI,2024-09-12,False,o1-mini-2024-09-12_high|o1-mini-2024-09-12_low|o1-mini-2024-09-12_medium|o1-mini-2024-09-12_unknown,14,13,epoch|lmarena
+openai/o1-preview,o1-preview,openai,OpenAI,2024-09-12,False,o1-preview-2024-09-12,10,9,epoch|lmarena
 openai/o1-pro,o1-pro,openai,OpenAI,2025-03-19,False,o1-pro-2025-03-19|o1-pro-2025-03-19_low,3,3,epoch
-openai/o3,o3,openai,OpenAI,2025-04-16,False,o3-2025-04-16_high|o3-2025-04-16_low|o3-2025-04-16_medium|o3-2025-04-16_unknown,33,33,epoch
-openai/o3-mini,o3-mini,openai,OpenAI,2025-01-31,False,o3-mini-2025-01-31_high|o3-mini-2025-01-31_low|o3-mini-2025-01-31_medium|o3-mini-2025-01-31_unknown,26,25,epoch
-openai/o3-pro,o3-pro,openai,OpenAI,2025-06-10,False,o3-pro-2025-06-10_high|o3-pro-2025-06-10_low|o3-pro-2025-06-10_medium|o3-pro-2025-06-10_unknown,9,9,epoch
-openai/o4-mini,o4-mini,openai,OpenAI,2025-04-16,False,o4-mini-2025-04-16_high|o4-mini-2025-04-16_low|o4-mini-2025-04-16_medium|o4-mini-2025-04-16_unknown,31,31,epoch
-perplexity/sonar,sonar,perplexity,Perplexity,2025-01-21,False,sonar|sonar-pro,1,1,epoch
-poolside/laguna-m-1,Laguna M.1,poolside,Poolside,2026-04-28,,laguna-m.1,3,3,epoch
-poolside/laguna-xs-2,Laguna XS.2,poolside,Poolside,2026-04-28,True,laguna-xs.2,2,2,epoch
+openai/o3,o3,openai,OpenAI,2025-04-16,False,o3-2025-04-16_high|o3-2025-04-16_low|o3-2025-04-16_medium|o3-2025-04-16_unknown|openai/o3-2025-04-16,42,42,epoch|lmarena|openrouter
+openai/o3-mini,o3-mini,openai,OpenAI,2025-01-31,False,o3-mini-2025-01-31_high|o3-mini-2025-01-31_low|o3-mini-2025-01-31_medium|o3-mini-2025-01-31_unknown,27,26,epoch|lmarena
+openai/o3-pro,o3-pro,openai,OpenAI,2025-06-10,False,o3-pro-2025-06-10_high|o3-pro-2025-06-10_low|o3-pro-2025-06-10_medium|o3-pro-2025-06-10_unknown|openai/o3-pro-2025-06-10,9,9,epoch
+openai/o4-mini,o4-mini,openai,OpenAI,2025-04-16,False,o4-mini-2025-04-16_high|o4-mini-2025-04-16_low|o4-mini-2025-04-16_medium|o4-mini-2025-04-16_unknown,39,39,epoch|lmarena|openrouter
+opengvlab/internvl2-26b,InternVL2 26B,opengvlab,opengvlab,,,InternVL2 26B,1,1,lmarena
+opengvlab/internvl2-4b,InternVL2 4B,opengvlab,opengvlab,,,InternVL2 4B,1,1,lmarena
+perplexity/pplx-decider-flash-v1-2,Decider Flash v1.2,perplexity,perplexity,,,perplexity/pplx-decider-flash-v1.2-20261016,1,1,openrouter
+perplexity/pplx-decider-flash-v1-3,Decider Flash v1.3,perplexity,perplexity,,,perplexity/pplx-decider-flash-v1.3-20261112,1,1,openrouter
+perplexity/pplx-decider-v1-2,Decider v1.2,perplexity,perplexity,,,perplexity/pplx-decider-v1.2-20261016,1,1,openrouter
+perplexity/pplx-decider-v1-3,Decider v1.3,perplexity,perplexity,,,perplexity/pplx-decider-v1.3-20261112,1,1,openrouter
+perplexity/r1-1776,R1 1776,perplexity,perplexity,,,perplexity/r1-1776,1,1,openrouter
+perplexity/sonar,sonar,perplexity,perplexity,2025-01-21,False,perplexity/sonar|perplexity/sonar-pro|sonar|sonar-pro,2,2,epoch|lmarena
+perplexity/sonar-reasoning-pro,Sonar Reasoning Pro,perplexity,perplexity,,False,perplexity/sonar-reasoning-pro,1,1,lmarena
+poolside/laguna-m-1,Laguna M.1,poolside,Poolside,2026-04-28,,laguna-m.1,3,3,epoch|lmarena
+poolside/laguna-xs-2,Laguna XS.2,poolside,Poolside,2026-04-28,True,laguna-xs.2,2,2,epoch|lmarena
 prime-intellect/intellect-1,INTELLECT-1,prime-intellect,Prime Intellect,2024-11-29,,INTELLECT-1-Instruct,7,1,epoch
-qwen/qwen-14b,Qwen-14B,qwen,Alibaba,2023-09-24,True,Qwen-14B|Qwen-14B-Chat,8,1,epoch
-qwen/qwen-3-5-flash-hosted-35b-a3b,Qwen 3.5 Flash (hosted 35B-A3B),qwen,Alibaba,2026-02-25,,qwen3.5-flash|qwen3.5-flash_none,14,14,epoch
+prime-intellect/intellect-3,INTELLECT-3,prime-intellect,prime-intellect,,,prime-intellect/intellect-3-20251126,10,10,openrouter
+qwen/qwen-14b,Qwen-14B,qwen,Alibaba,2023-09-24,True,Qwen-14B|Qwen-14B-Chat,9,2,epoch|lmarena
+qwen/qwen-3-5-flash-hosted-35b-a3b,Qwen 3.5 Flash (hosted 35B-A3B),qwen,Alibaba,2026-02-25,,qwen/qwen3.5-flash-20260224|qwen3.5-flash|qwen3.5-flash_none,15,15,epoch|lmarena
 qwen/qwen-3-5-plus-hosted-397b-a17b,Qwen 3.5 Plus (hosted 397B-A17B),qwen,Alibaba,2026-02-16,,qwen3.5-plus|qwen3.5-plus_none,15,15,epoch
-qwen/qwen-3-6-35b-a3b,Qwen 3.6 35B-A3B,qwen,Alibaba,2026-04-14,True,qwen3.6-35b-a3b|qwen3.6-35b-a3b_none,13,13,epoch
-qwen/qwen-3-6-flash,Qwen 3.6 Flash,qwen,Alibaba,2026-04-27,,qwen3.6-flash|qwen3.6-flash_none,13,13,epoch
-qwen/qwen-3-6-max-preview,Qwen 3.6 Max (Preview),qwen,Alibaba,2026-04-20,,qwen3.6-max-preview|qwen3.6-max-preview_none,13,13,epoch
-qwen/qwen-3-6-plus,Qwen 3.6 Plus,qwen,Alibaba,2026-03-31,False,qwen3.6-plus|qwen3.6-plus_none,18,18,epoch
-qwen/qwen-3-8-27b,Qwen 3.8 27B,qwen,Alibaba,2026-08-14,True,qwen3.8-27b|qwen3.8-27b_low|qwen3.8-27b_medium|qwen3.8-27b_none|qwen3.8-27b_xhigh,19,19,epoch
-qwen/qwen-3-8-max,Qwen 3.8 Max,qwen,Alibaba,2026-08-02,False,qwen3.8-max_unknown|qwen3.8-max_xhigh,19,19,epoch
+qwen/qwen-3-6-35b-a3b,Qwen 3.6 35B-A3B,qwen,Alibaba,2026-04-14,True,qwen/qwen3.6-35b-a3b-20260415|qwen3.6-35b-a3b|qwen3.6-35b-a3b_none,15,15,epoch|openrouter
+qwen/qwen-3-6-flash,Qwen 3.6 Flash,qwen,Alibaba,2026-04-27,,qwen/qwen3.6-flash|qwen3.6-flash|qwen3.6-flash_none,13,13,epoch
+qwen/qwen-3-6-max-preview,Qwen 3.6 Max (Preview),qwen,Alibaba,2026-04-20,,qwen3.6-max-preview|qwen3.6-max-preview_none,14,14,epoch|lmarena
+qwen/qwen-3-6-plus,Qwen 3.6 Plus,qwen,Alibaba,2026-03-31,False,qwen/qwen3.6-plus-04-02|qwen3.6-plus|qwen3.6-plus_none,27,27,epoch|lmarena|openrouter
+qwen/qwen-3-8-27b,Qwen 3.8 27B,qwen,Alibaba,2026-08-14,True,qwen/qwen3.8-27b-20260814|qwen3.8-27b|qwen3.8-27b_low|qwen3.8-27b_medium|qwen3.8-27b_none|qwen3.8-27b_xhigh,32,32,epoch|lmarena|openrouter
+qwen/qwen-3-8-max,Qwen 3.8 Max,qwen,Alibaba,2026-08-02,False,qwen3.8-max_unknown|qwen3.8-max_xhigh,30,30,epoch|lmarena|openrouter
 qwen/qwen-7b,Qwen-7B,qwen,Alibaba,2023-09-28,True,Qwen-7B,8,1,epoch
+qwen/qwen-audio-3-0-tts-flash,Qwen-Audio-3.0 TTS Flash,qwen,qwen,,,qwen/qwen-audio-3.0-tts-flash-20260723,0,0,
 qwen/qwen-plus-apr-2025,Qwen Plus (Apr 2025),qwen,Alibaba,2025-04-28,False,qwen-plus-2025-04-28,3,3,epoch
-qwen/qwen-plus-jan-2025,Qwen Plus (Jan 2025),qwen,Alibaba,2025-01-25,False,qwen-plus-2025-01-25,3,3,epoch
+qwen/qwen-plus-jan-2025,Qwen Plus (Jan 2025),qwen,Alibaba,2025-01-25,False,qwen-plus-2025-01-25|qwen/qwen-plus-2025-01-25,4,4,epoch|lmarena
 qwen/qwen-turbo,Qwen-Turbo,qwen,Alibaba,2024-11-01,False,qwen-turbo-2024-11-01,3,3,epoch
-qwen/qwen1-5-14b,Qwen1.5-14B,qwen,Alibaba,2024-02-04,True,qwen1.5-14B|qwen1.5-14b-chat,1,1,epoch
-qwen/qwen1-5-32b,Qwen1.5-32B,qwen,Alibaba,2024-02-04,True,qwen1.5-32B|qwen1.5-32b-chat,2,2,epoch
-qwen/qwen1-5-72b,Qwen1.5-72B,qwen,Alibaba,2024-02-04,True,qwen1.5-72b-chat,1,1,epoch
-qwen/qwen1-5-7b,Qwen1.5-7B,qwen,Alibaba,2024-02-04,True,Qwen1.5-7B|qwen1.5-7b-chat,1,1,epoch
+qwen/qwen1-5-110b,Qwen1.5-110B,qwen,Alibaba,2024-04-25,True,qwen1.5-110b-chat,1,1,lmarena
+qwen/qwen1-5-14b,Qwen1.5-14B,qwen,Alibaba,2024-02-04,True,qwen1.5-14B|qwen1.5-14b-chat,2,2,epoch|lmarena
+qwen/qwen1-5-32b,Qwen1.5-32B,qwen,Alibaba,2024-02-04,True,qwen1.5-32B|qwen1.5-32b-chat,3,3,epoch|lmarena
+qwen/qwen1-5-4b-chat,Qwen1.5-4B-Chat,qwen,alibaba,,,Qwen1.5-4B-Chat,1,1,lmarena
+qwen/qwen1-5-72b,Qwen1.5-72B,qwen,Alibaba,2024-02-04,True,qwen1.5-72b-chat,2,2,epoch|lmarena
+qwen/qwen1-5-7b,Qwen1.5-7B,qwen,Alibaba,2024-02-04,True,Qwen1.5-7B|qwen1.5-7b-chat,2,2,epoch|lmarena
 qwen/qwen2-5-14b,Qwen2.5-14B,qwen,Alibaba,2024-09-19,True,qwen2.5-14b-instruct,1,0,epoch
 qwen/qwen2-5-32b,Qwen2.5-32B,qwen,Alibaba,2024-09-17,True,Qwen2.5-Coder-32B-Instruct-Q8_0-GGUF|qwen2.5-32b-instruct,3,3,epoch
-qwen/qwen2-5-72b,Qwen2.5-72B,qwen,Alibaba,2024-09-19,True,Qwen2.5-72B|Qwen2.5-VL-72B-Instruct|qwen2.5-72b-instruct,21,14,epoch
+qwen/qwen2-5-72b,Qwen2.5-72B,qwen,Alibaba,2024-09-19,True,Qwen2.5-72B|Qwen2.5-VL-72B-Instruct|qwen/qwen-2.5-72b-instruct|qwen/qwen2.5-vl-72b-instruct|qwen2.5-72b-instruct,24,17,epoch|lmarena|openrouter
 qwen/qwen2-5-7b,Qwen2.5-7B,qwen,Alibaba,2024-09-19,True,qwen2.5-7b-instruct,6,6,epoch
 qwen/qwen2-5-coder-1-5b,Qwen2.5-Coder (1.5B),qwen,Alibaba,2024-09-18,True,Qwen2.5-Coder-1.5B,6,1,epoch
 qwen/qwen2-5-coder-32b,Qwen2.5-Coder-32B,qwen,Alibaba,2024-09-18,True,Qwen2.5-Coder-32B,6,1,epoch
-qwen/qwen2-5-coder-32b-instruct,Qwen2.5-Coder-32B-Instruct,qwen,Alibaba,2024-11-21,True,Qwen2.5-Coder-32B-Instruct,3,2,epoch
+qwen/qwen2-5-coder-32b-instruct,Qwen2.5-Coder-32B-Instruct,qwen,Alibaba,2024-11-21,True,Qwen2.5-Coder-32B-Instruct|qwen/qwen-2.5-coder-32b-instruct,4,3,epoch|lmarena
 qwen/qwen2-5-coder-7b,Qwen2.5-Coder (7B),qwen,Alibaba,2024-09-18,True,Qwen2.5-Coder-7B|Qwen2.5-Coder-7B-Instruct,6,1,epoch
-qwen/qwen2-5-max,Qwen2.5-Max,qwen,Alibaba,2025-01-25,False,qwen-max-2025-01-25|qwen2.5-max,9,9,epoch
-qwen/qwen2-72b,Qwen2-72B,qwen,Alibaba,2024-06-07,True,qwen2-72b-instruct,7,7,epoch
+qwen/qwen2-5-max,Qwen2.5-Max,qwen,Alibaba,2025-01-25,False,qwen-max-2025-01-25|qwen2.5-max,10,10,epoch|lmarena
+qwen/qwen2-5-plus,Qwen2.5-Plus,qwen,alibaba,,,Qwen2.5-Plus (1127),1,1,lmarena
+qwen/qwen2-5-vl-32b-instruct,Qwen2.5-VL-32B-Instruct,qwen,alibaba,,,Qwen2.5-VL-32B-Instruct,1,1,lmarena
+qwen/qwen2-72b,Qwen2-72B,qwen,Alibaba,2024-06-07,True,qwen2-72b-instruct,8,8,epoch|lmarena
+qwen/qwen2-vl-72b,Qwen2-VL-72B,qwen,alibaba,,,Qwen2-VL-72B,1,1,lmarena
 qwen/qwen3-1-7b,Qwen3-1.7B,qwen,Alibaba,2025-04-29,True,qwen3-1.7b|qwen3-1.7b_none,2,2,epoch
-qwen/qwen3-14b,Qwen3-14B,qwen,Alibaba,2025-04-28,True,chutes/Qwen3-14B|qwen3-14b|qwen3-14b_none,8,8,epoch
-qwen/qwen3-235b-a22b,Qwen3-235B-A22B,qwen,Alibaba,2025-04-28,True,Qwen3-235B-A22B|chutes/Qwen3-235B-A22B|qwen3-235b-a22b,10,10,epoch
-qwen/qwen3-235b-a22b-instruct-jul-2025,Qwen3-235B-A22B-Instruct (Jul 2025),qwen,Alibaba,2025-07-25,True,Qwen3-235B-A22B-Instruct-2507|parasail-qwen3-235b-a22b-instruct-2507,8,8,epoch
-qwen/qwen3-235b-a22b-thinking-jul-2025,Qwen3-235B-A22B-Thinking (Jul 2025),qwen,Alibaba,2025-07-25,True,Qwen/Qwen3-235B-A22B-Thinking-2507|Qwen3-235B-A22B-Thinking-2507|accounts/fireworks/models/qwen3-235b-a22b-thinking-2507|chutes/Qwen3-235B-A22B-Thinking-2507|qwen/qwen3-235b-a22b-thinking-2507,15,15,epoch
-qwen/qwen3-30b-a3b,Qwen3-30B-A3B,qwen,Alibaba,2025-04-28,True,Qwen3-30B-A3B|Qwen3-30B-A3B_none|chutes/Qwen3-30B-A3B,8,8,epoch
-qwen/qwen3-30b-a3b-instruct-jul-2025,Qwen3-30B-A3B-Instruct (Jul 2025),qwen,Alibaba,2025-07-29,True,qwen3-30b-a3b-instruct-2507,5,5,epoch
-qwen/qwen3-30b-a3b-thinking-jul-2025,Qwen3-30B-A3B-Thinking (Jul 2025),qwen,Alibaba,2025-07-30,True,qwen3-30b-a3b-thinking-2507,7,7,epoch
-qwen/qwen3-32b,Qwen3-32B,qwen,Alibaba,2025-04-28,True,Qwen3-32B|Qwen3-32B_none|chutes/Qwen3-32B,9,9,epoch
+qwen/qwen3-14b,Qwen3-14B,qwen,Alibaba,2025-04-28,True,chutes/Qwen3-14B|qwen/qwen3-14b-04-28|qwen3-14b|qwen3-14b_none,9,9,epoch|openrouter
+qwen/qwen3-235b-a22b,Qwen3-235B-A22B,qwen,Alibaba,2025-04-28,True,Qwen3-235B-A22B|chutes/Qwen3-235B-A22B|qwen3-235b-a22b,11,11,epoch|lmarena
+qwen/qwen3-235b-a22b-04-28,Qwen3-235B-A22B,qwen,qwen,,,qwen/qwen3-235b-a22b-04-28,6,6,openrouter
+qwen/qwen3-235b-a22b-instruct-jul-2025,Qwen3-235B-A22B-Instruct (Jul 2025),qwen,Alibaba,2025-07-25,True,Qwen3-235B-A22B-Instruct-2507|parasail-qwen3-235b-a22b-instruct-2507|qwen/qwen3-235b-a22b-07-25,18,18,epoch|lmarena|openrouter
+qwen/qwen3-235b-a22b-thinking-jul-2025,Qwen3-235B-A22B-Thinking (Jul 2025),qwen,Alibaba,2025-07-25,True,Qwen/Qwen3-235B-A22B-Thinking-2507|Qwen3-235B-A22B-Thinking-2507|accounts/fireworks/models/qwen3-235b-a22b-thinking-2507|chutes/Qwen3-235B-A22B-Thinking-2507|qwen/qwen3-235b-a22b-thinking-2507,24,24,epoch|lmarena|openrouter
+qwen/qwen3-30b-a3b,Qwen3-30B-A3B,qwen,Alibaba,2025-04-28,True,Qwen3-30B-A3B|Qwen3-30B-A3B_none|chutes/Qwen3-30B-A3B|qwen/qwen3-30b-a3b-04-28,15,15,epoch|lmarena|openrouter
+qwen/qwen3-30b-a3b-instruct-jul-2025,Qwen3-30B-A3B-Instruct (Jul 2025),qwen,Alibaba,2025-07-29,True,qwen/qwen3-30b-a3b-instruct-2507|qwen3-30b-a3b-instruct-2507,9,9,epoch|lmarena|openrouter
+qwen/qwen3-30b-a3b-thinking-jul-2025,Qwen3-30B-A3B-Thinking (Jul 2025),qwen,Alibaba,2025-07-30,True,qwen3-30b-a3b-thinking-2507,10,10,epoch|openrouter
+qwen/qwen3-32b,Qwen3-32B,qwen,Alibaba,2025-04-28,True,Qwen3-32B|Qwen3-32B_none|chutes/Qwen3-32B|qwen/qwen3-32b-04-28,11,11,epoch|lmarena|openrouter
 qwen/qwen3-4b,Qwen3-4B,qwen,Alibaba,2025-04-29,True,qwen3-4b|qwen3-4b_none,1,1,epoch
 qwen/qwen3-5-0-8b,Qwen3.5-0.8B,qwen,Alibaba,2026-02-24,True,qwen3.5-0.8b|qwen3.5-0.8b_none,1,1,epoch
-qwen/qwen3-5-122b-a10b,Qwen3.5-122B-A10B,qwen,Alibaba,2026-02-24,True,qwen3.5-122b-a10b_none,5,5,epoch
-qwen/qwen3-5-27b,Qwen3.5-27B,qwen,Alibaba,2026-02-24,True,qwen3.5-27B,6,6,epoch
+qwen/qwen3-5-122b-a10b,Qwen3.5-122B-A10B,qwen,Alibaba,2026-02-24,True,qwen/qwen3.5-122b-a10b-20260224|qwen3.5-122b-a10b_none,12,12,epoch|lmarena|openrouter
+qwen/qwen3-5-27b,Qwen3.5-27B,qwen,Alibaba,2026-02-24,True,qwen/qwen3.5-27b-20260224|qwen3.5-27B,10,10,epoch|lmarena|openrouter
 qwen/qwen3-5-2b,Qwen3.5-2B,qwen,Alibaba,2026-02-24,True,qwen3.5-2b_none,1,1,epoch
-qwen/qwen3-5-35b-a3b,Qwen3.5-35B-A3B,qwen,Alibaba,2026-02-24,True,qwen3.5-35b-a3b|qwen3.5-35b-a3b_none,8,8,epoch
-qwen/qwen3-5-397b-a17b,Qwen3.5 397B-A17B,qwen,Alibaba,2026-02-13,True,qwen3.5-397b-a17b|qwen3.5-397b-a17b_none,10,10,epoch
+qwen/qwen3-5-35b-a3b,Qwen3.5-35B-A3B,qwen,Alibaba,2026-02-24,True,qwen/qwen3.5-35b-a3b-20260224|qwen3.5-35b-a3b|qwen3.5-35b-a3b_none,13,13,epoch|lmarena|openrouter
+qwen/qwen3-5-397b-a17b,Qwen3.5 397B-A17B,qwen,Alibaba,2026-02-13,True,qwen/qwen3.5-397b-a17b-20260216|qwen3.5-397b-a17b|qwen3.5-397b-a17b_none,24,24,epoch|lmarena|openrouter
 qwen/qwen3-5-4b,Qwen3.5-4B,qwen,Alibaba,2026-02-24,True,qwen3.5-4b_none,2,2,epoch
-qwen/qwen3-5-9b,Qwen3.5-9B,qwen,Alibaba,2026-02-24,True,qwen3.5-9B|qwen3.5-9B_none,8,8,epoch
-qwen/qwen3-6-27b,Qwen3.6 27B,qwen,Alibaba,2026-04-22,True,qwen3.6-27b|qwen3.6-27b_none,9,9,epoch
-qwen/qwen3-7-flash,Qwen3.7 Flash,qwen,Alibaba,2026-07-27,False,qwen3.7-flash|qwen3.7-flash_none,5,5,epoch
-qwen/qwen3-7-max,Qwen3.7-Max,qwen,Alibaba,2026-05-19,False,qwen3.7-max|qwen3.7-max_none,20,20,epoch
-qwen/qwen3-7-plus,Qwen3.7-Plus,qwen,Alibaba,2026-06-02,False,qwen3.7-plus|qwen3.7-plus_none,11,11,epoch
-qwen/qwen3-8-max-0902,Qwen3.8 Max (0902),qwen,Alibaba,2026-09-01,False,qwen3.8-max-0902_unknown|qwen3.8-max-0902_xhigh,13,13,epoch
+qwen/qwen3-5-9b,Qwen3.5-9B,qwen,Alibaba,2026-02-24,True,qwen/qwen3.5-9b-20260310|qwen3.5-9B|qwen3.5-9B_none,10,10,epoch|openrouter
+qwen/qwen3-5-max-preview,Qwen3.5-Max-Preview,qwen,alibaba,,,Qwen3.5-Max-Preview,1,1,lmarena
+qwen/qwen3-5-plus-2026-02-15,Qwen3.5 Plus 2026-02-15,qwen,qwen,,False,qwen/qwen3.5-plus-20260216,8,8,openrouter
+qwen/qwen3-6-27b,Qwen3.6 27B,qwen,Alibaba,2026-04-22,True,qwen/qwen3.6-27b-20260422|qwen3.6-27b|qwen3.6-27b_none,11,11,epoch|openrouter
+qwen/qwen3-7-flash,Qwen3.7 Flash,qwen,Alibaba,2026-07-27,False,qwen/qwen3.7-flash-20260727|qwen3.7-flash|qwen3.7-flash_none,5,5,epoch
+qwen/qwen3-7-max,Qwen3.7-Max,qwen,Alibaba,2026-05-19,False,qwen/qwen3.7-max-20260520|qwen3.7-max|qwen3.7-max_none,30,30,epoch|lmarena|openrouter
+qwen/qwen3-7-max-preview,Qwen3.7-Max-Preview,qwen,alibaba,,,Qwen3.7-Max-Preview,1,1,lmarena
+qwen/qwen3-7-plus,Qwen3.7-Plus,qwen,Alibaba,2026-06-02,False,qwen/qwen3.7-plus-20260602|qwen3.7-plus|qwen3.7-plus_none,24,24,epoch|lmarena|openrouter
+qwen/qwen3-8-2-4t-a95b,Qwen3.8 2.4T A95B,qwen,qwen,,True,qwen/qwen3.8-2.4t-a95b-20260812,9,9,openrouter
+qwen/qwen3-8-flash,Qwen3.8 Flash,qwen,Alibaba,2026-08-26,True,qwen/qwen3.8-flash-20260826|qwen3.8-flash_xhigh,10,10,openrouter
+qwen/qwen3-8-flash-next,Qwen3.8-Flash-Next,qwen,alibaba,,,Qwen3.8-Flash-Next,2,2,lmarena
+qwen/qwen3-8-max-0902,Qwen3.8 Max (0902),qwen,Alibaba,2026-09-01,False,qwen/qwen3.8-max-20260902|qwen3.8-max-0902_unknown|qwen3.8-max-0902_xhigh,21,21,epoch|lmarena|openrouter
 qwen/qwen3-8b,Qwen3-8B,qwen,Alibaba,2025-04-28,True,chutes/Qwen3-8B|qwen3-8b|qwen3-8b_none,8,8,epoch
-qwen/qwen3-coder-480b-a35b,Qwen3-Coder-480B-A35B,qwen,Alibaba,2025-07-31,True,Qwen3-Coder-480B-A35B-Instruct,6,6,epoch
-qwen/qwen3-max,Qwen3-Max,qwen,Alibaba,2025-09-24,False,qwen3-max-2025-09-23,13,13,epoch
-qwen/qwen4-max,Qwen4-Max,qwen,Alibaba,2026-11-16,False,qwen4-max_high|qwen4-max_low|qwen4-max_none|qwen4-max_unknown|qwen4-max_xhigh,17,17,epoch
-qwen/qwq-32b,QwQ-32B,qwen,Alibaba,2025-03-05,True,QwQ-32B|QwQ-32B (16K thinking)|chutes/QwQ-32B,7,7,epoch
-qwen/qwq-32b-preview,QwQ-32B-Preview,qwen,Alibaba,2024-11-28,True,QwQ-32B-Preview|QwQ-32B-Preview-Q8_0-GGUF,1,1,epoch
+qwen/qwen3-coder-30b-a3b-instruct,Qwen3 Coder 30B A3B Instruct,qwen,qwen,,True,qwen/qwen3-coder-30b-a3b-instruct,4,4,openrouter
+qwen/qwen3-coder-480b-a35b,Qwen3-Coder-480B-A35B,qwen,Alibaba,2025-07-31,True,Qwen3-Coder-480B-A35B-Instruct|qwen/qwen3-coder-480b-a35b-07-25,15,15,epoch|lmarena|openrouter
+qwen/qwen3-coder-next,qwen3-coder-next,qwen,Alibaba,2026-02-02,True,qwen/qwen3-coder-next-2025-02-03|qwen3-coder-next,7,7,epoch|openrouter
+qwen/qwen3-max,Qwen3-Max,qwen,Alibaba,2025-09-24,False,qwen3-max-2025-09-23,24,24,epoch|lmarena|openrouter
+qwen/qwen3-max-preview,Qwen3-Max-Preview,qwen,alibaba,,,Qwen3-Max-Preview,1,1,lmarena
+qwen/qwen3-max-thinking,Qwen3 Max Thinking (Preview),qwen,qwen,,,qwen/qwen3-max-thinking-20260123,2,2,openrouter
+qwen/qwen3-next-80b-a3b-instruct,chutes/Qwen3-Next-80B-A3B-Instruct,qwen,Alibaba,2025-09-11,True,chutes/Qwen3-Next-80B-A3B-Instruct|deepinfra/Qwen3-Next-80B-A3B-Instruct|qwen/qwen3-next-80b-a3b-instruct-2509,5,5,epoch|lmarena|openrouter
+qwen/qwen3-next-80b-a3b-thinking,Qwen3-Next-80B-A3B-Thinking,qwen,alibaba,,,Qwen3-Next-80B-A3B-Thinking|qwen/qwen3-next-80b-a3b-thinking-2509,3,3,lmarena|openrouter
+qwen/qwen3-vl-235b-a22b-instruct,Qwen3 VL 235B A22B Instruct,qwen,qwen,,True,qwen/qwen3-vl-235b-a22b-instruct,5,5,lmarena|openrouter
+qwen/qwen3-vl-235b-a22b-thinking,Qwen3-VL-235B-A22B-Thinking,qwen,alibaba,,,Qwen3-VL-235B-A22B-Thinking|qwen/qwen3-vl-235b-a22b-thinking,3,3,lmarena|openrouter
+qwen/qwen3-vl-30b-a3b-instruct,Qwen3 VL 30B A3B Instruct,qwen,qwen,,True,qwen/qwen3-vl-30b-a3b-instruct,3,3,openrouter
+qwen/qwen3-vl-30b-a3b-thinking,Qwen3 VL 30B A3B,qwen,qwen,,,qwen/qwen3-vl-30b-a3b-thinking,1,1,openrouter
+qwen/qwen3-vl-32b-instruct,Qwen3 VL 32B,qwen,qwen,,,qwen/qwen3-vl-32b-instruct,1,1,openrouter
+qwen/qwen3-vl-8b-instruct,Qwen3 VL 8B Instruct,qwen,qwen,,True,qwen/qwen3-vl-8b-instruct,3,3,openrouter
+qwen/qwen3-vl-8b-thinking,Qwen3 VL 8B,qwen,qwen,,,qwen/qwen3-vl-8b-thinking,1,1,openrouter
+qwen/qwen4-35b-a3b,Qwen4-35B-A3B,qwen,Alibaba,2026-12-04,True,Qwen4-35B-A3B_high|Qwen4-35B-A3B_low|Qwen4-35B-A3B_none|Qwen4-35B-A3B_unknown|Qwen4-35B-A3B_xhigh|qwen/qwen4-35b-a3b-20261203,10,10,lmarena|openrouter
+qwen/qwen4-max,Qwen4-Max,qwen,Alibaba,2026-11-16,False,qwen/qwen4-max-20261115|qwen4-max_high|qwen4-max_low|qwen4-max_none|qwen4-max_unknown|qwen4-max_xhigh,26,26,epoch|lmarena|openrouter
+qwen/qwq-32b,QwQ-32B,qwen,Alibaba,2025-03-05,True,QwQ-32B|QwQ-32B (16K thinking)|chutes/QwQ-32B,8,8,epoch|lmarena
+qwen/qwq-32b-preview,QwQ-32B-Preview,qwen,Alibaba,2024-11-28,True,QwQ-32B-Preview|QwQ-32B-Preview-Q8_0-GGUF,2,2,epoch|lmarena
 qwen/qwq-plus,QWQ-Plus,qwen,Alibaba,2025-04-08,False,qwq-plus,1,1,epoch
 recursive/flint,Flint,recursive,Recursive,2026-10-21,True,flint,4,4,epoch
 recursive/flint-q4-1-gguf,Flint (Q4_1 GGUF),recursive,Recursive,2026-10-21,True,flint-int4-gguf,4,4,epoch
 reflection/beam-1-0,Beam 1.0,reflection,Reflection,2026-10-05,True,beam-1.0_high|beam-1.0_low|beam-1.0_max|beam-1.0_medium|beam-1.0_unknown|beam-1.0_xhigh,8,8,epoch
-reka-ai/reka-flash-3,Reka Flash 3,reka-ai,Reka AI,2025-03-10,True,reka-flash-3,2,2,epoch
+reflection/beam-1-0-501b-a23b,Beam 1.0 501B A23B,reflection,reflection,,True,reflection/beam-1.0-501b-a23b-20261016,21,21,lmarena|openrouter
+reka-ai/reka-flash-3,Reka Flash 3,reka-ai,Reka AI,2025-03-10,True,reka-flash-3|rekaai/reka-flash-3,3,3,epoch|openrouter
 salesforce-research/blip-2-q-former,BLIP-2 (Q-Former),salesforce-research,Salesforce Research,2023-02-06,True,blip2-opt-2.7b,1,0,epoch
 salesforce/xgen-7b,XGen-7B,salesforce,Salesforce,2023-06-27,True,xgen-7b-8k-base,8,1,epoch
+sao10k/llama-3-8b-lunaris,Llama 3 8B Lunaris,sao10k,sao10k,,True,sao10k/l3-lunaris-8b,1,1,openrouter
 shanghai-ai-lab/internvl2-40b,InternVL2-40B,shanghai-ai-lab,Shanghai AI Lab,2024-07-08,True,InternVL2-40B,1,1,epoch
 shanghai-ai-lab/internvl2-5-78b,InternVL2_5-78B,shanghai-ai-lab,Shanghai AI Lab,2024-12-06,True,InternVL2_5-78B,1,1,epoch
+sourceful/riverflow-v2-5-pro,Riverflow 2.5 Pro,sourceful,sourceful,,,sourceful/riverflow-v2.5-pro-20260605,0,0,
 stability-ai/stable-beluga-2,Stable Beluga 2,stability-ai,Stability AI,2023-07-20,True,StableBeluga2,9,1,epoch
-stepfun/step-3-7-flash,Step 3.7 Flash,stepfun,StepFun,2026-05-29,True,step-3.7-flash,3,3,epoch
-stepfun/step-5-preview,Step 5 Preview,stepfun,StepFun,2026-09-18,False,step-5-preview_high|step-5-preview_unknown,4,4,epoch
+stepfun/step-1o-turbo,Step-1o Turbo,stepfun,stepfun,,,Step-1o Turbo (202506),2,2,lmarena
+stepfun/step-1o-vision-32k-high-res,Step-1o Vision 32K (High Res),stepfun,stepfun,,,Step-1o Vision 32K (High Res),1,1,lmarena
+stepfun/step-1v-32k,Step-1V 32K,stepfun,stepfun,,,Step-1V 32K,1,1,lmarena
+stepfun/step-2-16k-exp,Step-2 16K Exp,stepfun,stepfun,,,Step-2 16K Exp (202412),1,1,lmarena
+stepfun/step-3,Step-3,stepfun,stepfun,,,Step-3,2,2,lmarena
+stepfun/step-3-5-flash,Step 3.5 Flash,stepfun,StepFun,2026-02-02,True,step-3.5-flash,2,2,lmarena|openrouter
+stepfun/step-3-7-flash,Step 3.7 Flash,stepfun,StepFun,2026-05-29,True,step-3.7-flash|stepfun/step-3.7-flash-20260528,12,12,epoch|openrouter
+stepfun/step-5,Step 5,stepfun,stepfun,,True,stepfun/step-5-20261130,8,8,openrouter
+stepfun/step-5-preview,Step 5 Preview,stepfun,StepFun,2026-09-18,False,step-5-preview_high|step-5-preview_unknown,16,16,epoch|lmarena|openrouter
+synlan/spark-x2-6,Spark-X2.6,synlan,synlan,,,Spark-X2.6,2,2,lmarena
 technology-innovation-institute/falcon-180b,Falcon-180B,technology-innovation-institute,Technology Innovation Institute,2023-09-06,True,falcon-180B,10,1,epoch
 technology-innovation-institute/falcon-2-11b,Falcon 2 11B,technology-innovation-institute,Technology Innovation Institute,2024-05-09,True,falcon-11b,5,1,epoch
 technology-innovation-institute/falcon-40b,Falcon-40B,technology-innovation-institute,Technology Innovation Institute,2023-03-15,True,falcon-40b|falcon-40b-instruct,12,3,epoch
 technology-innovation-institute/falcon-7b,Falcon-7B,technology-innovation-institute,Technology Innovation Institute,2023-04-24,True,falcon-7b,12,3,epoch
-tencent/tencent-hy4-preview,Tencent Hy4 preview,tencent,Tencent,2026-08-28,True,hy4-preview_unknown,2,2,epoch
-thinkingmachines/inkling,Inkling,thinkingmachines,Thinking Machines,2026-07-15,True,Inkling|Inkling_high|Inkling_xhigh,22,22,epoch
-thinkingmachines/inkling-2-mini,Inkling 2 Mini,thinkingmachines,Thinking Machines,2026-11-20,True,inkling-2-mini_high|inkling-2-mini_low|inkling-2-mini_medium|inkling-2-mini_minimal|inkling-2-mini_unknown|inkling-2-mini_xhigh,11,11,epoch
-thinkingmachines/inkling-2-small,Inkling 2 Small,thinkingmachines,Thinking Machines,2026-11-05,True,inkling-2-small_unknown|inkling-2-small_xhigh,6,6,epoch
-thinkingmachines/inkling-small,Inkling-Small,thinkingmachines,Thinking Machines,2026-07-15,True,inkling-small|inkling-small_high|inkling-small_low|inkling-small_medium|inkling-small_minimal|inkling-small_none|inkling-small_xhigh,13,13,epoch
+tencent/hunyuan-large,Hunyuan Large,tencent,tencent,,,Hunyuan Large (2025-02-10),1,1,lmarena
+tencent/hunyuan-large-vision,Hunyuan Large Vision,tencent,tencent,,,Hunyuan Large Vision,2,2,lmarena
+tencent/hunyuan-standard,Hunyuan Standard,tencent,tencent,,,Hunyuan Standard (2025-02-10),1,1,lmarena
+tencent/hunyuan-standard-256k,Hunyuan Standard 256K,tencent,tencent,,,Hunyuan Standard 256K,1,1,lmarena
+tencent/hunyuan-standard-vision,Hunyuan Standard Vision,tencent,tencent,,,Hunyuan Standard Vision (2024-12-31),1,1,lmarena
+tencent/hunyuan-t1,Hunyuan T1,tencent,tencent,,,Hunyuan T1 (20250711),1,1,lmarena
+tencent/hunyuan-turbo,Hunyuan Turbo,tencent,tencent,,,Hunyuan Turbo (0110),1,1,lmarena
+tencent/hunyuan-turbos,Hunyuan TurboS,tencent,tencent,,,Hunyuan TurboS (20250226)|Hunyuan TurboS (20250416),1,1,lmarena
+tencent/hunyuan-vision-1-5-thinking,Hunyuan Vision 1.5 Thinking,tencent,tencent,,,Hunyuan Vision 1.5 Thinking,2,2,lmarena
+tencent/hy-mt2-30b-a3b,Hy-MT2-30B-A3B,tencent,tencent,,True,tencent/hy-mt2-30b-a3b-20260521,1,1,openrouter
+tencent/hy3,Hy3,tencent,tencent,,True,tencent/hy3-20260706,10,10,lmarena|openrouter
+tencent/hy3-preview,Hy3 preview,tencent,tencent,,,Hy3 preview|tencent/hy3-preview-20260421,3,3,lmarena|openrouter
+tencent/hy4,Hy4,tencent,tencent,,True,tencent/hy4-20261104,18,18,lmarena|openrouter
+tencent/hy4-flash,Hy4 flash,tencent,tencent,,True,tencent/hy4-flash-20261116,12,12,openrouter
+tencent/tencent-hy4-preview,Tencent Hy4 preview,tencent,Tencent,2026-08-28,True,hy4-preview_unknown,5,5,epoch|lmarena|openrouter
+thinkingmachines/inkling,Inkling,thinkingmachines,Thinking Machines,2026-07-15,True,Inkling|Inkling_high|Inkling_xhigh|thinkingmachines/inkling-20260715,41,41,epoch|lmarena|openrouter
+thinkingmachines/inkling-2-mini,Inkling 2 Mini,thinkingmachines,Thinking Machines,2026-11-20,True,inkling-2-mini_high|inkling-2-mini_low|inkling-2-mini_medium|inkling-2-mini_minimal|inkling-2-mini_unknown|inkling-2-mini_xhigh|thinkingmachines/inkling-2-mini-20261120,23,23,epoch|lmarena|openrouter
+thinkingmachines/inkling-2-small,Inkling 2 Small,thinkingmachines,Thinking Machines,2026-11-05,True,inkling-2-small_unknown|inkling-2-small_xhigh|thinkingmachines/inkling-2-small-20261107,21,21,epoch|lmarena|openrouter
+thinkingmachines/inkling-small,Inkling-Small,thinkingmachines,Thinking Machines,2026-07-15,True,inkling-small|inkling-small_high|inkling-small_low|inkling-small_medium|inkling-small_minimal|inkling-small_none|inkling-small_xhigh|thinkingmachines/inkling-small-20260730,25,25,epoch|lmarena|openrouter
 tsinghua-university/eurus-2-7b-prime,Eurus-2-7B-PRIME,tsinghua-university,Tsinghua University,2024-12-31,True,Eurus-2-7B-PRIME,1,1,epoch
+typesafe/jev-1-14,Jev 1.14,typesafe,typesafe,,,typesafe/jev-1.14-20261014,1,1,openrouter
+unisound/u2-flash,U2 Flash,unisound,unisound,,,U2 Flash,1,1,lmarena
+unknown/alpaca-13b,Alpaca 13B,unknown,,,,Alpaca 13B,1,1,lmarena
 unknown/aria,Aria,unknown,,2024-09-30,,Aria,1,1,epoch
+unknown/athene-70b,Athene 70B,unknown,,,,Athene 70B (0725),1,1,lmarena
+unknown/athene-v2-chat,Athene V2 Chat,unknown,,,,Athene V2 Chat,1,1,lmarena
 unknown/baichuan2-13b-chat,Baichuan2-13B-Chat,unknown,,2023-09-06,,Baichuan2-13B-Chat,3,0,epoch
 unknown/bytevideollm-14b,ByteVideoLLM-14B,unknown,,2024-10-13,,ByteVideoLLM-14B,1,1,epoch
 unknown/c4ai-command-r-08-2024,c4ai-command-r-08-2024,unknown,,2024-08-30,,c4ai-command-r-08-2024,4,4,epoch
 unknown/chat-uni-vi-7b-v1-5-100k-sg-wv,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,unknown,,2024-06-20,,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,1,1,epoch
 unknown/chat-univi-7b-v1-5,Chat-UniVi-7B-v1.5,unknown,,2024-04-23,,Chat-UniVi-7B-v1.5,1,1,epoch
-unknown/chatglm2-6b,chatglm2-6b,unknown,,2023-06-24,,chatglm2-6b,9,1,epoch
+unknown/chatglm-6b,ChatGLM 6B,unknown,,,,ChatGLM 6B,1,1,lmarena
+unknown/chatglm2-6b,chatglm2-6b,unknown,,2023-06-24,,chatglm2-6b,10,2,epoch|lmarena
+unknown/chatglm3-6b,ChatGLM3 6B,unknown,,,,ChatGLM3 6B,1,1,lmarena
 unknown/codeqwen1-5-7b,CodeQwen1.5-7B,unknown,,2024-04-15,,CodeQwen1.5-7B,5,1,epoch
 unknown/codex-mini-2025-05-16,codex-mini-2025-05-16,unknown,,2025-05-16,,codex-mini-2025-05-16,2,2,epoch
 unknown/computer-use-preview-2025-03-11,computer-use-preview-2025-03-11,unknown,,2025-03-11,,computer-use-preview-2025-03-11,1,1,epoch
+unknown/dbrx-instruct-preview,DBRX Instruct Preview,unknown,,,,DBRX Instruct Preview,1,1,lmarena
 unknown/deepseek-coder-v2-lite-base,DeepSeek-Coder-V2-Lite-Base,unknown,,2024-06-13,,DeepSeek-Coder-V2-Lite-Base,5,1,epoch
 unknown/deepseek-coder-v2-lite-instruct,DeepSeek-Coder-V2-Lite-Instruct,unknown,,2024-06-13,,DeepSeek-Coder-V2-Lite-Instruct,1,0,epoch
-unknown/deepseek-r1-0528-qwen3-8b,deepseek-r1-0528-qwen3-8b,unknown,,2025-05-28,,deepseek-r1-0528-qwen3-8b,2,2,epoch
+unknown/deepseek-r1-0528-qwen3-8b,deepseek-r1-0528-qwen3-8b,unknown,,2025-05-28,,deepseek-r1-0528-qwen3-8b,3,3,epoch|openrouter
+unknown/dolphin-2-2-1-mistral-7b,Dolphin 2.2.1 Mistral 7B,unknown,,,,Dolphin 2.2.1 Mistral 7B,1,1,lmarena
 unknown/dracarys2-72b-instruct,Dracarys2-72B-Instruct,unknown,,2024-09-30,,Dracarys2-72B-Instruct,1,1,epoch
 unknown/dracarys2-llama-3-1-70b-instruct,Dracarys2-Llama-3.1-70B-Instruct,unknown,,2024-08-14,,Dracarys2-Llama-3.1-70B-Instruct,1,1,epoch
 unknown/falcon-11b-vlm,falcon-11B-vlm,unknown,,2024-05-21,,falcon-11B-vlm,1,0,epoch
+unknown/falcon-180b-chat,Falcon 180B Chat,unknown,,,,Falcon 180B Chat,1,1,lmarena
+unknown/fastchat-t5-3b,FastChat-T5 3B,unknown,,,,FastChat-T5 3B,1,1,lmarena
 unknown/gemini-robotics-er-1-5-preview,gemini-robotics-er-1.5-preview,unknown,,2025-09-26,,gemini-robotics-er-1.5-preview,1,1,epoch
+unknown/gemma-2-9b-it-simpo,Gemma 2 9B IT SimPO,unknown,,,,Gemma 2 9B IT SimPO,1,1,lmarena
 unknown/glm-4-5-fp8,chutes/GLM-4.5-FP8,unknown,,2025-07-27,,chutes/GLM-4.5-FP8,1,1,epoch
-unknown/glm-4-7-flash,glm-4.7-flash,unknown,,,,glm-4.7-flash,2,2,epoch
-unknown/glm-4-7-flash-none,glm-4.7-flash_none,unknown,,,,glm-4.7-flash_none,2,2,epoch
+unknown/gpt4all-13b-snoozy,GPT4All 13B Snoozy,unknown,,,,GPT4All 13B Snoozy,1,1,lmarena
 unknown/granite-4-0-1b,granite-4.0-1b,unknown,,2025-10-28,,granite-4.0-1b,2,2,epoch
 unknown/granite-4-0-350m,granite-4.0-350m,unknown,,2025-10-28,,granite-4.0-350m,3,3,epoch
 unknown/granite-4-0-micro,granite-4.0-micro,unknown,,2025-10-02,,granite-4.0-micro,3,3,epoch
-unknown/grok-code-fast-1,grok-code-fast-1,unknown,,2025-08-28,,grok-code-fast-1,4,4,epoch
+unknown/grok-code-fast-1,grok-code-fast-1,unknown,,2025-08-28,,grok-code-fast-1,10,10,epoch|lmarena|openrouter
+unknown/guanaco-33b,Guanaco 33B,unknown,,,,Guanaco 33B,1,1,lmarena
 unknown/instructblip-vicuna-13b,instructblip-vicuna-13b,unknown,,2023-12-25,,instructblip-vicuna-13b,1,0,epoch
 unknown/instructblip-vicuna-7b,instructblip-vicuna-7b,unknown,,2023-05-22,,instructblip-vicuna-7b,1,0,epoch
+unknown/intellect-3,INTELLECT-3,unknown,,,,INTELLECT-3,1,1,lmarena
 unknown/internlm-20b,internlm-20b,unknown,,2023-09-18,,internlm-20b,8,1,epoch
 unknown/internlm-7b,internlm-7b,unknown,,2023-07-05,,internlm-7b,9,1,epoch
 unknown/internlm-chat-20b,internlm-chat-20b,unknown,,2023-09-17,,internlm-chat-20b,3,0,epoch
+unknown/internlm2-5-20b-chat,InternLM2.5 20B Chat,unknown,,,,InternLM2.5 20B Chat,1,1,lmarena
 unknown/internvl-chat-v1-5,InternVL-Chat-V1-5,unknown,,2024-04-18,,InternVL-Chat-V1-5,1,1,epoch
 unknown/internvl-chat-vit-6b-vicuna-13b,InternVL-Chat-ViT-6B-Vicuna-13B,unknown,,2024-08-16,,InternVL-Chat-ViT-6B-Vicuna-13B,1,0,epoch
 unknown/internvl-chat-vit-6b-vicuna-7b,InternVL-Chat-ViT-6B-Vicuna-7B,unknown,,2023-12-25,,InternVL-Chat-ViT-6B-Vicuna-7B,1,0,epoch
+unknown/jamba-1-5-large,Jamba 1.5 Large,unknown,,,,Jamba 1.5 Large,1,1,lmarena
+unknown/jamba-1-5-mini,Jamba 1.5 Mini,unknown,,,,Jamba 1.5 Mini,1,1,lmarena
 unknown/kangaroo,kangaroo,unknown,,2024-11-13,,kangaroo,1,1,epoch
+unknown/koala-13b,Koala 13B,unknown,,,,Koala 13B,1,1,lmarena
 unknown/learnlm-1-5-pro-experimental,learnlm-1.5-pro-experimental,unknown,,,,learnlm-1.5-pro-experimental,1,1,epoch
 unknown/linvt,LinVT,unknown,,2024-12-06,,LinVT,1,1,epoch
 unknown/livecc-7b-instruct,LiveCC-7B-Instruct,unknown,,2024-04-12,,LiveCC-7B-Instruct,1,1,epoch
@@ -454,42 +732,56 @@ unknown/llava-video-7b-qwen2-tpo,LLaVA-Video-7B-Qwen2-TPO,unknown,,2025-01-19,,L
 unknown/long-llava-qwen2-7b,long-llava-qwen2-7b,unknown,,2024-08-30,,long-llava-qwen2-7b,1,1,epoch
 unknown/longva-7b,LongVA-7B,unknown,,2024-06-13,,LongVA-7B,2,2,epoch
 unknown/minicpm-o-2-6,MiniCPM-o-2_6,unknown,,2025-01-12,,MiniCPM-o-2_6,1,1,epoch
-unknown/minicpm-v-2-6,MiniCPM-V-2_6,unknown,,2024-08-03,,MiniCPM-V-2_6,1,1,epoch
+unknown/minicpm-v-2-6,MiniCPM-V-2_6,unknown,,2024-08-03,,MiniCPM-V-2_6,2,2,epoch|lmarena
 unknown/mistral-small-2402,mistral-small-2402,unknown,,2024-02-26,,mistral-small-2402,2,2,epoch
 unknown/ml-elephant,ml-elephant,unknown,,,,ml-elephant,1,1,epoch
 unknown/mm1-3b-chat,MM1-3B-Chat,unknown,,2024-03-14,,MM1-3B-Chat,1,0,epoch
 unknown/mm1-7b-chat,MM1-7B-Chat,unknown,,2024-03-14,,MM1-7B-Chat,1,0,epoch
 unknown/mplug-owl3-7b-241101,mPLUG-Owl3-7B-241101,unknown,,2024-11-26,,mPLUG-Owl3-7B-241101,2,2,epoch
+unknown/mpt-30b-chat,MPT 30B Chat,unknown,,,,MPT 30B Chat,1,1,lmarena
+unknown/mpt-7b-chat,MPT 7B Chat,unknown,,,,MPT 7B Chat,1,1,lmarena
+unknown/nous-hermes-2-mixtral-8x7b-dpo,Nous Hermes 2 Mixtral 8x7B DPO,unknown,,,,Nous Hermes 2 Mixtral 8x7B DPO,1,1,lmarena
 unknown/nvidia-nemotron-nano-9b-v2,nvidia-nemotron-nano-9b-v2,unknown,,2025-08-18,,nvidia-nemotron-nano-9b-v2,2,2,epoch
 unknown/open-llama-7b,open_llama_7b,unknown,,2023-06-07,,open_llama_7b,8,1,epoch
+unknown/openassistant-pythia-12b,OpenAssistant Pythia 12B,unknown,,,,OpenAssistant Pythia 12B,1,1,lmarena
+unknown/openchat-3-5,OpenChat 3.5,unknown,,,,OpenChat 3.5|OpenChat 3.5 (0106),1,1,lmarena
 unknown/openhands-lm-32b-v0-1,openhands-lm-32b-v0.1,unknown,,2024-03-26,,openhands-lm-32b-v0.1,1,1,epoch
+unknown/openhermes-2-5-mistral-7b,OpenHermes 2.5 Mistral 7B,unknown,,,,OpenHermes 2.5 Mistral 7B,1,1,lmarena
 unknown/opt-13b,opt-13b,unknown,,2022-05-11,,opt-13b,7,0,epoch
 unknown/oryx-1-5-32b,Oryx-1.5-32B,unknown,,2024-10-22,,Oryx-1.5-32B,1,1,epoch
 unknown/palm-2-l,PaLM 2-L,unknown,,2023-05-17,,PaLM 2-L,6,1,epoch
 unknown/palm-2-m,PaLM 2-M,unknown,,2023-05-17,,PaLM 2-M,7,1,epoch
 unknown/palm-2-s,PaLM 2-S,unknown,,2023-05-17,,PaLM 2-S,7,1,epoch
 unknown/palm-62b,PaLM 62B,unknown,,2022-04-04,,PaLM 62B,7,0,epoch
-unknown/phi-3-5-vision-instruct,Phi-3.5-vision-instruct,unknown,,2024-08-16,,Phi-3.5-vision-instruct,1,0,epoch
+unknown/phi-3-5-vision-instruct,Phi-3.5-vision-instruct,unknown,,2024-08-16,,Phi-3.5-vision-instruct,2,1,epoch|lmarena
 unknown/qwen-1-8b,Qwen-1_8B,unknown,,2023-11-30,,Qwen-1_8B,8,1,epoch
 unknown/qwen-vl-chat,Qwen-VL-Chat,unknown,,2023-08-20,,Qwen-VL-Chat,2,1,epoch
-unknown/qwen-vl-max,Qwen-VL-Max,unknown,,2024-01-18,,Qwen-VL-Max,2,1,epoch
+unknown/qwen-vl-max,Qwen-VL-Max,unknown,,2024-01-18,,Qwen-VL-Max,3,2,epoch|lmarena
 unknown/qwen2-5-coder-0-5b,Qwen2.5-Coder-0.5B,unknown,,2024-09-18,,Qwen2.5-Coder-0.5B,6,1,epoch
 unknown/qwen2-5-coder-14b,Qwen2.5-Coder-14B,unknown,,2024-09-18,,Qwen2.5-Coder-14B,6,1,epoch
 unknown/qwen2-5-coder-14b-instruct,Qwen2.5-Coder-14B-Instruct,unknown,,2024-11-06,,Qwen2.5-Coder-14B-Instruct,1,0,epoch
 unknown/qwen2-5-coder-3b,Qwen2.5-Coder-3B,unknown,,2024-09-18,,Qwen2.5-Coder-3B,5,1,epoch
 unknown/qwen2-5-coder-3b-instruct,Qwen2.5-Coder-3B-Instruct,unknown,,2024-11-06,,Qwen2.5-Coder-3B-Instruct,1,0,epoch
 unknown/qwen2-vl-72b-instruct,Qwen2-VL-72B-Instruct,unknown,,2024-08-29,,Qwen2-VL-72B-Instruct,2,2,epoch
-unknown/qwen2-vl-7b-instruct,Qwen2-VL-7B-Instruct,unknown,,2024-08-29,,Qwen2-VL-7B-Instruct,2,2,epoch
+unknown/qwen2-vl-7b-instruct,Qwen2-VL-7B-Instruct,unknown,,2024-08-29,,Qwen2-VL-7B-Instruct,3,3,epoch|lmarena
 unknown/qwen3-4b-instruct-2507,qwen3-4b-instruct-2507,unknown,,2025-08-06,,qwen3-4b-instruct-2507,2,2,epoch
-unknown/qwen3-coder-next,qwen3-coder-next,unknown,,2026-02-02,,qwen3-coder-next,3,3,epoch
 unknown/qwen3-coder-plus,qwen3-coder-plus,unknown,,2025-09-23,,qwen3-coder-plus,1,1,epoch
-unknown/qwen3-next-80b-a3b-instruct,chutes/Qwen3-Next-80B-A3B-Instruct,unknown,,2025-09-11,,chutes/Qwen3-Next-80B-A3B-Instruct|deepinfra/Qwen3-Next-80B-A3B-Instruct,1,1,epoch
 unknown/redpajama-incite-7b-base,RedPajama-INCITE-7B-Base,unknown,,2023-05-04,,RedPajama-INCITE-7B-Base,8,1,epoch
-unknown/seed-oss-36b-instruct,seed-oss-36b-instruct,unknown,,2025-08-20,,seed-oss-36b-instruct,2,2,epoch
+unknown/reka-core,Reka Core,unknown,,,,Reka Core (20240904),1,1,lmarena
+unknown/reka-flash,Reka Flash,unknown,,,,Reka Flash (20240904),1,1,lmarena
+unknown/reka-flash-21b,Reka Flash 21B,unknown,,,,Reka Flash 21B (20240226),1,1,lmarena
+unknown/reka-flash-21b-online-20240226,"Reka Flash 21B (Online, 20240226)",unknown,,,,"Reka Flash 21B (Online, 20240226)",1,1,lmarena
+unknown/rwkv-4-raven-14b,RWKV-4 Raven 14B,unknown,,,,RWKV-4 Raven 14B,1,1,lmarena
+unknown/seed-oss-36b-instruct,seed-oss-36b-instruct,unknown,,2025-08-20,,seed-oss-36b-instruct,4,4,epoch|openrouter
 unknown/sharegpt4video-8b,sharegpt4video-8b,unknown,,2024-05-27,,sharegpt4video-8b,1,1,epoch
 unknown/slime-llama3-8b,SliME-Llama3-8B,unknown,,2024-06-02,,SliME-Llama3-8B,1,1,epoch
+unknown/smollm2-1-7b-instruct,SmolLM2 1.7B Instruct,unknown,,,,SmolLM2 1.7B Instruct,1,1,lmarena
+unknown/snowflake-arctic-instruct,Snowflake Arctic Instruct,unknown,,,,Snowflake Arctic Instruct,1,1,lmarena
 unknown/st-llm,ST-LLM,unknown,,2024-03-28,,ST-LLM,1,1,epoch
-unknown/stablelm-tuned-alpha-7b,stablelm-tuned-alpha-7b,unknown,,2023-04-19,,stablelm-tuned-alpha-7b,6,0,epoch
+unknown/stablelm-tuned-alpha-7b,stablelm-tuned-alpha-7b,unknown,,2023-04-19,,stablelm-tuned-alpha-7b,7,1,epoch|lmarena
+unknown/starling-lm-7b-alpha,Starling LM 7B Alpha,unknown,,,,Starling LM 7B Alpha,1,1,lmarena
+unknown/starling-lm-7b-beta,Starling LM 7B Beta,unknown,,,,Starling LM 7B Beta,1,1,lmarena
+unknown/stripedhyena-nous-7b,StripedHyena Nous 7B,unknown,,,,StripedHyena Nous 7B,1,1,lmarena
 unknown/switch-base,Switch-Base,unknown,,,,Switch-Base,1,0,epoch
 unknown/switch-large,Switch-Large,unknown,,,,Switch-Large,1,0,epoch
 unknown/t5-base,T5-Base,unknown,,,,T5-Base,2,0,epoch
@@ -497,7 +789,12 @@ unknown/t5-large,T5-Large,unknown,,,,T5-Large,3,0,epoch
 unknown/t5-small,T5-Small,unknown,,,,T5-Small,2,0,epoch
 unknown/timemarker,TimeMarker,unknown,,2024-11-27,,TimeMarker,1,1,epoch
 unknown/tiny-recursion-model,tiny-recursion-model,unknown,,2025-10-06,,tiny-recursion-model,2,2,epoch
+unknown/trinity-large-preview,Trinity Large Preview,unknown,,,,Trinity Large Preview,1,1,lmarena
+unknown/tulu-2-dpo-70b,Tulu 2 DPO 70B,unknown,,,,Tulu 2 DPO 70B,1,1,lmarena
+unknown/vicuna-13b,Vicuna 13B,unknown,,,,Vicuna 13B,1,1,lmarena
 unknown/vicuna-13b-v1-1,vicuna-13b-v1.1,unknown,,2023-04-12,,vicuna-13b-v1.1,9,1,epoch
+unknown/vicuna-33b,Vicuna 33B,unknown,,,,Vicuna 33B,1,1,lmarena
+unknown/vicuna-7b,Vicuna 7B,unknown,,,,Vicuna 7B,1,1,lmarena
 unknown/video-ccam-7b-v1-2,Video-CCAM-7B-v1.2,unknown,,2024-09-29,,Video-CCAM-7B-v1.2,1,1,epoch
 unknown/video-chat2-mistral,video_chat2_mistral,unknown,,2023-11-29,,video_chat2_mistral,1,1,epoch
 unknown/video-llava-7b,Video-LLaVA-7B,unknown,,2023-11-17,,Video-LLaVA-7B,1,1,epoch
@@ -509,34 +806,58 @@ unknown/vilamp-llava-qwen,ViLAMP-llava-qwen,unknown,,2025-05-01,,ViLAMP-llava-qw
 unknown/vita,VITA,unknown,,2024-08-12,,VITA,1,1,epoch
 unknown/vita-1-5,VITA-1.5,unknown,,2024-12-20,,VITA-1.5,1,1,epoch
 unknown/yi-9b,Yi-9B,unknown,,2024-03-01,,Yi-9B,5,1,epoch
-upstage/solar-pro-3,Solar Pro 3,upstage,Upstage,2026-01-27,False,solar-pro-3,2,2,epoch
+unknown/zephyr-7b-alpha,Zephyr 7B Alpha,unknown,,,,Zephyr 7B Alpha,1,1,lmarena
+unknown/zephyr-7b-beta,Zephyr 7B Beta,unknown,,,,Zephyr 7B Beta,1,1,lmarena
+unknown/zephyr-orpo-141b-a35b-v0-1,Zephyr ORPO 141B A35B v0.1,unknown,,,,Zephyr ORPO 141B A35B v0.1,1,1,lmarena
+upstage/solar-10-7b-instruct-v1-0,SOLAR 10.7B Instruct v1.0,upstage,upstage,,,SOLAR 10.7B Instruct v1.0,1,1,lmarena
+upstage/solar-mini-4-5,Solar Mini 4.5,upstage,upstage,,False,upstage/solar-mini-4-5-20261125,12,12,openrouter
+upstage/solar-mini4,Solar Mini 4,upstage,upstage,,,upstage/solar-mini4-20260922,7,7,openrouter
+upstage/solar-pro-3,Solar Pro 3,upstage,Upstage,2026-01-27,False,solar-pro-3,3,3,epoch|openrouter
+upstage/solar-pro-4,Solar Pro 4,upstage,upstage,,False,upstage/solar-pro4-20260810,17,17,lmarena|openrouter
+x-ai/grok-2-aug-2024,Grok-2 (Aug 2024),x-ai,xAI,2024-08-13,False,grok-2-0813,1,1,lmarena
 x-ai/grok-2-dec-2024,Grok-2 (Dec 2024),x-ai,xAI,2024-12-12,False,grok-2-1212|grok-2-vision-1212,10,10,epoch
-x-ai/grok-3,Grok 3,x-ai,xAI,2025-04-09,False,grok-3|grok-3-beta,14,14,epoch
-x-ai/grok-3-mini,Grok-3 mini,x-ai,xAI,2025-04-09,False,grok-3-mini-beta_high|grok-3-mini-beta_low|grok-3-mini-beta_medium|grok-3-mini-beta_unknown|grok-3-mini_high|grok-3-mini_low|grok-3-mini_unknown,11,11,epoch
-x-ai/grok-4,Grok 4,x-ai,xAI,2025-07-09,False,grok-4-0709|grok-4-0709_high,19,18,epoch
-x-ai/grok-4-1,Grok 4.1,x-ai,xAI,2025-11-17,False,grok-4-1,2,1,epoch
-x-ai/grok-4-1-fast,Grok 4.1 Fast,x-ai,xAI,2025-11-19,False,grok-4-1-fast-non-reasoning|grok-4-1-fast-reasoning,6,6,epoch
-x-ai/grok-4-20,Grok 4.20,x-ai,xAI,2026-02-17,False,grok-4-20|grok-4.20-0309-reasoning,20,20,epoch
-x-ai/grok-4-3-beta,Grok 4.3 Beta,x-ai,xAI,2026-04-17,False,grok-4.3_high|grok-4.3_none|grok-4.3_unknown,18,18,epoch
-x-ai/grok-4-5,Grok 4.5,x-ai,xAI,2026-07-08,False,grok-4.5_high|grok-4.5_low|grok-4.5_medium|grok-4.5_unknown,28,28,epoch
-x-ai/grok-4-6,Grok 4.6,x-ai,xAI,2026-08-12,False,grok-4.6_high|grok-4.6_low|grok-4.6_medium|grok-4.6_unknown|grok-4.6_xhigh,29,29,epoch
-x-ai/grok-4-7,Grok 4.7,x-ai,xAI,2026-09-21,False,grok-4.7_high|grok-4.7_low|grok-4.7_medium|grok-4.7_unknown|grok-4.7_xhigh,29,29,epoch
-x-ai/grok-4-fast,Grok 4 Fast,x-ai,xAI,2025-09-19,False,grok-4-fast,8,7,epoch
+x-ai/grok-2-mini,Grok-2 mini,x-ai,xAI,2024-08-13,False,grok-2-mini-0813,1,1,lmarena
+x-ai/grok-3,Grok 3,x-ai,xAI,2025-04-09,False,grok-3|grok-3-beta,21,21,epoch|openrouter
+x-ai/grok-3-mini,Grok-3 mini,x-ai,xAI,2025-04-09,False,grok-3-mini-beta_high|grok-3-mini-beta_low|grok-3-mini-beta_medium|grok-3-mini-beta_unknown|grok-3-mini_high|grok-3-mini_low|grok-3-mini_unknown,19,19,epoch|lmarena|openrouter
+x-ai/grok-3-preview,Grok 3 Preview,x-ai,xai,,,Grok 3 Preview (02-24),1,1,lmarena
+x-ai/grok-4,Grok 4,x-ai,xAI,2025-07-09,False,grok-4-0709|grok-4-0709_high,22,21,epoch|lmarena
+x-ai/grok-4-07-09,Grok 4,x-ai,x-ai,,,x-ai/grok-4-07-09,9,9,openrouter
+x-ai/grok-4-1,Grok 4.1,x-ai,xAI,2025-11-17,False,grok-4-1,3,2,epoch|lmarena
+x-ai/grok-4-1-fast,Grok 4.1 Fast,x-ai,xAI,2025-11-19,False,grok-4-1-fast-non-reasoning|grok-4-1-fast-reasoning,19,19,epoch|lmarena|openrouter
+x-ai/grok-4-20,Grok 4.20,x-ai,xAI,2026-02-17,False,grok-4-20|grok-4.20-0309-reasoning|x-ai/grok-4.20-20260309,32,32,epoch|lmarena|openrouter
+x-ai/grok-4-20-beta-1,Grok 4.20 Beta 1,x-ai,xai,,,Grok 4.20 Beta 1,2,2,lmarena
+x-ai/grok-4-20-multi-agent,Grok 4.20 Multi-Agent,x-ai,x-ai,,False,x-ai/grok-4.20-multi-agent-20260309,3,3,lmarena
+x-ai/grok-4-3-beta,Grok 4.3 Beta,x-ai,xAI,2026-04-17,False,grok-4.3_high|grok-4.3_none|grok-4.3_unknown|x-ai/grok-4.3-20260430,29,29,epoch|lmarena|openrouter
+x-ai/grok-4-5,Grok 4.5,x-ai,xAI,2026-07-08,False,grok-4.5_high|grok-4.5_low|grok-4.5_medium|grok-4.5_unknown|x-ai/grok-4.5-20260708,40,40,epoch|lmarena|openrouter
+x-ai/grok-4-6,Grok 4.6,x-ai,xAI,2026-08-12,False,grok-4.6_high|grok-4.6_low|grok-4.6_medium|grok-4.6_unknown|grok-4.6_xhigh|x-ai/grok-4.6-20260810,49,49,epoch|lmarena|openrouter
+x-ai/grok-4-7,Grok 4.7,x-ai,xAI,2026-09-21,False,grok-4.7_high|grok-4.7_low|grok-4.7_medium|grok-4.7_unknown|grok-4.7_xhigh|x-ai/grok-4.7-20260916,48,48,epoch|lmarena|openrouter
+x-ai/grok-4-fast,Grok 4 Fast,x-ai,xAI,2025-09-19,False,grok-4-fast,20,19,epoch|lmarena|openrouter
 x-ai/grok-4-heavy,Grok 4 Heavy,x-ai,xAI,2025-07-10,False,grok-4-heavy-web-app,1,1,epoch
 x-ai/grok-build-0-1,Grok Build 0.1,x-ai,xAI,2026-05-29,False,grok-build-0.1,3,3,epoch
-xiaomi/mimo-v2-5,MiMo-V2.5,xiaomi,Xiaomi Corp,2026-04-22,True,mimo-v2.5,5,5,epoch
-xiaomi/mimo-v2-5-pro,MiMo-V2.5-Pro,xiaomi,Xiaomi Corp,2026-04-23,True,mimo-v2.5-pro,7,7,epoch
-xiaomi/mimo-v2-6-flash,MiMo-V2.6 Flash,xiaomi,Xiaomi Corp,2026-09-21,True,mimo-v2.6-flash,4,4,epoch
-xiaomi/mimo-v2-6-pro,MiMo-V2.6 Pro,xiaomi,Xiaomi Corp,2026-09-21,True,mimo-v2.6-pro,6,6,epoch
-xiaomi/mimo-v2-flash,MiMo-V2-Flash,xiaomi,Xiaomi Corp,2025-12-16,True,mimo-v2-flash,4,4,epoch
-xiaomi/mimo-v2-pro,MiMo-V2-Pro,xiaomi,Xiaomi Corp,2026-03-18,False,mimo-v2-pro,4,4,epoch
-z-ai/glm-4-5,GLM-4.5,z-ai,Z.ai (Zhipu AI),2025-08-03,True,glm-4.5|glm-4.5_thinking,5,5,epoch
-z-ai/glm-4-5-air,GLM-4.5-Air,z-ai,Z.ai (Zhipu AI),2025-07-20,True,GLM-4.5-Air,2,2,epoch
-z-ai/glm-4-6,GLM-4.6,z-ai,Z.ai (Zhipu AI),2025-09-30,True,accounts/fireworks/models/glm-4p6|glm-4.6|z-ai/glm-4.6|zai-org/GLM-4.6|zai-org/glm-4.6,7,7,epoch
-z-ai/glm-4-7,GLM-4.7,z-ai,Z.ai (Zhipu AI),2025-12-22,True,fireworks/glm-4p7|glm-4.7|zai-org/GLM-4.7|zai-org/glm-4.7,17,17,epoch
-z-ai/glm-5,GLM-5,z-ai,Z.ai (Zhipu AI),2026-02-11,True,glm-5|zai-org/glm-5,15,15,epoch
-z-ai/glm-5-1,GLM-5.1,z-ai,Z.ai (Zhipu AI),2026-04-07,True,glm-5.1|glm-5.1_none,20,20,epoch
-z-ai/glm-5-2,GLM-5.2,z-ai,Z.ai (Zhipu AI),2026-06-16,True,glm-5.2_high|glm-5.2_low|glm-5.2_max|glm-5.2_medium|glm-5.2_minimal|glm-5.2_none|glm-5.2_unknown,29,29,epoch
-z-ai/glm-5-3,GLM-5.3,z-ai,Z.ai (Zhipu AI),2026-08-14,True,glm-5.3_high|glm-5.3_low|glm-5.3_max|glm-5.3_unknown,24,24,epoch
-z-ai/glm-5-3-flash,GLM-5.3-Flash,z-ai,Z.ai (Zhipu AI),2026-08-20,True,glm-5.3-flash_high|glm-5.3-flash_low|glm-5.3-flash_max|glm-5.3-flash_unknown,20,20,epoch
-z-ai/glm-5-4,GLM-5.4,z-ai,Z.ai (Zhipu AI),2026-11-23,False,glm-5.4_high|glm-5.4_low|glm-5.4_max|glm-5.4_unknown,8,8,epoch
+xiaomi/mimo-v2-5,MiMo-V2.5,xiaomi,Xiaomi Corp,2026-04-22,True,mimo-v2.5,18,18,epoch|lmarena|openrouter
+xiaomi/mimo-v2-5-pro,MiMo-V2.5-Pro,xiaomi,Xiaomi Corp,2026-04-23,True,mimo-v2.5-pro,20,20,epoch|lmarena|openrouter
+xiaomi/mimo-v2-6-flash,MiMo-V2.6 Flash,xiaomi,Xiaomi Corp,2026-09-21,True,mimo-v2.6-flash|xiaomi/mimo-v2.6-flash-20260921,18,18,epoch|lmarena|openrouter
+xiaomi/mimo-v2-6-pro,MiMo-V2.6 Pro,xiaomi,Xiaomi Corp,2026-09-21,True,mimo-v2.6-pro|xiaomi/mimo-v2.6-pro-20260921,27,27,epoch|lmarena|openrouter
+xiaomi/mimo-v2-flash,MiMo-V2-Flash,xiaomi,Xiaomi Corp,2025-12-16,True,mimo-v2-flash,15,15,epoch|lmarena|openrouter
+xiaomi/mimo-v2-omni,MiMo-V2-Omni,xiaomi,xiaomi,,,MiMo-V2-Omni,2,2,lmarena
+xiaomi/mimo-v2-pro,MiMo-V2-Pro,xiaomi,Xiaomi Corp,2026-03-18,False,mimo-v2-pro,5,5,epoch|lmarena
+z-ai/cogvlm2-llama3-chat-19b,CogVLM2 Llama3 Chat 19B,z-ai,zai,,,CogVLM2 Llama3 Chat 19B,1,1,lmarena
+z-ai/glm-4-0520,GLM-4 (0520),z-ai,Z.ai (Zhipu AI),2024-05-20,False,glm-4-0520,1,1,lmarena
+z-ai/glm-4-5,GLM-4.5,z-ai,Z.ai (Zhipu AI),2025-08-03,True,glm-4.5|glm-4.5_thinking|z-ai/glm-4.5,14,14,epoch|lmarena|openrouter
+z-ai/glm-4-5-air,GLM-4.5-Air,z-ai,Z.ai (Zhipu AI),2025-07-20,True,GLM-4.5-Air|z-ai/glm-4.5-air,11,11,epoch|lmarena|openrouter
+z-ai/glm-4-5v,GLM 4.5V,z-ai,z-ai,,True,z-ai/glm-4.5v,3,3,lmarena|openrouter
+z-ai/glm-4-6,GLM-4.6,z-ai,Z.ai (Zhipu AI),2025-09-30,True,accounts/fireworks/models/glm-4p6|glm-4.6|z-ai/glm-4.6|zai-org/GLM-4.6|zai-org/glm-4.6,19,19,epoch|lmarena|openrouter
+z-ai/glm-4-6v,GLM 4.6V,z-ai,z-ai,,True,z-ai/glm-4.6-20251208,5,5,lmarena|openrouter
+z-ai/glm-4-7,GLM-4.7,z-ai,Z.ai (Zhipu AI),2025-12-22,True,fireworks/glm-4p7|glm-4.7|z-ai/glm-4.7-20251222|zai-org/GLM-4.7|zai-org/glm-4.7,29,29,epoch|lmarena|openrouter
+z-ai/glm-4-7-flash,glm-4.7-flash,z-ai,Z.ai (Zhipu AI),,True,glm-4.7-flash|z-ai/glm-4.7-flash-20260119,12,12,epoch|lmarena|openrouter
+z-ai/glm-4-plus,GLM-4-Plus,z-ai,zai,,,GLM-4-Plus|GLM-4-Plus (0111),1,1,lmarena
+z-ai/glm-5,GLM-5,z-ai,Z.ai (Zhipu AI),2026-02-11,True,glm-5|z-ai/glm-5-20260211|zai-org/glm-5,27,27,epoch|lmarena|openrouter
+z-ai/glm-5-1,GLM-5.1,z-ai,Z.ai (Zhipu AI),2026-04-07,True,glm-5.1|glm-5.1_none|z-ai/glm-5.1-20260406,31,31,epoch|lmarena|openrouter
+z-ai/glm-5-2,GLM-5.2,z-ai,Z.ai (Zhipu AI),2026-06-16,True,glm-5.2_high|glm-5.2_low|glm-5.2_max|glm-5.2_medium|glm-5.2_minimal|glm-5.2_none|glm-5.2_unknown|z-ai/glm-5.2-20260616,46,46,epoch|lmarena|openrouter
+z-ai/glm-5-3,GLM-5.3,z-ai,Z.ai (Zhipu AI),2026-08-14,True,glm-5.3_high|glm-5.3_low|glm-5.3_max|glm-5.3_unknown|z-ai/glm-5.3-20260816,44,44,epoch|lmarena|openrouter
+z-ai/glm-5-3-flash,GLM-5.3-Flash,z-ai,Z.ai (Zhipu AI),2026-08-20,True,glm-5.3-flash_high|glm-5.3-flash_low|glm-5.3-flash_max|glm-5.3-flash_unknown|z-ai/glm-5.3-flash-20260826,41,41,epoch|lmarena|openrouter
+z-ai/glm-5-3-flashx,GLM 5.3 FlashX,z-ai,z-ai,,False,z-ai/glm-5.3-flashx-20260918,2,2,openrouter
+z-ai/glm-5-4,GLM-5.4,z-ai,Z.ai (Zhipu AI),2026-11-23,True,glm-5.4_high|glm-5.4_low|glm-5.4_max|glm-5.4_unknown|z-ai/glm-5.4-20261202,22,22,epoch|lmarena|openrouter
+z-ai/glm-5-turbo,GLM 5 Turbo,z-ai,z-ai,,False,z-ai/glm-5-turbo-20260315,8,8,openrouter
+z-ai/glm-5v-turbo,GLM 5V Turbo,z-ai,z-ai,,False,z-ai/glm-5v-turbo-20260401,8,8,openrouter
+zeroone-ai/yi-vision,Yi Vision,zeroone-ai,zeroone-ai,,,Yi Vision,1,1,lmarena

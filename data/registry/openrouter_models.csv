@@ -1,0 +1,340 @@
+source_id,raw_model,model_group,display_name,organization,release_date,accessibility
+openrouter,aion-labs/aion-2.0-20260223,,Aion-2.0,aion-labs,,API access
+openrouter,aion-labs/aion-3.0-20260707,,Aion-3.0,aion-labs,,API access
+openrouter,aion-labs/aion-3.0-mini-20260707,,Aion-3.0-Mini,aion-labs,,API access
+openrouter,aion-labs/aion-3.5-20260923,,Aion 3.5,aion-labs,,API access
+openrouter,aion-labs/aion-3.5-mini-20260923,,Aion 3.5 Mini,aion-labs,,API access
+openrouter,aion-labs/aion-rp-llama-3.1-8b,,Aion-RP 1.0 (8B),aion-labs,,Open weights
+openrouter,amazon/ergo-1.0-20261201,,Amazon Ergo,amazon,,Open weights
+openrouter,amazon/nova-2-lite-v1,,Nova 2 Lite,amazon,,API access
+openrouter,amazon/nova-lite-v1,,Nova Lite 1.0,amazon,,API access
+openrouter,amazon/nova-micro-v1,,Nova Micro 1.0,amazon,,API access
+openrouter,amazon/nova-pro-v1,,Nova Pro 1.0,amazon,,API access
+openrouter,anthropic/claude-4.1-opus-20250805,,Claude Opus 4.1,anthropic,,API access
+openrouter,anthropic/claude-4.5-haiku-20251001,,Claude Haiku 4.5,anthropic,,API access
+openrouter,anthropic/claude-4.5-opus-20251124,,Claude Opus 4.5,anthropic,,API access
+openrouter,anthropic/claude-4.5-sonnet-20250929,,Claude Sonnet 4.5,anthropic,,API access
+openrouter,anthropic/claude-4.6-opus-20260205,,Claude Opus 4.6,anthropic,,API access
+openrouter,anthropic/claude-4.6-sonnet-20260217,,Claude Sonnet 4.6,anthropic,,API access
+openrouter,anthropic/claude-4.7-opus-20260416,,Claude Opus 4.7,anthropic,,API access
+openrouter,anthropic/claude-4.8-opus-20260528,,Claude Opus 4.8,anthropic,,API access
+openrouter,anthropic/claude-5-fable-20260609,,Claude Fable 5,anthropic,,API access
+openrouter,anthropic/claude-fable-5.1-20260831,,Claude Fable 5.1,anthropic,,API access
+openrouter,anthropic/claude-fable-5.2-20261109,,Claude Fable 5.2,anthropic,,API access
+openrouter,anthropic/claude-haiku-5.5-20261007,,Claude Haiku 5.5,anthropic,,API access
+openrouter,anthropic/claude-mythos-5-20260609,,Claude Mythos 5,anthropic,,API access
+openrouter,anthropic/claude-mythos-5.1-20260901,,Claude Mythos 5.1,anthropic,,API access
+openrouter,anthropic/claude-mythos-5.2-20261109,,Claude Mythos 5.2,anthropic,,API access
+openrouter,anthropic/claude-opus-5-20260723,,Claude Opus 5,anthropic,,API access
+openrouter,anthropic/claude-opus-5.5-20260921,,Claude Opus 5.5,anthropic,,API access
+openrouter,anthropic/claude-sonnet-5-20260630,,Claude Sonnet 5,anthropic,,API access
+openrouter,anthropic/claude-sonnet-5.5-20260928,,Claude Sonnet 5.5,anthropic,,API access
+openrouter,baidu/ernie-5.5-flash-preview-20261110,,ERNIE-5.5-Flash-Preview,baidu,,Open weights
+openrouter,baidu/ernie-light-dt-1.0-intl-20261110,,ERNIE-Light-DT-1.0,baidu,,API access
+openrouter,bytedance-seed/seed-2-1-turbo-20260810,,Seed 2.1 Turbo,bytedance-seed,,API access
+openrouter,bytedance-seed/seed-2.0-lite-20260309,,Seed-2.0-Lite,bytedance-seed,,API access
+openrouter,bytedance-seed/seed-2.0-mini-20260224,,Seed-2.0-Mini,bytedance-seed,,API access
+openrouter,bytedance/ui-tars-1.5-7b,,UI-TARS 7B,bytedance,,Open weights
+openrouter,cohere/command-a-03-2025,,Command A,cohere,,Open weights
+openrouter,cohere/command-a-plus-05-2026,,Command A+,cohere,,Open weights
+openrouter,cohere/command-r-08-2024,,Command R (08-2024),cohere,,Open weights
+openrouter,cohere/command-r-plus-08-2024,,Command R+ (08-2024),cohere,,Open weights
+openrouter,cohere/command-r7b-12-2024,,Command R7B (12-2024),cohere,,Open weights
+openrouter,deepseek/deepseek-chat-v3,,DeepSeek V3,deepseek,,Open weights
+openrouter,deepseek/deepseek-chat-v3-0324,,DeepSeek V3 0324,deepseek,,Open weights
+openrouter,deepseek/deepseek-chat-v3.1,,DeepSeek V3.1,deepseek,,Open weights
+openrouter,deepseek/deepseek-r1-0528,,R1 0528,deepseek,,Open weights
+openrouter,deepseek/deepseek-v3.1-terminus,,DeepSeek V3.1 Terminus,deepseek,,Open weights
+openrouter,deepseek/deepseek-v3.2-20251201,,DeepSeek V3.2,deepseek,,Open weights
+openrouter,deepseek/deepseek-v3.2-exp,,DeepSeek V3.2 Exp,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4-flash-20260423,,DeepSeek V4 Flash 0423,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4-flash-20260731,,DeepSeek V4 Flash 0731,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4-flash-vision-exp-20260821,,DeepSeek V4 Flash Vision Exp,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4-pro-20260423,,DeepSeek V4 Pro 0423,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4-pro-20260813,,DeepSeek V4 Pro 0813,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4.1-flash-20260910,,DeepSeek V4.1 Flash,deepseek,,Open weights
+openrouter,deepseek/deepseek-v4.1-flash-20261017,,DeepSeek V4.1 Flash 1017,deepseek,,Open weights
+openrouter,elorian/glimpse-20261016,,Glimpse,elorian,,API access
+openrouter,fireworks/ember-1-20260923,,Ember-1,fireworks,,API access
+openrouter,google/gemini-2.5-flash-image,,Nano Banana (Gemini 2.5 Flash Image),google,,API access
+openrouter,google/gemini-2.5-flash-lite,,Gemini 2.5 Flash Lite,google,,API access
+openrouter,google/gemini-2.5-pro-preview-06-05,,Gemini 2.5 Pro Preview 06-05,google,,API access
+openrouter,google/gemini-3-flash-preview-20251217,,Gemini 3 Flash Preview,google,,API access
+openrouter,google/gemini-3-pro-image-20260528,,Nano Banana Pro (Gemini 3 Pro Image),google,,API access
+openrouter,google/gemini-3-pro-image-preview-20251120,,Nano Banana Pro (Gemini 3 Pro Image Preview),google,,API access
+openrouter,google/gemini-3.1-flash-image-20260528,,Nano Banana 2 (Gemini 3.1 Flash Image),google,,API access
+openrouter,google/gemini-3.1-flash-image-preview-20260226,,Nano Banana 2 (Gemini 3.1 Flash Image Preview),google,,API access
+openrouter,google/gemini-3.1-flash-lite-20260507,,Gemini 3.1 Flash Lite,google,,API access
+openrouter,google/gemini-3.1-flash-lite-image-20260630,,Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image),google,,API access
+openrouter,google/gemini-3.1-flash-lite-preview-20260303,,Gemini 3.1 Flash Lite Preview,google,,API access
+openrouter,google/gemini-3.1-pro-preview-20260219,,Gemini 3.1 Pro Preview,google,,API access
+openrouter,google/gemini-3.1-pro-preview-customtools-20260219,,Gemini 3.1 Pro Preview Custom Tools,google,,API access
+openrouter,google/gemini-3.5-flash-20260519,,Gemini 3.5 Flash,google,,API access
+openrouter,google/gemini-3.5-flash-lite-20260721,,Gemini 3.5 Flash Lite,google,,API access
+openrouter,google/gemini-3.6-flash-20260721,,Gemini 3.6 Flash,google,,API access
+openrouter,google/gemini-3.7-flash-20260813,,Gemini 3.7 Flash,google,,API access
+openrouter,google/gemini-3.8-flash-20260902,,Gemini 3.8 Flash,google,,API access
+openrouter,google/gemini-4-argon-20261013,,Gemini 4 Argon,google,,API access
+openrouter,google/gemini-4-carbon-20261110,,Gemini 4 Carbon,google,,API access
+openrouter,google/gemini-4-hydrogen-20261112,,Gemini 4 Hydrogen,google,,API access
+openrouter,google/gemini-4-neon-20261118,,Gemini 4 Neon,google,,API access
+openrouter,google/gemini-nano-banana-2.1-20261006,,Nano Banana 2.1,google,,API access
+openrouter,google/gemini-nano-banana-3-20261208,,Nano Banana 3,google,,API access
+openrouter,google/gemini-omni-1.1-flash-20260911,,Gemini Omni 1.1 Flash,google,,API access
+openrouter,google/gemini-omni-1.2-flash-20261105,,Gemini Omni 1.2 Flash,google,,API access
+openrouter,google/gemma-2-27b-it,,Gemma 2 27B,google,,Open weights
+openrouter,google/gemma-3-12b-it,,Gemma 3 12B,google,,Open weights
+openrouter,google/gemma-3-27b-it,,Gemma 3 27B,google,,Open weights
+openrouter,google/gemma-3-4b-it,,Gemma 3 4B,google,,Open weights
+openrouter,google/gemma-4-26b-a4b-it-20260403,,Gemma 4 26B A4B,google,,Open weights
+openrouter,google/gemma-4-31b-it-20260402,,Gemma 4 31B,google,,Open weights
+openrouter,google/lyria-3-clip-preview-20260330,,Lyria 3 Clip Preview,google,,API access
+openrouter,google/lyria-3-pro-preview-20260330,,Lyria 3 Pro Preview,google,,API access
+openrouter,gryphe/mythomax-l2-13b,,MythoMax 13B,gryphe,,Open weights
+openrouter,ibm-granite/granite-4.2-8b-20260831,,Granite 4.2 8B,ibm-granite,,Open weights
+openrouter,inclusionai/ling-3.0-flash-20260723,,Ling 3.0 Flash,inclusionai,,Open weights
+openrouter,inclusionai/ling-3.0-flash-vl-20260910,,Ling 3.0 Flash VL,inclusionai,,Open weights
+openrouter,inclusionai/ling-3.1-flash-20261002,,Ling 3.1 Flash,inclusionai,,Open weights
+openrouter,inclusionai/ling-3.2-air-20261125,,Ling 3.2 Air,inclusionai,,Open weights
+openrouter,inclusionai/ling-3.2-flash-20261113,,Ling 3.2 Flash,inclusionai,,Open weights
+openrouter,inclusionai/lingsante-3.1-air-vl-20261126,,LingSante 3.1 Air VL,inclusionai,,Open weights
+openrouter,inference-net/schematron-v2-small-20260902,,Schematron V2 Small,inference-net,,Open weights
+openrouter,inference-net/schematron-v2-turbo-20260902,,Schematron V2 Turbo,inference-net,,Open weights
+openrouter,kt/midm-k-3.0-pro,,Mi:dm K 3.0 Pro,kt,,API access
+openrouter,liquid/lfm-2.5-24b-a2b-20261012,,LFM2.5-24B-A2B,liquid,,Open weights
+openrouter,liquid/lfm-3-1.7b-20261106,,LFM3-1.7B,liquid,,Open weights
+openrouter,meta-llama/llama-3.1-70b-instruct,,Llama 3.1 70B Instruct,meta-llama,,Open weights
+openrouter,meta-llama/llama-3.1-8b-instruct,,Llama 3.1 8B Instruct,meta-llama,,Open weights
+openrouter,meta-llama/llama-3.2-3b-instruct,,Llama 3.2 3B Instruct,meta-llama,,Open weights
+openrouter,meta-llama/llama-3.3-70b-instruct,,Llama 3.3 70B Instruct,meta-llama,,Open weights
+openrouter,meta-llama/llama-4-maverick-17b-128e-instruct,,Llama 4 Maverick,meta-llama,,Open weights
+openrouter,meta-llama/llama-4-scout-17b-16e-instruct,,Llama 4 Scout,meta-llama,,Open weights
+openrouter,meta-llama/llama-guard-4-12b,,Llama Guard 4 12B,meta-llama,,Open weights
+openrouter,meta/muse-ember-1.1-20261208,,Muse Ember 1.1,meta,,API access
+openrouter,meta/muse-ember-20261109,,Muse Ember,meta,,API access
+openrouter,meta/muse-glimmer-30b-20260810,,Muse Glimmer 30B,meta,,Open weights
+openrouter,meta/muse-spark-1.1-20260709,,Muse Spark 1.1,meta,,API access
+openrouter,meta/muse-spark-1.2-20260805,,Muse Spark 1.2,meta,,API access
+openrouter,meta/muse-spark-1.2-contributor-20260805,,Muse Spark 1.2 Contributor,meta,,API access
+openrouter,meta/muse-spark-1.3-20260902,,Muse Spark 1.3,meta,,API access
+openrouter,meta/muse-spark-1.3-contributor-20260902,,Muse Spark 1.3 Contributor,meta,,API access
+openrouter,meta/muse-spark-open-20261015,,Muse Spark Open,meta,,Open weights
+openrouter,meta/muse-wonder-20261012,,Muse Wonder,meta,,API access
+openrouter,microsoft/phi-4,,Phi 4,microsoft,,Open weights
+openrouter,minimax/minimax-m2.5-20260211,,MiniMax M2.5,minimax,,Open weights
+openrouter,minimax/minimax-m2.7-20260318,,MiniMax M2.7,minimax,,Open weights
+openrouter,minimax/minimax-m3-20260531,,MiniMax M3,minimax,,Open weights
+openrouter,minimax/minimax-m3.1-flash-20261019,,MiniMax M3.1 Flash,minimax,,Open weights
+openrouter,minimax/minimax-m4-20261203,,MiniMax M4,minimax,,API access
+openrouter,mistralai/codestral-2508,,Codestral 2508,mistralai,,API access
+openrouter,mistralai/ministral-14b-2512,,Ministral 3 14B 2512,mistralai,,Open weights
+openrouter,mistralai/ministral-3b-2512,,Ministral 3 3B 2512,mistralai,,Open weights
+openrouter,mistralai/ministral-8b-2512,,Ministral 3 8B 2512,mistralai,,Open weights
+openrouter,mistralai/mistral-large-2512,,Mistral Large 3 2512,mistralai,,Open weights
+openrouter,mistralai/mistral-large-4-0-20261006,,Mistral Large 4,mistralai,,Open weights
+openrouter,mistralai/mistral-medium-3.5-20260430,,Mistral Medium 3.5,mistralai,,Open weights
+openrouter,mistralai/mistral-nemo,,Mistral Nemo,mistralai,,Open weights
+openrouter,mistralai/mistral-small-24b-instruct-2501,,Mistral Small 3,mistralai,,Open weights
+openrouter,mistralai/mistral-small-2603,,Mistral Small 4,mistralai,,Open weights
+openrouter,mistralai/mistral-small-3.1-24b-instruct-2503,,Mistral Small 3.1 24B,mistralai,,Open weights
+openrouter,mistralai/mistral-small-3.2-24b-instruct-2506,,Mistral Small 3.2 24B,mistralai,,Open weights
+openrouter,mistralai/pixtral-large-2502,,Pixtral Large 2502,mistralai,,API access
+openrouter,mistralai/voxtral-small-24b-2507,,Voxtral Small 24B 2507,mistralai,,Open weights
+openrouter,moonshotai/kimi-k2.5-0127,,Kimi K2.5,moonshotai,,Open weights
+openrouter,moonshotai/kimi-k2.6-20260420,,Kimi K2.6,moonshotai,,Open weights
+openrouter,moonshotai/kimi-k2.7-code-20260612,,Kimi K2.7 Code,moonshotai,,Open weights
+openrouter,moonshotai/kimi-k3-20260715,,Kimi K3,moonshotai,,Open weights
+openrouter,moonshotai/kimi-k3.1-pro-20261023,,Kimi K3.1 Pro,moonshotai,,Open weights
+openrouter,morph/morph-v3-fast,,Morph V3 Fast,morph,,API access
+openrouter,morph/morph-v3-large,,Morph V3 Large,morph,,API access
+openrouter,motif-technologies/motif-3,,Motif 3,motif-technologies,,Open weights
+openrouter,nousresearch/hermes-4-405b,,Hermes 4 405B,nousresearch,,Open weights
+openrouter,nvidia/nemotron-3-nano-30b-a3b,,Nemotron 3 Nano 30B A3B,nvidia,,Open weights
+openrouter,nvidia/nemotron-3-nano-omni-30b-a3b-reasoning-20260428,,Nemotron 3 Nano Omni,nvidia,,Open weights
+openrouter,nvidia/nemotron-3-super-120b-a12b-20230311,,Nemotron 3 Super,nvidia,,Open weights
+openrouter,nvidia/nemotron-3-ultra-550b-a55b-20260604,,Nemotron 3 Ultra,nvidia,,Open weights
+openrouter,nvidia/nemotron-3.5-lightning-20260807,,Nemotron 3.5 Lightning,nvidia,,Open weights
+openrouter,nvidia/nemotron-3.5-super-vl-20261015,,Nemotron 3.5 Super VL,nvidia,,Open weights
+openrouter,nvidia/switchyard,,Switchyard,nvidia,,API access
+openrouter,openai/gpt-4.1-2025-04-14,,GPT-4.1,openai,,API access
+openrouter,openai/gpt-4.1-mini-2025-04-14,,GPT-4.1 Mini,openai,,API access
+openrouter,openai/gpt-4.1-nano-2025-04-14,,GPT-4.1 Nano,openai,,API access
+openrouter,openai/gpt-4o,,GPT-4o,openai,,API access
+openrouter,openai/gpt-4o-2024-05-13,,GPT-4o (2024-05-13),openai,,API access
+openrouter,openai/gpt-4o-2024-08-06,,GPT-4o (2024-08-06),openai,,API access
+openrouter,openai/gpt-4o-2024-11-20,,GPT-4o (2024-11-20),openai,,API access
+openrouter,openai/gpt-4o-mini,,GPT-4o-mini,openai,,API access
+openrouter,openai/gpt-4o-mini-2024-07-18,,GPT-4o-mini (2024-07-18),openai,,API access
+openrouter,openai/gpt-5-2025-08-07,,GPT-5,openai,,API access
+openrouter,openai/gpt-5-image,,GPT-5 Image,openai,,API access
+openrouter,openai/gpt-5-mini-2025-08-07,,GPT-5 Mini,openai,,API access
+openrouter,openai/gpt-5-nano-2025-08-07,,GPT-5 Nano,openai,,API access
+openrouter,openai/gpt-5-pro-2025-10-06,,GPT-5 Pro,openai,,API access
+openrouter,openai/gpt-5.1-20251113,,GPT-5.1,openai,,API access
+openrouter,openai/gpt-5.1-codex-20251113,,GPT-5.1-Codex,openai,,API access
+openrouter,openai/gpt-5.1-codex-max-20251204,,GPT-5.1-Codex-Max,openai,,API access
+openrouter,openai/gpt-5.1-codex-mini-20251113,,GPT-5.1-Codex-Mini,openai,,API access
+openrouter,openai/gpt-5.2-20251211,,GPT-5.2,openai,,API access
+openrouter,openai/gpt-5.2-chat-20251211,,GPT-5.2 Chat,openai,,API access
+openrouter,openai/gpt-5.2-codex-20260114,,GPT-5.2-Codex,openai,,API access
+openrouter,openai/gpt-5.2-pro-20251211,,GPT-5.2 Pro,openai,,API access
+openrouter,openai/gpt-5.3-codex-20260224,,GPT-5.3-Codex,openai,,API access
+openrouter,openai/gpt-5.4-20260305,,GPT-5.4,openai,,API access
+openrouter,openai/gpt-5.4-image-2-20260421,,GPT-5.4 Image 2,openai,,API access
+openrouter,openai/gpt-5.4-mini-20260317,,GPT-5.4 Mini,openai,,API access
+openrouter,openai/gpt-5.4-nano-20260317,,GPT-5.4 Nano,openai,,API access
+openrouter,openai/gpt-5.4-pro-20260305,,GPT-5.4 Pro,openai,,API access
+openrouter,openai/gpt-5.5-20260423,,GPT-5.5,openai,,API access
+openrouter,openai/gpt-5.5-pro-20260423,,GPT-5.5 Pro,openai,,API access
+openrouter,openai/gpt-5.6-cyber-20260807,,GPT-5.6 Cyber,openai,,API access
+openrouter,openai/gpt-5.6-luna-20260709,,GPT-5.6 Luna,openai,,API access
+openrouter,openai/gpt-5.6-luna-pro-20260709,,GPT-5.6 Luna Pro,openai,,API access
+openrouter,openai/gpt-5.6-sol-20260709,,GPT-5.6 Sol,openai,,API access
+openrouter,openai/gpt-5.6-sol-pro-20260709,,GPT-5.6 Sol Pro,openai,,API access
+openrouter,openai/gpt-5.6-terra-20260709,,GPT-5.6 Terra,openai,,API access
+openrouter,openai/gpt-5.6-terra-pro-20260709,,GPT-5.6 Terra Pro,openai,,API access
+openrouter,openai/gpt-6-astra-20260903,,GPT-6 Astra,openai,,API access
+openrouter,openai/gpt-6-astra-pro-20260903,,GPT-6 Astra Pro,openai,,API access
+openrouter,openai/gpt-6-luna-20260922,,GPT-6 Luna,openai,,API access
+openrouter,openai/gpt-6-luna-pro-20260922,,GPT-6 Luna Pro,openai,,API access
+openrouter,openai/gpt-6-sol-20260922,,GPT-6 Sol,openai,,API access
+openrouter,openai/gpt-6-sol-pro-20260922,,GPT-6 Sol Pro,openai,,API access
+openrouter,openai/gpt-6.1-sol-20260929,,GPT-6.1 Sol,openai,,API access
+openrouter,openai/gpt-6.1-sol-pro-20260929,,GPT-6.1 Sol Pro,openai,,API access
+openrouter,openai/gpt-6.1-terra-20261026,,GPT-6.1 Terra,openai,,API access
+openrouter,openai/gpt-6.1-terra-pro-20261026,,GPT-6.1 Terra Pro,openai,,API access
+openrouter,openai/gpt-6.2-astra-20261117,,GPT-6.2 Astra,openai,,API access
+openrouter,openai/gpt-6.2-astra-pro-20261117,,GPT-6.2 Astra Pro,openai,,API access
+openrouter,openai/gpt-6.2-sol-20261117,,GPT-6.2 Sol,openai,,API access
+openrouter,openai/gpt-6.2-sol-pro-20261117,,GPT-6.2 Sol Pro,openai,,API access
+openrouter,openai/gpt-audio,,GPT Audio,openai,,API access
+openrouter,openai/gpt-audio-mini,,GPT Audio Mini,openai,,API access
+openrouter,openai/gpt-chat-latest-20260505,,GPT Chat Latest,openai,,API access
+openrouter,openai/gpt-oss-120b,,gpt-oss-120b,openai,,Open weights
+openrouter,openai/gpt-oss-20b,,gpt-oss-20b,openai,,Open weights
+openrouter,openai/gpt-oss-safeguard-20b,,gpt-oss-safeguard-20b,openai,,Open weights
+openrouter,openai/o3-2025-04-16,,o3,openai,,API access
+openrouter,openai/o3-pro-2025-06-10,,o3 Pro,openai,,API access
+openrouter,openrouter/auto,,Auto Router,openrouter,,API access
+openrouter,openrouter/auto-beta,,Auto Router (Beta),openrouter,,API access
+openrouter,openrouter/auto-code,,Auto Code,openrouter,,API access
+openrouter,openrouter/bodybuilder,,Body Builder (beta),openrouter,,API access
+openrouter,openrouter/free,,Free Models Router,openrouter,,API access
+openrouter,openrouter/fusion,,Fusion,openrouter,,API access
+openrouter,openrouter/pareto-code,,Pareto Code Router,openrouter,,API access
+openrouter,particle-ai/particle-1-20261027,,Particle-1,particle-ai,,API access
+openrouter,perceptron/perceptron-mk1-20260512,,Perceptron Mk1,perceptron,,API access
+openrouter,perceptron/perceptron-mk1.5-20260925,,Perceptron Mk1.5,perceptron,,API access
+openrouter,perplexity/sonar,,Sonar,perplexity,,API access
+openrouter,perplexity/sonar-deep-research,,Sonar Deep Research,perplexity,,API access
+openrouter,perplexity/sonar-pro,,Sonar Pro,perplexity,,API access
+openrouter,perplexity/sonar-pro-search,,Sonar Pro Search,perplexity,,API access
+openrouter,perplexity/sonar-reasoning-pro,,Sonar Reasoning Pro,perplexity,,API access
+openrouter,prism-ml/ternary-bonsai-2-27b-20260918,,Ternary Bonsai 2 27B,prism-ml,,Open weights
+openrouter,prism-ml/ternary-bonsai-2-9b-20261015,,Ternary Bonsai 2 9B,prism-ml,,Open weights
+openrouter,qwen/qwen-2.5-72b-instruct,,Qwen2.5 72B Instruct,qwen,,Open weights
+openrouter,qwen/qwen-2.5-coder-32b-instruct,,Qwen2.5 Coder 32B Instruct,qwen,,Open weights
+openrouter,qwen/qwen-plus-2025-01-25,,Qwen-Plus,qwen,,API access
+openrouter,qwen/qwen2.5-vl-72b-instruct,,Qwen2.5 VL 72B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3-14b-04-28,,Qwen3 14B,qwen,,Open weights
+openrouter,qwen/qwen3-235b-a22b-07-25,,Qwen3 235B A22B Instruct 2507,qwen,,Open weights
+openrouter,qwen/qwen3-30b-a3b-04-28,,Qwen3 30B A3B,qwen,,Open weights
+openrouter,qwen/qwen3-30b-a3b-instruct-2507,,Qwen3 30B A3B Instruct 2507,qwen,,Open weights
+openrouter,qwen/qwen3-32b-04-28,,Qwen3 32B,qwen,,Open weights
+openrouter,qwen/qwen3-coder-30b-a3b-instruct,,Qwen3 Coder 30B A3B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3-coder-480b-a35b-07-25,,Qwen3 Coder 480B A35B,qwen,,Open weights
+openrouter,qwen/qwen3-coder-flash,,Qwen3 Coder Flash,qwen,,API access
+openrouter,qwen/qwen3-coder-next-2025-02-03,,Qwen3 Coder Next,qwen,,Open weights
+openrouter,qwen/qwen3-next-80b-a3b-instruct-2509,,Qwen3 Next 80B A3B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3-vl-235b-a22b-instruct,,Qwen3 VL 235B A22B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3-vl-30b-a3b-instruct,,Qwen3 VL 30B A3B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3-vl-8b-instruct,,Qwen3 VL 8B Instruct,qwen,,Open weights
+openrouter,qwen/qwen3.5-122b-a10b-20260224,,Qwen3.5-122B-A10B,qwen,,Open weights
+openrouter,qwen/qwen3.5-27b-20260224,,Qwen3.5-27B,qwen,,Open weights
+openrouter,qwen/qwen3.5-35b-a3b-20260224,,Qwen3.5-35B-A3B,qwen,,Open weights
+openrouter,qwen/qwen3.5-397b-a17b-20260216,,Qwen3.5 397B A17B,qwen,,Open weights
+openrouter,qwen/qwen3.5-9b-20260310,,Qwen3.5-9B,qwen,,Open weights
+openrouter,qwen/qwen3.5-flash-20260224,,Qwen3.5-Flash,qwen,,API access
+openrouter,qwen/qwen3.5-plus-20260216,,Qwen3.5 Plus 2026-02-15,qwen,,API access
+openrouter,qwen/qwen3.5-plus-20260420,,Qwen3.5 Plus 2026-04-20,qwen,,API access
+openrouter,qwen/qwen3.6-27b-20260422,,Qwen3.6 27B,qwen,,Open weights
+openrouter,qwen/qwen3.6-35b-a3b-20260415,,Qwen3.6 35B A3B,qwen,,Open weights
+openrouter,qwen/qwen3.6-flash,,Qwen3.6 Flash,qwen,,API access
+openrouter,qwen/qwen3.6-plus-04-02,,Qwen3.6 Plus,qwen,,API access
+openrouter,qwen/qwen3.7-flash-20260727,,Qwen3.7 Flash,qwen,,API access
+openrouter,qwen/qwen3.7-max-20260520,,Qwen3.7 Max,qwen,,API access
+openrouter,qwen/qwen3.7-plus-20260602,,Qwen3.7 Plus,qwen,,API access
+openrouter,qwen/qwen3.8-2.4t-a95b-20260812,,Qwen3.8 2.4T A95B,qwen,,Open weights
+openrouter,qwen/qwen3.8-27b-20260814,,Qwen3.8 27B,qwen,,Open weights
+openrouter,qwen/qwen3.8-flash-20260826,,Qwen3.8 Flash,qwen,,Open weights
+openrouter,qwen/qwen3.8-max-20260902,,Qwen3.8 Max (0902),qwen,,API access
+openrouter,qwen/qwen3.8-max-prime-20260923,,Qwen3.8 Max Prime,qwen,,API access
+openrouter,qwen/qwen3.8-omni-flash-20260918,,Qwen3.8 Omni Flash,qwen,,API access
+openrouter,qwen/qwen4-35b-a3b-20261203,,Qwen4 35B A3B,qwen,,Open weights
+openrouter,qwen/qwen4-max-20261115,,Qwen4 Max,qwen,,API access
+openrouter,radixark/daisyrose-27b-20261120,,DaisyRose 27B,radixark,,Open weights
+openrouter,recursive/flint-v1.1-20261202,,Flint 1.1,recursive,,Open weights
+openrouter,reflection/beam-1.0-501b-a23b-20261016,,Beam 1.0 501B A23B,reflection,,Open weights
+openrouter,rekaai/reka-edge-2603,,Reka Edge,rekaai,,Open weights
+openrouter,rekaai/reka-flash-3,,Reka Flash 3,rekaai,,Open weights
+openrouter,relace/relace-apply-3,,Relace Apply 3,relace,,API access
+openrouter,relace/relace-search-20251208,,Relace Search,relace,,API access
+openrouter,ricursiveai/ripple-65b-preview-20261104,,Ripple 65B Preview,ricursiveai,,Open weights
+openrouter,sakana/fugu-max-20260911,,Fugu Max,sakana,,API access
+openrouter,sakana/fugu-ultra-20260615,,Fugu Ultra,sakana,,API access
+openrouter,sakana/fugu-ultra-v2-20260911,,Fugu Ultra v2,sakana,,API access
+openrouter,sakana/namazu-20260811,,Sakana Namazu,sakana,,API access
+openrouter,sao10k/l3-lunaris-8b,,Llama 3 8B Lunaris,sao10k,,Open weights
+openrouter,scaledown/extract-20260928,,Extract,scaledown,,API access
+openrouter,scaledown/summarize-20260928,,Summarize,scaledown,,API access
+openrouter,scaledown/toolcall-20261201,,Toolcall,scaledown,,API access
+openrouter,stepfun/step-3.7-flash-20260528,,Step 3.7 Flash,stepfun,,Open weights
+openrouter,stepfun/step-5-20261130,,Step 5,stepfun,,Open weights
+openrouter,tencent/hy-mt2-1.8b-20260521,,Hy-MT2-1.8B,tencent,,Open weights
+openrouter,tencent/hy-mt2-30b-a3b-20260521,,Hy-MT2-30B-A3B,tencent,,Open weights
+openrouter,tencent/hy-mt2-7b-20260521,,Hy-MT2-7B,tencent,,Open weights
+openrouter,tencent/hy3-20260706,,Hy3,tencent,,Open weights
+openrouter,tencent/hy4-20261104,,Hy4,tencent,,Open weights
+openrouter,tencent/hy4-flash-20261116,,Hy4 flash,tencent,,Open weights
+openrouter,thedrummer/cydonia-24b-v4.1,,Cydonia 24B V4.1,thedrummer,,Open weights
+openrouter,thedrummer/skyfall-36b-v2,,Skyfall 36B V2,thedrummer,,Open weights
+openrouter,thedrummer/unslopnemo-12b,,UnslopNemo 12B,thedrummer,,Open weights
+openrouter,thinkingmachines/inkling-2-mini-20261120,,Inkling 2 Mini,thinkingmachines,,Open weights
+openrouter,thinkingmachines/inkling-2-small-20261107,,Inkling 2 Small,thinkingmachines,,Open weights
+openrouter,thinkingmachines/inkling-20260715,,Inkling,thinkingmachines,,Open weights
+openrouter,thinkingmachines/inkling-small-20260730,,Inkling Small,thinkingmachines,,Open weights
+openrouter,tngtech/deepseek-r1t2-chimera,,DeepSeek R1T2 Chimera,tngtech,,Open weights
+openrouter,typesafe/jev-router,,Jev Router,typesafe,,API access
+openrouter,upstage/solar-mini-4-5-20261125,,Solar Mini 4.5,upstage,,API access
+openrouter,upstage/solar-pro-4-contributor-20261125,,Solar Pro 4 Contributor,upstage,,API access
+openrouter,upstage/solar-pro4-20260810,,Solar Pro 4,upstage,,API access
+openrouter,venice/uncensored,,Uncensored,cognitivecomputations,,Open weights
+openrouter,writer/palmyra-x5-20250428,,Palmyra X5,writer,,API access
+openrouter,x-ai/grok-4.20-20260309,,Grok 4.20,x-ai,,API access
+openrouter,x-ai/grok-4.20-multi-agent-20260309,,Grok 4.20 Multi-Agent,x-ai,,API access
+openrouter,x-ai/grok-4.3-20260430,,Grok 4.3,x-ai,,API access
+openrouter,x-ai/grok-4.5-20260708,,Grok 4.5,x-ai,,API access
+openrouter,x-ai/grok-4.6-20260810,,Grok 4.6,x-ai,,API access
+openrouter,x-ai/grok-4.7-20260916,,Grok 4.7,x-ai,,API access
+openrouter,xiaomi/mimo-v2.6-flash-20260921,,MiMo-V2.6-Flash,xiaomi,,Open weights
+openrouter,xiaomi/mimo-v2.6-flash-mopd-20260927,,MiMo-V2.6-Flash-MOPD,xiaomi,,Open weights
+openrouter,xiaomi/mimo-v2.6-pro-20260921,,MiMo-V2.6-Pro,xiaomi,,Open weights
+openrouter,xiaomi/mimo-v2.6-pro-ultraspeed-20260921,,MiMo-V2.6-Pro-UltraSpeed,xiaomi,,API access
+openrouter,z-ai/glm-4.5,,GLM 4.5,z-ai,,Open weights
+openrouter,z-ai/glm-4.5-air,,GLM 4.5 Air,z-ai,,Open weights
+openrouter,z-ai/glm-4.5v,,GLM 4.5V,z-ai,,Open weights
+openrouter,z-ai/glm-4.6,,GLM 4.6,z-ai,,Open weights
+openrouter,z-ai/glm-4.6-20251208,,GLM 4.6V,z-ai,,Open weights
+openrouter,z-ai/glm-4.7-20251222,,GLM 4.7,z-ai,,Open weights
+openrouter,z-ai/glm-4.7-flash-20260119,,GLM 4.7 Flash,z-ai,,Open weights
+openrouter,z-ai/glm-5-20260211,,GLM 5,z-ai,,Open weights
+openrouter,z-ai/glm-5-turbo-20260315,,GLM 5 Turbo,z-ai,,API access
+openrouter,z-ai/glm-5.1-20260406,,GLM 5.1,z-ai,,Open weights
+openrouter,z-ai/glm-5.2-20260616,,GLM 5.2,z-ai,,Open weights
+openrouter,z-ai/glm-5.3-20260816,,GLM 5.3,z-ai,,Open weights
+openrouter,z-ai/glm-5.3-flash-20260826,,GLM 5.3 Flash,z-ai,,Open weights
+openrouter,z-ai/glm-5.3-flashx-20260918,,GLM 5.3 FlashX,z-ai,,API access
+openrouter,z-ai/glm-5.3-flashx-legal-20261102,,GLM 5.3 FlashX Legal,z-ai,,API access
+openrouter,z-ai/glm-5.3-prime-20260921,,GLM 5.3 Prime,z-ai,,API access
+openrouter,z-ai/glm-5.4-20261202,,GLM 5.4,z-ai,,Open weights
+openrouter,z-ai/glm-5v-turbo-20260401,,GLM 5V Turbo,z-ai,,API access
