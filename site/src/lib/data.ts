@@ -9,7 +9,7 @@ import modelsJson from '../data/gen/models.json';
 import sourcesJson from '../data/gen/sources.json';
 import summaryJson from '../data/gen/summary.json';
 
-export { fmt, pctClass } from './format';
+export { fmt, pctClass, setting } from './format';
 
 export type RunBy = 'developer' | 'maintainer' | 'third_party' | 'community' | 'unknown';
 
@@ -27,6 +27,8 @@ export interface LeaderRow {
   source_id: string;
   reasoning_effort: string | null;
   scaffold: string | null;
+  tools: string | null;
+  shots: string | null;
   eval_date: string | null;
   n_reports: number;
   not_independent: boolean;
@@ -77,6 +79,8 @@ export interface ModelCell {
   source_id: string;
   reasoning_effort: string | null;
   scaffold: string | null;
+  tools: string | null;
+  shots: string | null;
   eval_date: string | null;
   n_reports: number;
   not_independent: boolean;

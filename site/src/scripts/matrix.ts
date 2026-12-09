@@ -12,7 +12,7 @@
 import { TabulatorFull as Tabulator } from 'tabulator-tables';
 import type { CellComponent, ColumnComponent, ColumnDefinition } from 'tabulator-tables';
 import 'tabulator-tables/dist/css/tabulator_simple.min.css';
-import { fmt, pctClass } from '../lib/format';
+import { fmt, pctClass, setting } from '../lib/format';
 
 type ModelT = [id: string, name: string, org: string | null, released: string | null, open: boolean | null, n: number];
 type BenchT = [id: string, name: string, category: string, unit: string | null, higherIsBetter: boolean, n: number];
@@ -249,7 +249,7 @@ export async function initMatrix(): Promise<void> {
 
 function provenanceTable(rows: unknown[][], at: (f: string) => number, unit: string | null): HTMLElement {
   const t = el('table', undefined, 'data');
-  const head = ['Headline', 'Score', '± SE', 'Run by', 'Evaluator', 'Effort', 'Scaffold', 'Eval date', 'Raw name', 'Licence', 'Source'];
+  const head = ['Headline', 'Score', '± SE', 'Run by', 'Evaluator', 'Effort', 'Setting', 'Eval date', 'Raw name', 'Licence', 'Source'];
   const tr = el('tr');
   head.forEach((h) => tr.append(el('th', h)));
   const thead = el('thead');
@@ -266,7 +266,7 @@ function provenanceTable(rows: unknown[][], at: (f: string) => number, unit: str
       el('td', String(v('run_by') ?? '')),
       el('td', String(v('evaluator') ?? '')),
       el('td', String(v('reasoning_effort') ?? '')),
-      el('td', String(v('scaffold') ?? '')),
+      el('td', setting({ scaffold: v('scaffold'), tools: v('tools'), shots: v('shots') })),
       el('td', String(v('eval_date') ?? '')),
       el('td', String(v('raw_model') ?? '')),
       el('td', String(v('license') ?? '')),

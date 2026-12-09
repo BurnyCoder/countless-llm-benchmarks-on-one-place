@@ -31,7 +31,7 @@ const groups = [...new Set(scored.map((b) => b.category))]
             <thead>
               <tr>
                 <th>Benchmark</th><th>Metric</th><th class="num">Models</th><th class="num">Best</th><th>Best model</th>
-                <th class="num">Chance</th><th class="num">Ceiling</th><th>Latest eval</th>
+                <th class="num" title="Score expected from random guessing, from Epoch AI or, where cited in our catalog, the benchmark's paper.">Chance</th><th class="num" title="Epoch AI's ceiling for its capabilities index (ECI): the score it treats as the highest achievable; scores above it are capped there (epoch.ai/publications/eci-bayesian-methodology). Not the benchmark's own maximum.">Ceiling</th><th>Latest eval</th>
               </tr>
             </thead>
             <tbody>
