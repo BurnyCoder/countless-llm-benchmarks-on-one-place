@@ -9,15 +9,16 @@ Global context:
 Local explanation:
     Headline rule, in order (never the value itself): independent run (maintainer / third party) over
     developer-reported or unknown; highest reasoning effort (EFFORT_RANK; unstated just above "none"); larger thinking
-    budget; no scaffold over a scaffold; latest eval date; latest source snapshot; smallest score_id (determinism).
+    budget; no scaffold over a scaffold; the benchmark's usual shot setting (the most common stated one; unstated in
+    between); latest eval date; latest source snapshot; smallest score_id (determinism).
     Picking the *highest score* instead would bias every cell upward (max of noisy measurements), so it is
     deliberately not used.
     Flags: not_independent (no independent row); conflict (independent percent-unit rows sharing the headline's
-    effort, budget and scaffold differ by more than conflict_pp points); tie_broken (another report ties on every
-    rule key with a different value, so score_id decided). Derived: pct_within (percentile of the value among the
-    benchmark's headline cells, direction-aware) and headroom_frac ((ceiling - value) / (ceiling - chance), percent
-    benchmarks with known chance and ceiling only; negative when a score exceeds the stated ceiling, above 1 when it
-    is below chance).
+    effort, budget, scaffold, tools and shots differ by more than conflict_pp points); tie_broken (another report
+    ties on every rule key with a different value, so score_id decided). Derived: pct_within (percentile of the
+    value among the benchmark's headline cells, direction-aware) and headroom_frac ((ceiling - value) /
+    (ceiling - chance), percent benchmarks with known chance and ceiling only; negative when a score exceeds the
+    stated ceiling, above 1 when it is below chance).
 """
 
 from __future__ import annotations
@@ -52,7 +53,7 @@ EFFORT_RANK: dict[str, float] = {
 }
 UNSTATED_RANK = 0.5
 # Sort keys of the headline rule after model/benchmark, all descending; the final tie-break is score_id ascending.
-RULE_KEYS = ["_indep", "_effort", "_budget", "_plain", "_date", "_asof"]
+RULE_KEYS = ["_indep", "_effort", "_budget", "_plain", "_proto", "_date", "_asof"]
 CELL_COLUMNS = [
     "model_id",
     "benchmark_id",
@@ -66,6 +67,8 @@ CELL_COLUMNS = [
     "run_by",
     "reasoning_effort",
     "scaffold",
+    "tools",
+    "shots",
     "eval_date",
     "n_reports",
     "n_sources",
@@ -119,15 +122,28 @@ def attach_ids(scores: pd.DataFrame, resolution: pd.DataFrame, aliases: dict[tup
     return df[~missing_model & ~missing_bench].reset_index(drop=True)
 
 
+def _usual_shots(df: pd.DataFrame) -> pd.Series:
+    """Most common stated shot setting per benchmark, counting each (model, setting) once; ties -> smallest string.
+
+    The headline then compares like with like (Yi-34B-Chat BBH: 51.4 at 0-shot vs 71.7 at 3-shot, one paper).
+    """
+    stated = df.dropna(subset=["shots"]).drop_duplicates(["benchmark_id", "model_id", "shots"])
+    counts = stated.groupby(["benchmark_id", "shots"]).size().reset_index(name="n")
+    counts = counts.sort_values(["benchmark_id", "n", "shots"], ascending=[True, False, True], kind="mergesort")
+    return counts.drop_duplicates("benchmark_id").set_index("benchmark_id")["shots"]
+
+
 def _rank_keys(df: pd.DataFrame) -> pd.DataFrame:
     """Columns the headline rule sorts on (all descending except score_id)."""
     budgets = {r: parse_model_name(r).budget or 0 for r in df["raw_model"].unique()}
+    usual = df["shots"] == df["benchmark_id"].map(_usual_shots(df))
     return pd.DataFrame(
         {
             "_indep": df["run_by"].isin(INDEPENDENT_RUN_BY).astype(int),
             "_effort": df["reasoning_effort"].map(EFFORT_RANK).fillna(UNSTATED_RANK),
             "_budget": df["raw_model"].map(budgets),
             "_plain": df["scaffold"].isna().astype(int),  # Unmodified model (no scaffold/variant) wins ties.
+            "_proto": np.where(df["shots"].isna(), 0.5, usual.astype(float)),  # Usual 1 > unstated 0.5 > other 0.
             "_date": df["eval_date"].fillna("").astype(str),  # "" sorts first ascending -> last descending.
             "_asof": df["source_as_of"].fillna("").astype(str),
         },
@@ -176,12 +192,17 @@ def _tie_broken(df: pd.DataFrame, head: pd.DataFrame) -> np.ndarray:
 def _cfg_frame(df: pd.DataFrame) -> pd.DataFrame:
     """Configuration columns with missing as "" and scaffold spellings unified (case, '-', '_' and spaces)."""
     scaffold = df["scaffold"].fillna("").astype(str).str.lower().str.replace(r"[\s_-]+", " ", regex=True).str.strip()
-    return df.assign(reasoning_effort=df["reasoning_effort"].fillna(""), scaffold=scaffold)
+    return df.assign(
+        reasoning_effort=df["reasoning_effort"].fillna(""),
+        scaffold=scaffold,
+        tools=df["tools"].fillna(""),
+        shots=df["shots"].fillna(""),
+    )
 
 
 def _conflicts(df: pd.DataFrame, head: pd.DataFrame, conflict_pp: float) -> np.ndarray:
-    """True where independent rows sharing the headline's effort, budget and scaffold spread more than conflict_pp."""
-    cfg = ["model_id", "benchmark_id", "reasoning_effort", "_budget", "scaffold"]
+    """True where independent rows sharing the headline's configuration spread more than conflict_pp."""
+    cfg = ["model_id", "benchmark_id", "reasoning_effort", "_budget", "scaffold", "tools", "shots"]
     ind = _cfg_frame(df[(df["_indep"] == 1) & (df["unit"] == "percent")])
     spread = ind.groupby(cfg)["value"].agg(lambda v: v.max() - v.min())
     keys = _cfg_frame(head)[cfg]

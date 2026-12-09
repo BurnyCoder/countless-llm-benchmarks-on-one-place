@@ -23,6 +23,8 @@ def rows(*rs):
         "run_by": "third_party",
         "reasoning_effort": None,
         "scaffold": None,
+        "shots": None,
+        "tools": None,
         "eval_date": None,
         "source_as_of": "2026-12-08",
         "source_id": "s",
@@ -169,3 +171,36 @@ def test_conflict_key_unifies_scaffold_spellings():
         )
     )
     assert c.conflict  # One scaffold spelled two ways: a real 20-point disagreement.
+
+
+def test_benchmarks_modal_shot_setting_wins():
+    # Yi-34B-Chat BBH in Epoch's data: 51.4 at 0-shot and 71.7 at 3-shot from one paper (M1 review, finding 4).
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 51.4, "shots": "0"},
+            {"model_id": "m", "value": 71.7, "shots": "3"},
+            {"model_id": "o1", "value": 60.0, "shots": "3"},
+            {"model_id": "o2", "value": 61.0, "shots": "3"},
+        )
+    )
+    assert c.value == 71.7 and c.shots == "3" and not c.tie_broken  # 3-shot is this benchmark's usual protocol.
+    assert not c.conflict  # Different shot settings are different configurations, not a disagreement.
+
+
+def test_unstated_shots_rank_between_modal_and_other():
+    c = cell(
+        rows(
+            {"model_id": "m", "value": 40.0, "shots": "0"},
+            {"model_id": "m", "value": 45.0, "shots": None},
+            {"model_id": "o1", "value": 60.0, "shots": "5"},
+            {"model_id": "o2", "value": 61.0, "shots": "5"},  # 5-shot is the usual setting (2 models vs 1).
+        )
+    )
+    assert c.value == 45.0
+
+
+def test_tools_split_configurations():
+    c = cell(
+        rows({"model_id": "m", "value": 84.0, "tools": "search"}, {"model_id": "m", "value": 70.0, "tools": "none"})
+    )
+    assert not c.conflict

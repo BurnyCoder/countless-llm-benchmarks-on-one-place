@@ -48,6 +48,7 @@ SCORE_COLUMNS = [
     "reasoning_effort",
     "scaffold",
     "tools",
+    "shots",
     "pass_k",
     "benchmark_version",
     "eval_date",
@@ -65,7 +66,9 @@ SCORE_COLUMNS = [
 ]
 # Per-source benchmark registry (data/registry/<source>_benchmarks.csv): one row per raw_benchmark a source
 # emits, carrying the source's own metadata so the catalog can join descriptions/links without hand-copying.
-# chance/ceiling are in the canonical unit (percent points for percent benchmarks, else empty).
+# chance/ceiling are in the canonical unit (percent points for percent benchmarks, else empty). From Epoch, ceiling
+# is the ECI's fixed "highest achievable score", above which scores are capped
+# (https://epoch.ai/publications/eci-bayesian-methodology), not the benchmark's own maximum.
 BENCHMARK_COLUMNS = [
     "source_id",
     "raw_benchmark",
@@ -104,6 +107,7 @@ ID_FIELDS = (
     "reasoning_effort",
     "scaffold",
     "tools",
+    "shots",  # Few-shot examples in the prompt ("0", "5", "few"): 0-shot and 5-shot are different measurements.
     "pass_k",
     "benchmark_version",
 )
@@ -115,9 +119,14 @@ UNIT_RANGES: dict[str, tuple[float, float]] = {  # Plausible value ranges per un
 }
 
 
+# ID fields added after the first release are hashed only when set, so existing ids survive a schema extension.
+LATER_ID_FIELDS = ("shots",)
+
+
 def score_id(row: dict, row_key: str | None = None) -> str:
     """Stable short hash of the identifying fields (+ optional source-specific row key)."""
-    parts = [str(row.get(f) or "") for f in ID_FIELDS] + [row_key or ""]
+    parts = [str(row.get(f) or "") for f in ID_FIELDS if f not in LATER_ID_FIELDS] + [row_key or ""]
+    parts += [f"{f}={row[f]}" for f in LATER_ID_FIELDS if row.get(f)]  # Named, so later fields cannot collide.
     return hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()[:12]  # \x1f = unit separator.
 
 
@@ -143,6 +152,7 @@ class ScoreRow(BaseModel):
     reasoning_effort: str | None = None
     scaffold: str | None = None
     tools: str | None = None
+    shots: str | None = None
     pass_k: float | None = None
     benchmark_version: str | None = None
     eval_date: str | None = None
@@ -168,7 +178,11 @@ class ScoreRow(BaseModel):
 
     @model_validator(mode="after")
     def _in_unit_range(self) -> ScoreRow:
-        """Catch unit-conversion bugs (e.g. a 0-1 fraction left unscaled is caught by the per-source gate)."""
+        """Catch values beyond the unit's range (e.g. a 0-100 score scaled as a fraction gives up to 10,000%).
+
+        Values that come out too *small* (0-1 fractions read as 0-100) pass this check; they are caught by the
+        adapter's scale check and by the value-shift gate in validate.py.
+        """
         lo, hi = UNIT_RANGES[self.unit]
         if not lo - 1e-9 <= self.value <= hi + 1e-9:
             raise ValueError(f"value {self.value} outside plausible range [{lo}, {hi}] for unit {self.unit}")
@@ -187,15 +201,29 @@ def _to_bool(v: object) -> bool | None:
     return str(v).strip().lower() in ("true", "1")
 
 
+CORE_COLUMNS = ("score_id", "source_id", "raw_model", "raw_benchmark", "value", "unit")
+
+
 def read_scores(path) -> pd.DataFrame:
-    """Read a data/sources/*.csv score file with explicit dtypes (IDs stay strings, never parsed as numbers)."""
-    text_cols = {c: str for c in SCORE_COLUMNS if c not in NUMERIC_COLUMNS and c not in BOOL_COLUMNS}
-    df = pd.read_csv(path, dtype=text_cols | {c: str for c in BOOL_COLUMNS}, keep_default_na=False, na_values=[""])
+    """Read a data/sources/*.csv score file with explicit dtypes (IDs stay strings, never parsed as numbers).
+
+    Schema columns missing from the file (added to SCORE_COLUMNS after it was written, e.g. `shots`) come back
+    empty, so a schema change never makes the previous last-good file unreadable; a file lacking CORE_COLUMNS
+    is not a score file and raises ValueError.
+    """
+    df = pd.read_csv(path, dtype=str, keep_default_na=False, na_values=[""])  # Everything as text first.
+    if missing := [c for c in CORE_COLUMNS if c not in df.columns]:
+        raise ValueError(f"{path}: not a score file (missing {missing})")
+    for col in SCORE_COLUMNS:
+        if col not in df.columns:
+            df[col] = None
+    for col in NUMERIC_COLUMNS:
+        df[col] = pd.to_numeric(df[col]).astype(float)
     for col in BOOL_COLUMNS:
         df[col] = df[col].map(_to_bool).astype(object)
-    df = df.astype({c: object for c in text_cols})  # Keep None (not NaN) semantics for strings.
-    df[list(text_cols)] = df[list(text_cols)].where(df[list(text_cols)].notna(), None)
-    return df
+    text_cols = [c for c in SCORE_COLUMNS if c not in NUMERIC_COLUMNS and c not in BOOL_COLUMNS]
+    df[text_cols] = df[text_cols].astype(object).where(df[text_cols].notna(), None)  # None, not NaN, for strings.
+    return df[SCORE_COLUMNS + [c for c in df.columns if c not in SCORE_COLUMNS]]  # Extra columns kept: gate sees them.
 
 
 def frame_to_records(df: pd.DataFrame) -> list[dict]:

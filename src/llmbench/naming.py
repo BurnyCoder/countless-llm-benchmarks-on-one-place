@@ -66,6 +66,8 @@ _LABEL_NONE = re.compile(
     r"(?: mode)?$",
     re.I,
 )
+# Version-style label suffix: "-thinking" means on, "-no-thinking" / "-non-thinking" / "_nothinking" means off.
+_LABEL_SUFFIX = re.compile(r"[-_](?P<neg>no[-_]?|non[-_])?(?:thinking|reasoning)$", re.I)
 _LABEL_THINKING = re.compile(r"\b(thinking|reasoning|adaptive)\b", re.I)
 _SPECIFIC = {"none", "minimal", "low", "medium", "high", "xhigh", "max"}
 
@@ -78,13 +80,19 @@ def _level(token: str) -> str | None:
 
 
 def label_effort(label: str | None) -> str | None:
-    """Effort stated in a label's parentheses: an explicit level, else "none" (reasoning off), else "thinking"."""
+    """Effort stated in a label: parentheses give an explicit level, else "none" (reasoning off), else "thinking";
+    a version-style label ending in `-thinking` / `_reasoning` (HLE: "claude-opus-4-5-20251101-thinking") is
+    "thinking", and one ending in `-no-thinking` / `-non-thinking` is "none". A space-separated "Flash Thinking"
+    is part of a model's name, so it does not count."""
     tokens = [t.strip() for p in re.findall(r"\(([^)]*)\)", label or "") for t in re.split(r"[,;/]", p)]
     if level := next((lv for t in tokens if (lv := _level(t))), None):
         return level
-    if any(_LABEL_NONE.match(t) for t in tokens):
+    suffix = _LABEL_SUFFIX.search(label or "")
+    if any(_LABEL_NONE.match(t) for t in tokens) or (suffix and suffix["neg"]):
         return "none"
-    return "thinking" if any(_LABEL_THINKING.search(t) for t in tokens) else None
+    if any(_LABEL_THINKING.search(t) for t in tokens) or suffix:
+        return "thinking"
+    return None
 
 
 def pick_effort(*candidates: str | None) -> str | None:
