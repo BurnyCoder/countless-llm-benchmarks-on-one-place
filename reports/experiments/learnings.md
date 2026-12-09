@@ -77,3 +77,63 @@ A running log of what we learned (from the literature, from errors, from data) a
   because some items are unsolvable. Epoch's [ECI methodology](https://epoch.ai/publications/eci-bayesian-methodology)
   defines the ceiling as the highest achievable score and caps scores above it, but gives no reason. The sentence was
   removed.
+
+## From the M3 deploy and the M4 sources (2026-12-09)
+
+- **A pushed commit made with `GITHUB_TOKEN` does not start other workflows.** That is why `refresh.yml` calls
+  `deploy.yml` through `needs:` and `workflow_call`
+  ([GitHub docs](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication#using-the-github_token-in-a-workflow)).
+  The no-commit check only passed once status dates had day precision: a timestamp made every run a new commit.
+- **A listing is not a registry.** OpenRouter `/models` lists slugs without saying which listed slugs are one model.
+  Treating each one as its own group duplicated curated models. The resolver now builds curated groups first and
+  lets a listing row join one only by exact key. Joining by base key would have merged Ministral 3 3B (2025) into
+  Ministral 3B (2024), which the review of the resolution diff showed.
+- **An undated alias is a guess in disguise.** OpenRouter's `openai/gpt-4o` points at whichever snapshot OpenRouter
+  serves. Indexing it let every source's bare "gpt-4o" resolve to it. The golden case written in M2 ("an undated name
+  with three dated releases is never guessed") caught this. Golden tests on the real registry pay off whenever a new
+  source lands.
+- **Masking volatile fields must not mask bugs.** The fetch comparison ignored the `attribution` column, because
+  that column embeds the snapshot date. That also hid a broken citation (a literal `{as_of}`) and would have kept it
+  forever. Comparing with the date replaced by a sentinel keeps "same data, new date" quiet and lets template fixes
+  through. The first mask used `{as_of}` itself as the sentinel, which made the broken and the fixed strings equal.
+- **Offline re-parses read the newest *local* raw folder.** Locally that was a day older than what CI had committed.
+  Re-parsing it overwrote `epoch.csv` with older data (one row fewer, as_of a day earlier). Check `git diff --stat
+  data/sources` after any offline re-parse; a live fetch, or restoring from `main`, fixes it.
+- **A required citation has two layers.** Each OpenRouter row cites its upstream evaluator, "Source: Artificial
+  Analysis (artificialanalysis.ai) via OpenRouter (openrouter.ai/rankings)". OpenRouter's `meta.citation` is null on
+  unfiltered calls, so the per-source wording comes from its docs. Pages therefore list the citation of each row
+  they show, not one line per source. Otherwise a page showing AA indices would only say "OpenRouter".
+- **Usage gaps are missing data.** `rankings-daily` lists a top set per day. A model outside it on a given day has
+  unknown usage, not zero. The chart breaks the line on those days, and the text says how many of the 30 days are
+  known.
+- **`:free` is a variant of the same model.** OpenRouter's FAQ defines it as a free version of the model with its
+  own rate limits ([FAQ](https://openrouter.ai/docs/faq)). Folding it into the base slug mapped 5 more usage series.
+
+## From the M4 independent review (2026-12-09)
+
+- **"Resolved" is not "correct".** The top-100 check passed while 12 LMArena cells showed one dated release under
+  another's model. Two things caused it:
+  - new ids dropped the snapshot, so "ERNIE-5.0-Preview (1022)" and "(1203)" got one id;
+  - base-key matches ignored dates, so "Qwen-Max (0919)" landed on Qwen2.5-Max, whose only known version is
+    2025-01-25.
+
+  A coverage check needs a correctness twin. The new invariant asserts that names on one model, in one source and
+  benchmark, never carry contradicting dates.
+- **Compare dates as partial dates, not strings.** Sources write one release as "0125", "2025-01-25", "20250125",
+  "01-2025" or "Jan 2025". Reading each as (year, month, day) with unknown parts left open makes "fits" decidable:
+  every field both state must agree. Tokens that are not dates ("002") must match exactly.
+- **A listing date is not a version.** OpenRouter's permaslug `qwen/qwen3.7-max-20260520` says when OpenRouter added
+  the model, while LMArena names the vendor snapshot 20260517. Only a listing's display name ("Command R (08-2024)")
+  is version evidence.
+- **Siblings are per benchmark.** "Claude Opus 4 (Search)" in the search arena and "Claude Opus 4 (20250514)" in the
+  text arena are one model in two settings. Comparing all of a source's names for a model, not per benchmark, first
+  split such names off wrongly (6 LMArena search-arena entries).
+- **Removing an alias is a test of the resolver.** After the fix, resolving each aliased name without its alias
+  showed that 4 of 7 aliases were redundant. Fewer hand-made mappings means fewer places for silent errors.
+- **Day-to-day ids must not depend on growing counters.** A Design Arena tie-breaker used the tournament count,
+  which changes every day.
+- **Variants enter top lists independently.** Summing paid and `:free` usage per day turns missing data into drops.
+  Keep one series per variant and call the window total a lower bound.
+- **Pin downloads to the revision you record.** Recording the HF dataset's sha and then downloading from `main`
+  can pair metadata of one commit with files of the next.
+

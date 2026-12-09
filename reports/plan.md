@@ -1,20 +1,32 @@
 # Plan (approved 2026-12-08): "Countless LLM Benchmarks on One Place": an auto-refreshed LLM benchmark aggregator
 
 ## Status (updated 2026-12-09)
-- M0–M2 and the fixes from the independent M1 review are merged (PRs #1–#3; details and verification in `reports/progress.md`). M3–M9 are not started.
+- M0–M3 are merged (PRs #1–#5) and M4 is complete on `feat/m4-lmarena-openrouter`; details and verification in `reports/progress.md`. M5–M9 are not started.
 - Deviations from the plan, so far:
   - Missing matrix cells are blank, not hatched (texture is reserved for accessibility).
   - Merges keep their commits (merge commits, not squash), so stacked branches stay consistent.
   - The matrix hover tooltip shows score, percentile, independence, effort and source. Standard error, date, scaffold and licence are in the click-through provenance dialog, which keeps `matrix.json` small.
-  - No source filter yet: only one source is ingested (added with M4).
+  - The matrix source filter selects the source of each cell's *headline* score; other sources' reports for that cell stay in its provenance dialog.
+  - Design Arena's media categories (image, image editing, logo, graphic design, audio realism, text-to-speech) are not in the catalog: they score image or audio generation, not LLMs. Their rows are dropped at merge with a log line.
+  - LMArena: `overall` category only. Per-category scores (coding, hard prompts, languages) are deferred, as planned. The style-controlled text and vision subsets are used: the [dataset card](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) says style control became the default for those arenas on 2025-05-16.
+  - Epoch's `webdev_arena_external` file (titled "Text Arena (Coding)" in Epoch's registry) is mapped to WebDev Arena (Code Arena) together with LMArena's `webdev` subset: its top rating matched the webdev subset (1,820 vs 1,817), not text-arena coding (1,567), when checked on 2026-12-09 (notes in `config/benchmarks.yaml`).
+  - OpenRouter usage is shown per model page (a daily line). It is not in the matrix, and it plays no part in headline scores or analyses.
+  - `llmbench aliases-suggest` is still not built. At M4's volume (2 unresolved names, 9 top-100 names on their own ids), a manual registry search per name was enough; see `reports/reviews/2026-12-09-m4-alias-review.md`.
+  - Entity resolution compares snapshot dates (M4 review). A base-key match must fit a model's known versions; names one source lists side by side with differing dates are split; unplaceable undated siblings go to `unresolved.csv` as "dated-sibling". See `src/llmbench/resolve.py` steps 4–6.
+  - OpenRouter usage keeps one series per API variant (paid vs `:free`), never a daily sum (M4 review #4).
+  - Conflict flags stay percent-unit only. Elo reports from different leaderboard snapshots are not compared at a fixed threshold; a rank-based agreement check is deferred to M7 (M4 review #6).
+  - Model fields `family`, `params` and the OpenRouter slug are still not stored: OpenRouter `/models` gives neither family nor parameter count, and the slug is kept among each model's known names.
   - Headline rule: thinking budget, plain model, the benchmark's usual shot setting and the source snapshot break ties between effort and date (preregistration Amendment 2).
   - Stricter per-source gates than planned (see Gates), a format break fails the whole source, and `llmbench fetch --force` accepts a reviewed change.
-  - The matrix opens on every model with at least 5 headline scores (303 of 541) × the 40 benchmarks with the most models, not about 60 × 40: virtual rendering keeps it fast, and the threshold is a filter the reader can change.
+  - The matrix opens on every model with at least 5 headline scores (391 of 864 on 2026-12-09) × the 40 benchmarks with the most models, not about 60 × 40: virtual rendering keeps it fast, and the threshold is a filter the reader can change.
   - Matrix filters differ from the plan's list: a category filter instead of a per-benchmark picker; a release-date lower bound instead of a range; per-score configurations in the click-through provenance dialog instead of a "show configurations" toggle.
 - Plan items that wait for later milestones (found by the plan audit of 2026-12-09):
-  - Model fields `family`, `params`, OpenRouter slug and the source of `release_date`: Epoch publishes none of them beyond its model group; they come with OpenRouter in M4.
-  - `llmbench aliases-suggest` (fuzzy alias suggestions with hard guards) is not built; `rapidfuzz` is installed for it. It is needed once a second source arrives (M4).
+  - The source of `release_date` per model (only Epoch supplies release dates so far).
+  - `llmbench aliases-suggest` (fuzzy alias suggestions with hard guards; `rapidfuzz` is installed for it): build it when the unresolved list outgrows manual review.
+  - A failed source's status drops its `notes` and `forced` fields; source CSVs are rewritten in full on any data change (per-row `fetched_at`/`source_as_of`). Both found during M3, not yet fixed.
   - Benchmark quality flags, saturation and Epoch's `hidden` flag: M6. `docs/` and the generated `licensing.md`: M9.
+  - M8: keep OpenRouter usage (`rankings-daily`) out of the HF dataset's score tables; it is popularity, not a score (M4 review #15).
+  - Use OpenRouter's `hugging_face_id` as an exact join key between listings and Epoch rows named after their weights (found in the M4 review; used once, as alias evidence).
 
 ## Context
 The user wants the most used, most popular and most useful LLM benchmarks collected on one site. The project folder is empty; this is a new repo.
