@@ -8,6 +8,7 @@ import zipfile
 import pytest
 
 from llmbench.schema import MODEL_COLUMNS, validate_scores
+from llmbench.sources import epoch
 from llmbench.sources.epoch import EpochAdapter
 from tests.conftest import FIXTURES
 
@@ -146,3 +147,21 @@ def test_developer_reported_homepage_link_is_not_a_homepage(tmp_path):
     (tmp_path / "benchmarks.json").write_text(json.dumps(reg), encoding="utf-8")
     b = EpochAdapter({}).benchmarks(tmp_path).set_index("source_slug")
     assert b.loc[entry["slug"], "homepage"] is None
+
+
+@pytest.mark.parametrize(
+    ("entry", "expected"),
+    [
+        ({"evaluator": "benchmark-creator", "homepage_link": "https://arcprize.org/"}, "maintainer"),
+        (
+            {"evaluator": "benchmark-creator", "homepage_link": "https://artificialanalysis.ai/evaluations/scicode"},
+            "third_party",
+        ),  # SciCode: the leaderboard Epoch mirrors is run by Artificial Analysis.
+        ({"evaluator": None, "homepage_link": "https://artificialanalysis.ai/evaluations/critpt"}, "third_party"),
+        ({"evaluator": "model-developer", "homepage_link": None}, "unknown"),  # Numbers compiled from papers.
+        ({"evaluator": "epoch-ai"}, "third_party"),
+        ({}, "unknown"),  # No registry entry: never assume a maintainer ran it.
+    ],
+)
+def test_default_run_by_comes_from_registry_evaluator(entry, expected):
+    assert epoch._default_run_by(entry) == expected

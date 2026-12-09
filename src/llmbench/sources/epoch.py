@@ -134,6 +134,24 @@ def _num(v: str | None) -> float | None:
         return None
 
 
+# Epoch registry `evaluator` -> default run_by for mirrored rows whose link (if any) names no known evaluator.
+# "model-developer" pages compile numbers from papers that also report other labs' models, so they stay unknown.
+EVALUATOR_RUN_BY = {"benchmark-creator": "maintainer", "epoch-ai": "third_party"}
+
+
+def _default_run_by(entry: dict) -> str:
+    """Default run_by for a mirrored benchmark from its registry entry (unknown when the registry is silent)."""
+    home = entry.get("homepage_link")
+    if entry.get("evaluator") != "model-developer" and classify_run_by(home, "") == "third_party":
+        return "third_party"  # The leaderboard is hosted and run by an independent evaluator (CritPt, SciCode: AA).
+    return EVALUATOR_RUN_BY.get(entry.get("evaluator") or "", "unknown")
+
+
+def _entry_for(by_id: dict, name: str, fname: str) -> dict:
+    """Registry entry of a file: id == benchmark name (Epoch-run) or the file stem (external mirrors)."""
+    return by_id.get(name) or by_id.get(fname.removesuffix(".csv").removesuffix("_external")) or {}
+
+
 def _variant(model_version: str) -> str | None:
     """Scaffold label for a modified-system run named by suffix (see _VARIANTS), else None."""
     base = model_version.split("_")[0].lower()
@@ -195,12 +213,21 @@ class EpochAdapter(SourceAdapter):
         return specs, by_name
 
     @staticmethod
+    def _registry(raw_dir: Path) -> dict[str, dict]:
+        """benchmarks.json entries keyed by registry id ({} for older raw dirs that lack the file)."""
+        path = raw_dir / REGISTRY_NAME
+        reg = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        return {e.get("id"): e for e in reg.values()}
+
+    @staticmethod
     def _as_of(z: zipfile.ZipFile) -> str:
         """Snapshot date of the zip = newest member timestamp (deterministic for a given download)."""
         newest = max(info.date_time for info in z.infolist())
         return datetime(*newest).date().isoformat()
 
-    def _file_rows(self, fname: str, df: pd.DataFrame, spec: FileSpec, models: dict[str, dict]) -> list[dict]:
+    def _file_rows(
+        self, fname: str, df: pd.DataFrame, spec: FileSpec, models: dict[str, dict], entry: dict
+    ) -> list[dict]:
         """Convert one benchmark CSV into adapter row dicts (empty list if the file fails sanity checks)."""
         external = fname.endswith("_external.csv")
         factor = (spec.scale or 1.0) * 100.0 if spec.unit == "percent" else 1.0  # fraction -> percent.
@@ -209,11 +236,20 @@ class EpochAdapter(SourceAdapter):
         # one host (a single-leaderboard mirror); mixed files keep the file stem, never a guessed host.
         hosts = {host_of(_first(r, SOURCE_COLS, startswith="http")) for r in records} - {None, ""}
         file_upstream = next(iter(hosts)) if len(hosts) == 1 else fname.removesuffix(".csv")
+        default_run_by = _default_run_by(entry)
+        default_evaluator = {
+            "maintainer": "benchmark maintainer (via Epoch AI)",
+            "third_party": host_of(entry.get("homepage_link")) or "independent evaluator (via Epoch AI)",
+        }.get(default_run_by, "not stated (via Epoch AI)")
         rows: list[dict] = []
+        no_model = 0
         for rec in records:
             raw_value = _num(rec.get(spec.score_col))
-            if raw_value is None or not rec.get("Model version"):
+            if raw_value is None:
                 continue  # No score -> no row (missing stays missing).
+            if not rec.get("Model version"):
+                no_model += 1  # A score we cannot attribute to a model; counted and logged below.
+                continue
             value = raw_value * factor
             stderr = _num(_first(rec, STDERR_COLS))
             ci_low = ci_high = None
@@ -231,8 +267,8 @@ class EpochAdapter(SourceAdapter):
             effort = pick_effort(effort_col if effort_col in EFFORTS else None, parsed.effort, label_effort(label))
             src_link = _first(rec, SOURCE_COLS, startswith="http")
             if external:
-                run_by = classify_run_by(src_link, default="maintainer")
-                evaluator = host_of(src_link) or "official leaderboard (via Epoch AI)"
+                run_by = classify_run_by(src_link, default=default_run_by)
+                evaluator = host_of(src_link) or default_evaluator
                 licence = "upstream terms (compiled by Epoch AI under CC-BY-4.0)"
                 attribution = f"{evaluator}, compiled by Epoch AI Benchmarking Hub (https://epoch.ai/benchmarks)"
             else:
@@ -270,6 +306,8 @@ class EpochAdapter(SourceAdapter):
         if spec.unit == "percent" and any(not -1e-9 <= r["value"] <= 100 + 1e-9 for r in rows):
             log.error("epoch: %s has percent values outside [0, 100] after scale %s; file skipped", fname, spec.scale)
             return []
+        if no_model:
+            log.warning("epoch: %s: %d scored row(s) without 'Model version' skipped", fname, no_model)
         return rows
 
     def _eci_rows(self, z: zipfile.ZipFile) -> list[dict]:
@@ -304,6 +342,7 @@ class EpochAdapter(SourceAdapter):
 
     # ------------------------------------------------------------------ contract
     def parse(self, raw_dir: Path) -> pd.DataFrame:
+        by_id = self._registry(raw_dir)
         with zipfile.ZipFile(raw_dir / ZIP_NAME) as z:
             meta = _read(z, "benchmark_metadata.csv")
             specs, _ = self._specs(meta)
@@ -319,7 +358,8 @@ class EpochAdapter(SourceAdapter):
                 elif fname not in specs:
                     unmapped.append(fname)
                 else:
-                    rows.extend(self._file_rows(fname, _read(z, fname), specs[fname], models))
+                    entry = _entry_for(by_id, specs[fname].benchmark, fname)
+                    rows.extend(self._file_rows(fname, _read(z, fname), specs[fname], models, entry))
             rows.extend(self._eci_rows(z))
         if unmapped:  # New upstream files need a FileSpec: surfaced loudly, never guessed.
             log.warning("epoch: %d unmapped file(s) skipped: %s", len(unmapped), ", ".join(unmapped))
@@ -344,9 +384,7 @@ class EpochAdapter(SourceAdapter):
         files Epoch ran itself ("GPQA diamond") and the file stem for `*_external.csv` mirrors
         ("aider_polyglot"). Without benchmarks.json (older raw dirs) titles fall back to the names.
         """
-        reg_path = raw_dir / REGISTRY_NAME
-        reg = json.loads(reg_path.read_text(encoding="utf-8")) if reg_path.is_file() else {}
-        by_id = {e.get("id"): e for e in reg.values()}
+        by_id = self._registry(raw_dir)
         with zipfile.ZipFile(raw_dir / ZIP_NAME) as z:
             specs, by_name = self._specs(_read(z, "benchmark_metadata.csv"))
             present = set(z.namelist())
@@ -370,7 +408,7 @@ class EpochAdapter(SourceAdapter):
 
     def _benchmark_row(self, name: str, spec: FileSpec, fname: str, meta: dict, by_id: dict) -> dict:
         """Registry row for one benchmark; chance/ceiling only for percent units (fractions after `scale`)."""
-        entry = by_id.get(name) or by_id.get(fname.removesuffix(".csv").removesuffix("_external")) or {}
+        entry = _entry_for(by_id, name, fname)
         pct = spec.unit == "percent"
 
         def to_pct(col: str) -> float | None:

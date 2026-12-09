@@ -69,6 +69,17 @@ def test_model_sizes_are_not_snapshots():
         ("GPT-5 (X-High)", "xhigh"),
         ("Gemini 2.0 Flash (Dec 2024)", None),
         ("Llama (follow-up, highway)", None),  # Word boundaries: no "low"/"high" inside other words.
+        ("claude-opus-4-6 (Non-Thinking)", "none"),  # Real Epoch label; negations are checked before "thinking".
+        ("X (Thinking disabled)", "none"),
+        ("X (no reasoning)", "none"),
+        ("X (non-thinking mode)", "none"),
+        ("X (Extra High)", "xhigh"),
+        ("X (Adaptive/Max)", "max"),
+        ("X (low latency)", None),  # A level word must fill a whole comma/semicolon/slash-separated token.
+        ("X (Max tokens 64K)", None),
+        ("X (High-res images)", None),
+        ("X (Cut-off 2024)", None),
+        ("X (Thinking, 32K)", "thinking"),
         (None, None),
     ],
 )
@@ -81,3 +92,4 @@ def test_pick_effort_prefers_explicit_level():
     assert pick_effort("high", "thinking", "low") == "high"
     assert pick_effort(None, "thinking", None) == "thinking"
     assert pick_effort(None, None, None) is None
+    assert pick_effort(None, "unknown", "thinking") == "thinking"  # The label says more than "unknown".

@@ -50,8 +50,26 @@ def _same_data(new: pd.DataFrame, old: pd.DataFrame | None) -> bool:
     return old is not None and len(new) == len(old) and _csv_text(new) == _csv_text(old)
 
 
-def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: Http, force_fail: set[str]) -> dict:
-    """Fetch+parse+gate one source; returns its status dict. Never raises."""
+def _latest_raw_dir(source_dir: Path) -> Path:
+    """Newest dated (YYYY-MM-DD) raw payload folder of a source; ISO dates sort lexicographically."""
+    dated = sorted(d for d in source_dir.glob("????-??-??") if d.is_dir())
+    if not dated:
+        raise FileNotFoundError(f"no raw payload under {source_dir}; run a normal fetch first")
+    return dated[-1]
+
+
+def run_source(
+    adapter_cls: type[SourceAdapter],
+    secrets: dict[str, str],
+    http: Http,
+    force_fail: set[str],
+    offline: bool = False,
+) -> dict:
+    """Fetch+parse+gate one source; returns its status dict. Never raises.
+
+    offline=True re-parses the newest local raw payload instead of downloading, so a parser change can be
+    applied without mixing in upstream data changes.
+    """
     p, s = paths(), get_settings()
     sid = adapter_cls.id
     status: dict = {"last_attempt": now_iso(), **adapter_cls.metadata()}
@@ -64,9 +82,13 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
     try:
         if sid in force_fail:
             raise RuntimeError("forced failure (LLMBENCH_FORCE_FAIL)")
-        raw_dir = p["raw"] / sid / datetime.now(UTC).strftime("%Y-%m-%d")  # Gitignored verbatim payloads.
         adapter = adapter_cls(secrets)
-        adapter.fetch(raw_dir, http)
+        if offline:
+            raw_dir = _latest_raw_dir(p["raw"] / sid)
+            log.info("%s: offline re-parse of %s", sid, raw_dir)
+        else:
+            raw_dir = p["raw"] / sid / datetime.now(UTC).strftime("%Y-%m-%d")  # Gitignored verbatim payloads.
+            adapter.fetch(raw_dir, http)
         # Prepare every output before publishing any, so a registry parse error cannot leave new scores next to
         # stale registries while the status claims failure (all-or-nothing per source).
         new = adapter.parse(raw_dir)
@@ -105,7 +127,7 @@ def run_source(adapter_cls: type[SourceAdapter], secrets: dict[str, str], http: 
         return status | {"status": "failed", "error": f"{type(exc).__name__}: {exc}"[:1000]}
 
 
-def run_fetch(only: set[str] | None = None) -> dict[str, dict]:
+def run_fetch(only: set[str] | None = None, offline: bool = False) -> dict[str, dict]:
     """Run all (or `only`) registered sources; merge results into data/status/sources.json."""
     p, s = paths(), get_settings()
     secrets = load_secrets(p["root"])
@@ -123,7 +145,9 @@ def run_fetch(only: set[str] | None = None) -> dict[str, dict]:
                 all_status[sid] = prev | cls.metadata() | {"status": "disabled"}
                 log.info("%s: disabled via LLMBENCH_DISABLE", sid)
                 continue
-            result = run_source(cls, secrets, http, force_fail)
+            result = run_source(cls, secrets, http, force_fail, offline)
+            if offline:  # A re-parse is not a fetch: keep the download time that staleness is measured from.
+                result["last_success"] = prev.get("last_success")
             if result["status"] != "ok":  # Preserve last success info for staleness display.
                 for key in ("last_success", "rows", "n_models", "n_benchmarks", "as_of"):
                     if key in prev:

@@ -55,27 +55,42 @@ class ParsedName:
 
 
 # Effort words inside a display label's parentheses, e.g. "Claude Opus 4.6 (120K, Max)", "DeepSeek-V3.2 (Thinking)",
-# "Claude Fable 5 (Adaptive Reasoning, Max Effort)", "DeepSeek V4 Pro (Non-reasoning)" (vocabulary from Epoch labels).
-_LABEL_LEVEL = re.compile(r"\b(none|minimal|low|medium|x-?high|high|max)\b", re.I)
-_LABEL_NONE = re.compile(r"\b(no[ -]thinking|non-reasoning|off)\b", re.I)
+# "Claude Fable 5 (Adaptive Reasoning, Max Effort)", "DeepSeek V4 Pro (Non-reasoning)" (vocabulary mined from all 291
+# distinct parentheticals in Epoch labels, 2026-12-09). Levels and negations must fill a whole comma/semicolon/slash
+# separated token, so "(low latency)", "(Max tokens 64K)" or "(Cut-off 2024)" state no effort.
+_LEVEL = r"(extra[ -]?high|x-?high|none|minimal|low|medium|high|max)"
+_MODE = r"(?:effort|reasoning|thinking)"
+_LABEL_LEVEL = re.compile(rf"^(?:{_LEVEL}(?: {_MODE})?|{_MODE} {_LEVEL})$", re.I)
+_LABEL_NONE = re.compile(
+    r"^(?:non[- ]?(?:thinking|reasoning)|no[ -](?:thinking|reasoning)|(?:thinking|reasoning)[ -](?:off|disabled)|off)"
+    r"(?: mode)?$",
+    re.I,
+)
 _LABEL_THINKING = re.compile(r"\b(thinking|reasoning|adaptive)\b", re.I)
 _SPECIFIC = {"none", "minimal", "low", "medium", "high", "xhigh", "max"}
 
 
+def _level(token: str) -> str | None:
+    """Canonical effort level of one label token ("Xhigh Effort" -> "xhigh", "Extra High" -> "xhigh"), else None."""
+    m = _LABEL_LEVEL.match(token)
+    word = (m.group(1) or m.group(2)).lower() if m else None
+    return re.sub(r"^(extra[ -]?|x-?)high$", "xhigh", word) if word else None
+
+
 def label_effort(label: str | None) -> str | None:
     """Effort stated in a label's parentheses: an explicit level, else "none" (reasoning off), else "thinking"."""
-    inner = " ".join(re.findall(r"\(([^)]*)\)", label or ""))
-    if m := _LABEL_LEVEL.search(inner):
-        return m.group(1).lower().replace("-", "")
-    if _LABEL_NONE.search(inner):
+    tokens = [t.strip() for p in re.findall(r"\(([^)]*)\)", label or "") for t in re.split(r"[,;/]", p)]
+    if level := next((lv for t in tokens if (lv := _level(t))), None):
+        return level
+    if any(_LABEL_NONE.match(t) for t in tokens):
         return "none"
-    return "thinking" if _LABEL_THINKING.search(inner) else None
+    return "thinking" if any(_LABEL_THINKING.search(t) for t in tokens) else None
 
 
 def pick_effort(*candidates: str | None) -> str | None:
-    """First explicit level among the candidates, else the first stated one ("thinking"/"unknown")."""
+    """First explicit level among the candidates, else "thinking" if any says so, else the first stated ("unknown")."""
     stated = [c for c in candidates if c]
-    return next((c for c in stated if c in _SPECIFIC), stated[0] if stated else None)
+    return next((c for c in stated if c in _SPECIFIC), "thinking" if "thinking" in stated else next(iter(stated), None))
 
 
 def name_key(text: str) -> str:
