@@ -6,14 +6,22 @@
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
     "default_run_by": "third_party",
     "error": null,
+    "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-09T00:10:32Z",
+    "last_attempt": "2026-12-09T15:46:52Z",
     "last_success": "2026-12-08T23:16:04Z",
     "license": "CC-BY-4.0",
     "n_benchmarks": 84,
     "n_models": 1311,
     "name": "Epoch AI Benchmarking Hub",
+    "notes": {
+      "skipped": {
+        "btf3_external.csv": "BTF-3 'Pooled score' is a Brier-type score (lower is better); not yet modelled",
+        "forecastbench_external.csv": "ForecastBench 'Overall score' semantics (Brier-derived) not verified"
+      },
+      "unmapped": {}
+    },
     "redistribute": true,
     "requires_env": [],
     "rows": 7447,

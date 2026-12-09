@@ -163,7 +163,7 @@ large-model-systems-organization/vicuna-13b-v1-3,Vicuna-13B-v1.3,large-model-sys
 meta/llama-13b,LLaMA-13B,meta,Meta AI,2023-02-24,True,LLaMA-13B,13,3,epoch
 meta/llama-2-13b,Llama 2-13B,meta,Meta AI,2023-07-18,True,Llama-2-13b|Llama-2-13b-chat,14,5,epoch
 meta/llama-2-34b,Llama 2-34B,meta,Meta AI,2023-07-18,False,Llama-2-34b,10,1,epoch
-meta/llama-2-70b,Llama 2-70B,meta,Meta AI,2023-07-18,True,/HFEndpoint/Llama 2-70B|Llama-2-70b-chat|Llama-2-70b-chat-hf|Llama-2-70b-hf ,17,8,epoch
+meta/llama-2-70b,Llama 2-70B,meta,Meta AI,2023-07-18,True,/HFEndpoint/Llama 2-70B|Llama-2-70b-chat|Llama-2-70b-chat-hf|Llama-2-70b-hf,17,8,epoch
 meta/llama-2-7b,Llama 2-7B,meta,Meta AI,2023-07-18,True,Llama-2-7b|llama-2-7b-chat,13,3,epoch
 meta/llama-3-1-405b,Llama 3.1-405B,meta,Meta AI,2024-07-23,True,Llama-3.1-405B|Llama-3.1-405B-Instruct|llama3.1:405b-instruct-q4_K_M,17,10,epoch
 meta/llama-3-1-70b,Llama 3.1-70B,meta,Meta AI,2024-07-23,True,Llama-3.1-70B-Instruct,10,10,epoch
@@ -411,7 +411,7 @@ unknown/baichuan2-13b-chat,Baichuan2-13B-Chat,unknown,,2023-09-06,,Baichuan2-13B
 unknown/bytevideollm-14b,ByteVideoLLM-14B,unknown,,2024-10-13,,ByteVideoLLM-14B,1,1,epoch
 unknown/c4ai-command-r-08-2024,c4ai-command-r-08-2024,unknown,,2024-08-30,,c4ai-command-r-08-2024,4,4,epoch
 unknown/chat-uni-vi-7b-v1-5-100k-sg-wv,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,unknown,,2024-06-20,,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,1,1,epoch
-unknown/chat-univi-7b-v1-5,Chat-UniVi-7B-v1.5,unknown,,2024-04-23,,Chat-UniVi-7B-v1.5 ,1,1,epoch
+unknown/chat-univi-7b-v1-5,Chat-UniVi-7B-v1.5,unknown,,2024-04-23,,Chat-UniVi-7B-v1.5,1,1,epoch
 unknown/chatglm2-6b,chatglm2-6b,unknown,,2023-06-24,,chatglm2-6b,9,1,epoch
 unknown/codeqwen1-5-7b,CodeQwen1.5-7B,unknown,,2024-04-15,,CodeQwen1.5-7B,5,1,epoch
 unknown/codex-mini-2025-05-16,codex-mini-2025-05-16,unknown,,2025-05-16,,codex-mini-2025-05-16,2,2,epoch

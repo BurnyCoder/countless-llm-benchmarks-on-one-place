@@ -19,17 +19,16 @@
   "n_benchmarks": 84,
   "n_benchmarks_catalog": 84,
   "n_cells": 5022,
-  "n_conflict_cells": 23,
+  "n_conflict_cells": 17,
   "n_models": 541,
   "n_not_independent_cells": 680,
   "n_scores": 7447,
   "n_sources": 1,
-  "n_tie_broken_cells": 231,
+  "n_tie_broken_cells": 141,
   "n_unresolved_names": 0,
   "resolution_methods": {
     "group": 226,
-    "key": 2,
-    "registry": 1083
+    "registry": 1085
   },
   "sources": {
     "epoch": {

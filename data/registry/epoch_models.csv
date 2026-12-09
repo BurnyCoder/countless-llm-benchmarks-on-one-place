@@ -10,7 +10,7 @@ epoch,ByteVideoLLM-14B,ByteVideoLLM-14B,,,2024-10-13,
 epoch,CUA,Computer-Using Agent (CUA),,OpenAI,2025-01-23,Hosted access (no API)
 epoch,Cerebras-GPT-13B,Cerebras-GPT-13B,,Cerebras Systems,2023-03-20,Open weights (unrestricted)
 epoch,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,,,2024-06-20,
-epoch,Chat-UniVi-7B-v1.5 ,Chat-UniVi-7B-v1.5 ,,,2024-04-23,
+epoch,Chat-UniVi-7B-v1.5,Chat-UniVi-7B-v1.5 ,,,2024-04-23,
 epoch,Chinchilla (70B),Chinchilla,,DeepMind,2022-03-29,Unreleased
 epoch,CodeQwen1.5-7B,CodeQwen1.5-7B,,,2024-04-15,
 epoch,Composer 2,Composer 2,Composer 2,Cursor,2026-03-19,API access
@@ -83,7 +83,7 @@ epoch,Llama-2-13b-chat,Llama 2-13B,,Meta AI,2023-07-18,Open weights (restricted 
 epoch,Llama-2-34b,Llama 2-34B,,Meta AI,2023-07-18,Unreleased
 epoch,Llama-2-70b-chat,Llama 2-70B,,Meta AI,2023-07-18,Open weights (restricted use)
 epoch,Llama-2-70b-chat-hf,Llama 2-70B,,Meta AI,2023-07-18,Open weights (restricted use)
-epoch,Llama-2-70b-hf ,Llama 2-70B,,Meta AI,2023-07-18,Open weights (restricted use)
+epoch,Llama-2-70b-hf,Llama 2-70B,,Meta AI,2023-07-18,Open weights (restricted use)
 epoch,Llama-2-7b,Llama 2-7B,,Meta AI,2023-07-18,Open weights (restricted use)
 epoch,Llama-3.1-405B,Llama 3.1-405B,,Meta AI,2024-07-23,Open weights (restricted use)
 epoch,Llama-3.1-405B-Instruct,Llama 3.1-405B,,Meta AI,2024-07-23,Open weights (restricted use)
