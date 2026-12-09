@@ -253,3 +253,17 @@ def test_split_siblings_with_one_exact_key_share_their_new_model():
     t = res.table.set_index("raw_model")["model_id"]
     assert res.unresolved.empty, res.unresolved.to_dict("records")
     assert t["Hunyuan TurboS (20250226)"] == t["Hunyuan TurboS 20250226"] != t["Hunyuan TurboS (20250416)"]
+
+
+def test_split_siblings_keep_every_configuration_of_one_release():
+    # PR #6 review: two effort configurations of one dated release both join that release's new model.
+    registry = reg({"raw_model": "example", "model_group": "Example", "organization": "OpenAI"})
+    s = scores(
+        {"source_id": "arena", "raw_model": "Example (High, 20250101)", "raw_org": "OpenAI"},
+        {"source_id": "arena", "raw_model": "Example (Low, 20250101)", "raw_org": "OpenAI"},
+        {"source_id": "arena", "raw_model": "Example (20250201)", "raw_org": "OpenAI"},
+    )
+    res = resolve(s, registry, ORGS, Aliases())
+    t = res.table.set_index("raw_model")["model_id"]
+    assert res.unresolved.empty, res.unresolved.to_dict("records")
+    assert t["Example (High, 20250101)"] == t["Example (Low, 20250101)"] != t["Example (20250201)"]
