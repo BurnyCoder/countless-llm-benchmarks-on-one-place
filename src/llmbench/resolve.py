@@ -113,8 +113,10 @@ def _split_dated_siblings(
     Siblings are names on one model that one source lists in the same benchmark ("Claude Opus 4 (Search)" in the
     search arena and "Claude Opus 4 (20250514)" in the text arena are one model in two settings, not siblings).
     Which names stay: those whose date fits the model's known versions; an undated name stays only if no dated
-    sibling fits (it is then the name the registry itself uses). The others get `org/<exact key>`, or go to
-    unresolved when that id is taken (review M4 #1: 12 LMArena cells had pooled different releases)."""
+    sibling fits (it is then the name the registry itself uses). The others go to `org/<exact key>`: a new model, or
+    the model already holding that dated id (another spelling of the same release). An undated name, or an id that
+    is the curated model itself or a private listing, goes to unresolved instead (review M4 #1: 12 LMArena cells
+    had pooled different releases)."""
     by_model: defaultdict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in table:
         by_model[(r["source_id"], r["model_id"])].append(r)
@@ -135,7 +137,8 @@ def _split_dated_siblings(
                 out.append(r)
                 continue
             new = f"{models.records[mid]['org']}/{_exact_key(raw)}"
-            if new in models.records:
+            taken = models.records.get(new)
+            if taken is not None and (not s or new == mid or taken["private"]):
                 unresolved.append(
                     {"source_id": sid, "raw_model": raw, "reason": "dated-sibling", "candidates": mid,
                      "n_rows": int(counts[(sid, raw)])}
@@ -144,9 +147,9 @@ def _split_dated_siblings(
             row = first.loc[(sid, raw)]
             rec = models.records[models.add(new, _text(row.get("raw_display_name")) or raw, *_org_of(models, mid))]
             rec["names"].add(raw)
-            rec["snaps"] |= {s} if s else set()
+            rec["snaps"] |= {s}
             log.info("resolve: %s %r is a different release than %s -> %s", sid, raw, mid, new)
-            out.append(r | {"model_id": new, "method": "new"})
+            out.append(r | {"model_id": new, "method": "key" if taken is not None else "new"})
     return out
 
 

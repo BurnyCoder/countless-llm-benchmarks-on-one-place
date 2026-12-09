@@ -238,3 +238,18 @@ def test_dated_releases_never_pool_and_undated_sibling_is_not_guessed():
     assert t["Command R+ (08-2024)"] == "cohere/command-r-plus" and "Command R+" not in t.index
     assert res.unresolved.set_index("raw_model").loc["Command R+", "reason"] == "dated-sibling"
     assert t["ERNIE-5.0-Preview (1022)"] != t["ERNIE-5.0-Preview (1203)"]  # New ids keep the snapshot.
+
+
+def test_split_siblings_with_one_exact_key_share_their_new_model():
+    # On an undated curated model, dated siblings all move; two spellings of one release must land together, not the
+    # second one in unresolved.
+    registry = reg({"raw_model": "hunyuan-turbos", "model_group": "Hunyuan TurboS", "organization": "Tencent"})
+    s = scores(
+        {"source_id": "arena", "raw_model": "Hunyuan TurboS (20250226)", "raw_org": "Tencent"},
+        {"source_id": "arena", "raw_model": "Hunyuan TurboS 20250226", "raw_org": "Tencent"},
+        {"source_id": "arena", "raw_model": "Hunyuan TurboS (20250416)", "raw_org": "Tencent"},
+    )
+    res = resolve(s, registry, ORGS | {"tencent": "tencent"}, Aliases())
+    t = res.table.set_index("raw_model")["model_id"]
+    assert res.unresolved.empty, res.unresolved.to_dict("records")
+    assert t["Hunyuan TurboS (20250226)"] == t["Hunyuan TurboS 20250226"] != t["Hunyuan TurboS (20250416)"]
