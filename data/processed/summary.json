@@ -19,19 +19,19 @@
   },
   "n_benchmarks": 113,
   "n_benchmarks_catalog": 113,
-  "n_cells": 7890,
+  "n_cells": 7916,
   "n_conflict_cells": 18,
-  "n_models": 840,
+  "n_models": 864,
   "n_not_independent_cells": 680,
-  "n_scores": 10769,
+  "n_scores": 10775,
   "n_sources": 3,
-  "n_tie_broken_cells": 186,
+  "n_tie_broken_cells": 174,
   "n_unresolved_names": 2,
   "resolution_methods": {
-    "alias": 7,
+    "alias": 4,
     "group": 226,
-    "key": 408,
-    "new": 269,
+    "key": 404,
+    "new": 276,
     "registry": 1297
   },
   "sources": {
@@ -41,11 +41,11 @@
     },
     "lmarena": {
       "as_of": "2026-12-08",
-      "rows": 930
+      "rows": 929
     },
     "openrouter": {
       "as_of": "2026-12-09",
-      "rows": 2391
+      "rows": 2398
     }
   },
   "uncurated_benchmarks": []
