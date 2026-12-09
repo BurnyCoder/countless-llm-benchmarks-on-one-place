@@ -5,7 +5,8 @@
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
     "default_run_by": "third_party",
-    "error": "RuntimeError: forced failure (LLMBENCH_FORCE_FAIL)",
+    "error": null,
+    "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
     "last_attempt": "2026-12-09",
@@ -14,10 +15,17 @@
     "n_benchmarks": 84,
     "n_models": 1311,
     "name": "Epoch AI Benchmarking Hub",
+    "notes": {
+      "skipped": {
+        "btf3_external.csv": "BTF-3 'Pooled score' is a Brier-type score (lower is better); not yet modelled",
+        "forecastbench_external.csv": "ForecastBench 'Overall score' semantics (Brier-derived) not verified"
+      },
+      "unmapped": {}
+    },
     "redistribute": true,
     "requires_env": [],
     "rows": 7448,
-    "status": "failed",
+    "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
   }
