@@ -1,0 +1,52 @@
+{
+ "data": [
+  {
+   "id": "meta/muse-ember-1.1:free",
+   "canonical_slug": "meta/muse-ember-1.1-20261208",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Meta: Muse Ember 1.1 (free)",
+   "created": 1796741635
+  },
+  {
+   "id": "~recursive/flint-latest:free",
+   "canonical_slug": "~recursive/flint-latest",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Recursive: Flint Latest (free)",
+   "created": 1796252847
+  },
+  {
+   "id": "google/gemini-4-neon",
+   "canonical_slug": "google/gemini-4-neon-20261118",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Google: Gemini 4 Neon",
+   "created": 1795006977
+  },
+  {
+   "id": "google/gemini-4-neon:batch",
+   "canonical_slug": "google/gemini-4-neon-20261118",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Google: Gemini 4 Neon (batch)",
+   "created": 1795006977
+  },
+  {
+   "id": "anthropic/claude-fable-5.2",
+   "canonical_slug": "anthropic/claude-fable-5.2-20261109",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Anthropic: Claude Fable 5.2",
+   "created": 1794253781
+  },
+  {
+   "id": "google/gemini-4-argon",
+   "canonical_slug": "google/gemini-4-argon-20261013",
+   "hugging_face_id": null,
+   "is_open_weight": false,
+   "name": "Google: Gemini 4 Argon",
+   "created": 1791907477
+  }
+ ]
+}

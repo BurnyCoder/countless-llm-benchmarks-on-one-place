@@ -78,6 +78,10 @@ class SourceAdapter(ABC):
         """Optional benchmark registry rows (schema.BENCHMARK_COLUMNS) for the catalog; None by default."""
         return None
 
+    def usage(self, raw_dir: Path) -> pd.DataFrame | None:
+        """Optional model-usage rows (e.g. OpenRouter daily tokens): shown as usage, never quality. None by default."""
+        return None
+
     @classmethod
     def metadata(cls) -> dict:
         """Static metadata as a plain dict (for status JSON, site and licensing docs)."""
@@ -109,6 +113,8 @@ def finalize_rows(adapter: type[SourceAdapter], rows: list[dict], fetched_at: st
         row_key = r.pop("_row_key", None)  # Source-specific unique key (e.g. Epoch Airtable id).
         extra = r.pop("extra", None)
         row.update({k: v for k, v in r.items() if v is not None and v != ""})  # Adapter values override defaults.
+        if row["attribution"] and row["source_as_of"]:  # Licence citations name the data's date (CC BY 4.0 s.3).
+            row["attribution"] = row["attribution"].replace("{as_of}", str(row["source_as_of"]))  # Not .format: URLs.
         if isinstance(extra, dict):
             extra = {k: v for k, v in extra.items() if v not in (None, "")}
             row["extra"] = json.dumps(extra, sort_keys=True, ensure_ascii=False) if extra else None
