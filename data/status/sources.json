@@ -1,6 +1,6 @@
 {
   "epoch": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
@@ -9,8 +9,8 @@
     "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-09T16:04:21Z",
-    "last_success": "2026-12-08T23:16:04Z",
+    "last_attempt": "2026-12-09",
+    "last_success": "2026-12-09",
     "license": "CC-BY-4.0",
     "n_benchmarks": 84,
     "n_models": 1311,
@@ -24,7 +24,7 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 7447,
+    "rows": 7448,
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"

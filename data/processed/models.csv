@@ -306,7 +306,7 @@ openai/gpt-5-pro,GPT-5 Pro,openai,OpenAI,2025-10-07,False,gpt-5-pro-2025-10-06_h
 openai/gpt-6-1-sol,GPT-6.1 Sol,openai,OpenAI,2026-09-29,False,gpt-6.1-sol_high|gpt-6.1-sol_low|gpt-6.1-sol_max|gpt-6.1-sol_medium|gpt-6.1-sol_unknown|gpt-6.1-sol_xhigh,33,33,epoch
 openai/gpt-6-1-terra,GPT-6.1 Terra,openai,OpenAI,2026-10-26,False,gpt-6.1-terra_high|gpt-6.1-terra_low|gpt-6.1-terra_max|gpt-6.1-terra_medium|gpt-6.1-terra_none|gpt-6.1-terra_unknown|gpt-6.1-terra_xhigh,23,23,epoch
 openai/gpt-6-2-astra,GPT-6.2 Astra,openai,OpenAI,2026-11-17,False,gpt-6.2-astra_high|gpt-6.2-astra_low|gpt-6.2-astra_max|gpt-6.2-astra_medium|gpt-6.2-astra_promax|gpt-6.2-astra_unknown|gpt-6.2-astra_xhigh,25,25,epoch
-openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh,23,23,epoch
+openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh,24,24,epoch
 openai/gpt-6-astra,GPT-6 Astra,openai,OpenAI,2026-09-03,False,gpt-6-astra_high|gpt-6-astra_low|gpt-6-astra_max|gpt-6-astra_medium|gpt-6-astra_none|gpt-6-astra_promax|gpt-6-astra_unknown|gpt-6-astra_xhigh,40,40,epoch
 openai/gpt-6-luna,GPT-6 Luna,openai,OpenAI,2026-09-22,False,gpt-6-luna_high|gpt-6-luna_low|gpt-6-luna_max|gpt-6-luna_medium|gpt-6-luna_none|gpt-6-luna_unknown|gpt-6-luna_xhigh,26,26,epoch
 openai/gpt-6-sol,GPT-6 Sol,openai,OpenAI,2026-09-22,False,gpt-6-sol_high|gpt-6-sol_low|gpt-6-sol_max|gpt-6-sol_medium|gpt-6-sol_none|gpt-6-sol_unknown|gpt-6-sol_xhigh,30,30,epoch

@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08",
+  "as_of": "2026-12-09",
   "categories": {
     "agent": 5,
     "composite-index": 1,
@@ -18,11 +18,11 @@
   },
   "n_benchmarks": 84,
   "n_benchmarks_catalog": 84,
-  "n_cells": 5022,
+  "n_cells": 5023,
   "n_conflict_cells": 17,
   "n_models": 541,
   "n_not_independent_cells": 680,
-  "n_scores": 7447,
+  "n_scores": 7448,
   "n_sources": 1,
   "n_tie_broken_cells": 141,
   "n_unresolved_names": 0,
@@ -32,8 +32,8 @@
   },
   "sources": {
     "epoch": {
-      "as_of": "2026-12-08",
-      "rows": 7447
+      "as_of": "2026-12-09",
+      "rows": 7448
     }
   },
   "uncurated_benchmarks": []
