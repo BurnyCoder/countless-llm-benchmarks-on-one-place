@@ -23,10 +23,10 @@ const indep = mth.independent_run_by.map((r) => RUN_BY_LABEL[r] ?? r);
   <h2 id="pipeline">What happens on each refresh</h2>
   <ol>
     <li><strong>Fetch.</strong> Each source adapter downloads the source's published data and parses it into one row per reported score, keeping who ran it, the settings and the licence.</li>
-    <li><strong>Check.</strong> A refresh that loses many rows or benchmarks, has values outside the unit's range, or fails to parse is rejected and the last good copy is kept.</li>
+    <li><strong>Check.</strong> A refresh is rejected, and the last good copy kept, when it fails to parse, loses many rows or any catalog benchmark, has values outside the unit's range, changes a benchmark's values by more than a factor of two (a unit or scale change), or relabels who ran many evaluations. A maintainer can accept a reviewed change of that kind by hand.</li>
     <li><strong>Match names.</strong> Model names from each source are mapped to canonical models (below). Benchmarks are matched only by exact (source, name) pairs listed in the catalog file <code>config/benchmarks.yaml</code>.</li>
     <li><strong>Choose headline scores.</strong> One score per model and benchmark is shown in the matrix (below); all others stay in the provenance.</li>
-    <li><strong>Publish.</strong> The build is published only if it keeps at least {Math.round(mth.min_cell_ratio * 100)}% of the previous build's scores and a main source refreshed within {mth.stale_days} days.</li>
+    <li><strong>Publish.</strong> The build is published only if it keeps at least {Math.round(mth.min_cell_ratio * 100)}% of the previous build's headline scores and a main source refreshed within {mth.stale_days} days.</li>
   </ol>
 
   <h2 id="headline">How the headline score is chosen</h2>

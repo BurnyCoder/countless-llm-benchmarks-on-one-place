@@ -4,7 +4,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 
 ## 2026-12-09: M1 review fixes
 
-**Overall status:** M0–M2 are merged (PRs #1 and #2). An independent review of M1's ingestion layer
+**Overall status:** M0–M2 are merged (PRs #1 and #2), and these fixes are merged too (PR #3). An independent review of M1's ingestion layer
 (`reports/reviews/2026-12-09-m1-review.md`) found 17 issues. 16 are fixed on `fix/m1-review`; one (Epoch's `hidden`
 flag) is deferred to M6. 3 of 10 milestones are done, and M3 (deploy and daily refresh) is next. Nothing is
 long-running. Counts come from `data/processed/summary.json`, `data/sources/epoch.csv` and the build log.
@@ -56,7 +56,9 @@ long-running. Counts come from `data/processed/summary.json`, `data/sources/epoc
 
 All three were caught before commit; `reports/experiments/learnings.md` has the details.
 
-**Next:** merge `fix/m1-review`, then M3.
+**Plan audit (after merging PR #3):** every M0–M2 deliverable and verification row in `reports/plan.md` was checked against the repository, not against earlier summaries. Gaps fixed: the About page now lists the new gates, and the README shows `fetch --offline` and `--force`. Deviations and items that wait for later milestones are now listed under Status in `reports/plan.md`.
+
+**Next:** M3 (`deploy.yml`, `refresh.yml`, GitHub Pages).
 
 ## 2026-12-09: M2, entity resolution, headline cells, site
 

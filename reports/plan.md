@@ -1,7 +1,7 @@
 # Plan (approved 2026-12-08): "Countless LLM Benchmarks on One Place": an auto-refreshed LLM benchmark aggregator
 
 ## Status (updated 2026-12-09)
-- M0–M2 are merged. The fixes from the independent M1 review are on `fix/m1-review` (details and verification in `reports/progress.md`).
+- M0–M2 and the fixes from the independent M1 review are merged (PRs #1–#3; details and verification in `reports/progress.md`). M3–M9 are not started.
 - Deviations from the plan, so far:
   - Missing matrix cells are blank, not hatched (texture is reserved for accessibility).
   - Merges keep their commits (merge commits, not squash), so stacked branches stay consistent.
@@ -9,6 +9,12 @@
   - No source filter yet: only one source is ingested (added with M4).
   - Headline rule: thinking budget, plain model, the benchmark's usual shot setting and the source snapshot break ties between effort and date (preregistration Amendment 2).
   - Stricter per-source gates than planned (see Gates), a format break fails the whole source, and `llmbench fetch --force` accepts a reviewed change.
+  - The matrix opens on every model with at least 5 headline scores (303 of 541) × the 40 benchmarks with the most models, not about 60 × 40: virtual rendering keeps it fast, and the threshold is a filter the reader can change.
+  - Matrix filters differ from the plan's list: a category filter instead of a per-benchmark picker; a release-date lower bound instead of a range; per-score configurations in the click-through provenance dialog instead of a "show configurations" toggle.
+- Plan items that wait for later milestones (found by the plan audit of 2026-12-09):
+  - Model fields `family`, `params`, OpenRouter slug and the source of `release_date`: Epoch publishes none of them beyond its model group; they come with OpenRouter in M4.
+  - `llmbench aliases-suggest` (fuzzy alias suggestions with hard guards) is not built; `rapidfuzz` is installed for it. It is needed once a second source arrives (M4).
+  - Benchmark quality flags, saturation and Epoch's `hidden` flag: M6. `docs/` and the generated `licensing.md`: M9.
 
 ## Context
 The user wants the most used, most popular and most useful LLM benchmarks collected on one site. The project folder is empty; this is a new repo.

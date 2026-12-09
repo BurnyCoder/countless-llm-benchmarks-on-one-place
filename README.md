@@ -27,6 +27,8 @@ uv sync                              # create .venv and install dependencies
 uv run llmbench info                 # check settings and which API keys are present (values are never printed)
 uv run pytest -m "not live"          # run the offline test suite
 uv run llmbench fetch --only epoch   # download Epoch AI's benchmark data (no key needed) into data/sources/
+uv run llmbench fetch --only epoch --offline          # re-parse the last download in data/raw/ (no network)
+uv run llmbench fetch --only epoch --offline --force  # accept a reviewed change that the comparison gates reject
 uv run llmbench build                # resolve names, pick headline scores, write data/processed/ and the site JSON
 cd site && npm ci && npm run dev     # site at http://localhost:4321/countless-llm-benchmarks-on-one-place/
 ```
