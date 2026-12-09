@@ -25,6 +25,7 @@ import pandas as pd
 from llmbench.catalog import CATEGORIES
 from llmbench.fileio import write_json
 from llmbench.merge import Tables
+from llmbench.sources.openrouter import USAGE_CITATION
 
 log = logging.getLogger(__name__)
 
@@ -94,6 +95,31 @@ def _source_meta(status: dict[str, dict]) -> list[dict]:
         rec["attribution"] = (st.get("attribution") or "").replace("{as_of}", st.get("as_of") or "unknown date")
         out.append(rec)
     return out
+
+
+def _attributions(rows: pd.DataFrame) -> list[dict]:
+    """Distinct citation lines of the score rows a page shows (CC BY 4.0 s.3(a): credit as the source asks).
+
+    Row-level, not source-level: an OpenRouter page showing Artificial Analysis indices must credit Artificial
+    Analysis, and an Epoch row copied from a paper names that paper's origin and licence."""
+    cols = ["source_id", "attribution", "license"]
+    d = rows[cols].dropna(subset=["attribution"]).drop_duplicates().sort_values(cols, kind="mergesort")
+    return _records(d, cols)
+
+
+def _usage(u: pd.DataFrame) -> dict | None:
+    """A model's OpenRouter token series over the whole published window; absent days are null, never 0."""
+    if u.empty:
+        return None
+    as_of = str(u["as_of"].iloc[0])
+    by_day = dict(zip(u["date"], u["total_tokens"], strict=True))
+    days = pd.date_range(u.attrs["start"], u.attrs["end"], freq="D").strftime("%Y-%m-%d")
+    return {
+        "as_of": as_of,
+        "citation": USAGE_CITATION.replace("{as_of}", as_of),
+        "total_tokens": int(u["total_tokens"].sum()),
+        "days": [[d, clean(by_day.get(d))] for d in days],
+    }
 
 
 def matrix_payload(t: Tables) -> dict:
@@ -190,7 +216,8 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
     for b in _records(t.benchmarks, list(t.benchmarks.columns)):
         sub = cells[cells["benchmark_id"] == b["id"]]
         sub = sub.sort_values(["pct_within", "model_id"], ascending=[False, True], kind="mergesort")
-        benchmarks.append(b | {"leaderboard": _records(sub, cell_cols)})
+        shown = t.scores[t.scores["score_id"].isin(sub["score_id"])]
+        benchmarks.append(b | {"leaderboard": _records(sub, cell_cols), "attributions": _attributions(shown)})
 
     models = []
     model_cols = [
@@ -211,14 +238,22 @@ def export(t: Tables, status: dict[str, dict], method: dict, gen_dir: Path, publ
         "tie_broken",
         "pct_within",
     ]
+    usage = t.usage.groupby("model_id", sort=False) if not t.usage.empty else None
+    window = (t.usage["date"].min(), t.usage["date"].max()) if usage is not None else None
     for m in _records(t.models, list(t.models.columns)):
         sub = t.cells[t.cells["model_id"] == m["model_id"]].sort_values("benchmark_id", kind="mergesort")
+        u = usage.get_group(m["model_id"]) if usage is not None and m["model_id"] in usage.groups else None
+        if u is not None:
+            u = u.copy()
+            u.attrs = {"start": window[0], "end": window[1]}
         rows = _records(sub, model_cols)
         for r in rows:
             r["benchmark_name"] = clean(bench_meta["name"].get(r["benchmark_id"]))
             r["category"] = clean(bench_meta["category"].get(r["benchmark_id"]))
         org, _, slug = m["model_id"].partition("/")
-        models.append(m | {"org_slug": org, "slug": slug, "cells": rows})
+        shown = t.scores[t.scores["score_id"].isin(sub["score_id"])]
+        extra = {"attributions": _attributions(shown), "usage": _usage(u) if u is not None else None}
+        models.append(m | {"org_slug": org, "slug": slug, "cells": rows} | extra)
 
     write_json(benchmarks, gen_dir / "benchmarks.json", compact=True)
     write_json(models, gen_dir / "models.json", compact=True)

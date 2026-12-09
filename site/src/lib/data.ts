@@ -65,6 +65,22 @@ export interface Benchmark {
   frontier_model: string | null;
   last_eval_date: string | null;
   leaderboard: LeaderRow[];
+  attributions: AttributionLine[];
+}
+
+/** One distinct citation line among the score rows a page shows (export_site._attributions). */
+export interface AttributionLine {
+  source_id: string;
+  attribution: string;
+  license: string | null;
+}
+
+/** OpenRouter token usage of one model over the published window: popularity on one router, not quality. */
+export interface Usage {
+  as_of: string;
+  citation: string;
+  total_tokens: number;
+  days: [string, number | null][]; // null = outside OpenRouter's published top list that day (unknown, not 0).
 }
 
 /** One headline cell on a model page (one row per benchmark). */
@@ -103,6 +119,8 @@ export interface Model {
   n_independent: number;
   sources: string | null;
   cells: ModelCell[];
+  attributions: AttributionLine[];
+  usage: Usage | null;
 }
 
 export interface Source {

@@ -164,7 +164,7 @@ const notIndep = b.leaderboard.filter((r) => r.not_independent).length;
   </div>
 
   <h2>Data sources</h2>
-  <Attribution sources={sourcesFor((b.sources ?? '').split('|'))} />
+  <Attribution sources={sourcesFor((b.sources ?? '').split('|'))} lines={b.attributions} />
 </Base>
 
 <script>

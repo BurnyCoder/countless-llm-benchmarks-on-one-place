@@ -69,6 +69,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     """Phases 2-4 + export: resolve models, merge headline cells, global gate, write data/processed + site JSON."""
     from datetime import UTC, datetime
 
+    import pandas as pd
+
     from llmbench import export_site, merge, resolve
     from llmbench.catalog import build_catalog, load_curated, load_registries
     from llmbench.fileio import read_json
@@ -87,6 +89,8 @@ def cmd_build(args: argparse.Namespace) -> int:
         resolve.Aliases.load(p["config"] / "model_aliases.yaml"),
     )
     tables = merge.build_tables(scores, bench_reg, catalog, res, s.conflict_pp)
+    if (usage_csv := p["registry"] / "openrouter_usage.csv").is_file():
+        tables.usage = merge.model_usage(pd.read_csv(usage_csv), res.registry_ids, set(tables.models.model_id))
     status_path, summary_path = p["status"] / "sources.json", p["processed"] / "summary.json"
     status = read_json(status_path) if status_path.is_file() else {}
     previous = read_json(summary_path) if summary_path.is_file() else None

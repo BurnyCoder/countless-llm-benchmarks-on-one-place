@@ -1,20 +1,30 @@
 ---
-// Attribution lines for the sources whose data a page shows (licence terms require them, e.g. CC BY 4.0).
-// The text comes from each adapter's attribution template (src/llmbench/sources/*.py), filled with its as-of date.
-import type { Source } from '../lib/data';
+// Attribution lines for the data a page shows (licence terms require them, e.g. CC BY 4.0 section 3(a)).
+//
+// Global context: `lines` are the distinct citation lines of the score rows on the page (export_site._attributions),
+// so a page with Artificial Analysis indices relayed by OpenRouter credits Artificial Analysis and states OpenRouter's
+// as-of date, and an Epoch row copied from a paper names that origin. Without `lines` (site footer) each source's own
+// line is shown, filled from its adapter's template (src/llmbench/sources/*.py) with the source's as-of date.
+import type { AttributionLine, Source } from '../lib/data';
 
 interface Props {
   sources: Source[];
+  lines?: AttributionLine[];
 }
-const { sources } = Astro.props;
+const { sources, lines } = Astro.props;
+const items = sources.flatMap((s) => {
+  const own = (lines ?? []).filter((l) => l.source_id === s.id);
+  const shown = own.length > 0 ? own : [{ source_id: s.id, attribution: s.attribution, license: s.license }];
+  return shown.map((l) => ({ text: l.attribution, license: l.license ?? s.license, terms: s.terms_url }));
+});
 ---
 
 {
-  sources.length > 0 && (
-    <ul class="small muted">
-      {sources.map((s) => (
+  items.length > 0 && (
+    <ul class="small muted attribution">
+      {items.map((i) => (
         <li>
-          {s.attribution} · licence <a href={s.terms_url}>{s.license}</a>
+          {i.text} · licence <a href={i.terms}>{i.license}</a>
         </li>
       ))}
     </ul>

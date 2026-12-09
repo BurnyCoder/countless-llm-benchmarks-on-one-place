@@ -23,6 +23,9 @@ const pctJson = JSON.stringify(
   })),
 ).replace(/</g, '\\u003c');
 const names = (m.known_names ?? '').split('|').filter(Boolean);
+const usageJson = JSON.stringify(m.usage?.days ?? []).replace(/</g, '\\u003c');
+const usageDays = m.usage ? m.usage.days.filter(([, t]) => t !== null).length : 0;
+const tokens = (t: number): string => `${(t / 1e9).toLocaleString('en-US', { maximumFractionDigits: 1 })} billion`;
 ---
 
 <Base title={m.name} description={`${m.name} (${m.org_name ?? m.org}): scores on ${m.n_benchmarks} benchmarks.`}>
@@ -92,11 +95,31 @@ const names = (m.known_names ?? '').split('|').filter(Boolean);
     </table>
   </div>
 
+  {
+    m.usage && (
+      <>
+        <h2>Usage on OpenRouter</h2>
+        <p class="small">
+          {`Tokens processed for this model through the OpenRouter API, ${m.usage.days[0][0]} to ${m.usage.days.at(-1)![0]}: `}
+          {tokens(m.usage.total_tokens)} on the {usageDays} of {m.usage.days.length} days it was in OpenRouter's
+          published daily top list. This measures popularity on one API router, not quality. Gaps are days outside
+          the top list, where the amount is unknown.
+        </p>
+        <figure class="chart">
+          <div id="usage" />
+          <figcaption class="small muted">{m.usage.citation}</figcaption>
+        </figure>
+        <script type="application/json" id="usage-data" set:html={usageJson} />
+      </>
+    )
+  }
+
   <h2>Data sources</h2>
-  <Attribution sources={sourcesFor(cells.map((c) => c.source_id))} />
+  <Attribution sources={sourcesFor(cells.map((c) => c.source_id))} lines={m.attributions} />
 </Base>
 
 <script>
-  import { drawPercentiles } from '../../../scripts/charts';
+  import { drawPercentiles, drawUsage } from '../../../scripts/charts';
   drawPercentiles();
+  drawUsage();
 </script>

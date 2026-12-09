@@ -113,3 +113,28 @@ export function drawPercentiles(): void {
   });
   host.replaceChildren(chart);
 }
+
+/** A model's daily OpenRouter tokens; null days (outside the published top list) break the line, never drop to 0. */
+export function drawUsage(): void {
+  const host = document.getElementById('usage');
+  const days = readJson<[string, number | null][]>('usage-data');
+  if (!host || !days || days.length === 0) return;
+  const rows = days.map(([d, t]) => ({ date: new Date(d), d, b: t === null ? null : t / 1e9 }));
+  const known = rows.filter((r) => r.b !== null);
+  const chart = Plot.plot({
+    width: Math.max(320, host.clientWidth),
+    height: 220,
+    marginLeft: 52,
+    style: { background: 'transparent', color: css('--text-secondary'), fontSize: '12px' },
+    x: { type: 'utc', label: 'Day (UTC)' },
+    y: { label: 'Tokens per day (billions)', grid: true, zero: true },
+    marks: [
+      Plot.lineY(rows, { x: 'date', y: 'b', stroke: css('--series-1'), strokeWidth: 2 }), // null y = gap (Plot docs).
+      Plot.dot(known, { x: 'date', y: 'b', r: 3, fill: css('--series-1') }), // Isolated days stay visible.
+      Plot.tip(known, Plot.pointerX({ x: 'date', y: 'b', title: (r: { d: string; b: number }) => `${r.d}
+${r.b.toFixed(2)} billion tokens` })),
+    ],
+  });
+  host.replaceChildren(chart);
+}
+
