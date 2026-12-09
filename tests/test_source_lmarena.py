@@ -108,3 +108,25 @@ def test_harness_and_search_tool_become_settings():
 def test_every_row_cites_the_dataset_with_its_publish_date(adapter):
     assert not adapter.frame.attribution.str.contains("{as_of}", regex=False).any()  # Subsets differ in date.
     assert all(a.endswith(d) for a, d in zip(adapter.frame.attribution, adapter.frame.source_as_of, strict=True))
+
+
+def test_fetch_downloads_the_files_of_the_recorded_commit(tmp_path):
+    # Review M4 #10: files come from the sha saved in dataset_info.json, never a later push to main.
+    import json
+
+    from llmbench.sources.lmarena import SUBSETS, LMArenaAdapter
+
+    class Recorder:
+        def __init__(self):
+            self.urls: list[str] = []
+
+        def download(self, url, dest, headers=None):
+            self.urls.append(url)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(json.dumps({"sha": "abc123"}), encoding="utf-8")
+            return dest
+
+    http = Recorder()
+    LMArenaAdapter().fetch(tmp_path, http)
+    files = http.urls[1:]
+    assert len(files) == len(SUBSETS) and all("/resolve/abc123/" in u for u in files)

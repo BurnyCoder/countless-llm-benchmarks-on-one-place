@@ -13,12 +13,15 @@ Local explanation:
     * Artificial Analysis (`source == "artificial-analysis"`): 0-100 indices, each "the model's best across the
       configurations Artificial Analysis evaluated". Category composite-index on the site (excluded from analyses).
       `coding_index`/`agentic_index` are documented as retired (always null) and are not read.
+      A best-of-configurations index states no single effort, so effort is "unknown" (AA's label kept in `extra`).
     * Design Arena: an Elo rating per (arena, category) from crowd-voted tournaments. Several upstream configurations
       can map to one OpenRouter slug ("Muse Spark 1.3 (xhigh)", "Muse Spark 1.3 Max"), so the display name is part
-      of the row key and the effort is read from it where stated.
-    * OpenRouter evals: `accuracy` (0-1, aggregated over runs) for GPQA Diamond and tau-bench; search evals report a
-      `primary_score` (0-1) with the search engine and surface used. OpenRouter publishes no reasoning-effort
-      setting for these runs, so effort is "unknown".
+      of the row key and the effort is read from it where stated. The key never includes the tournament count,
+      which grows daily; entries that share slug, name, arena and category (two "GLM 5.1") get a rank suffix.
+    * OpenRouter evals: `accuracy` (0-1, aggregated over runs) for GPQA Diamond and tau-bench, with no run settings
+      published (effort "unknown"); search evals report a `primary_score` (0-1), the search engine and surface,
+      and, with `include_run_config=true`, the reasoning effort, agent-turn limit and temperature of the published
+      configuration. `total_tasks` counts tasks across runs, not distinct items, so it goes to `extra`.
     * rankings-daily: the top 50 models by tokens (prompt + completion) per UTC day over the last 30 days; usage,
       never quality. Written to data/registry/openrouter_usage.csv by fetch.py.
 """
@@ -33,7 +36,7 @@ from pathlib import Path
 import pandas as pd
 
 from llmbench.http import Http
-from llmbench.naming import label_effort, strip_config_label
+from llmbench.naming import EFFORTS, label_effort, strip_config_label
 from llmbench.schema import MODEL_COLUMNS
 from llmbench.sources.base import SourceAdapter, finalize_rows, now_iso, register
 
@@ -41,7 +44,7 @@ log = logging.getLogger(__name__)
 
 API = "https://openrouter.ai/api/v1"
 FILES = {  # raw file -> (url, needs the API key)
-    "benchmarks.json": (f"{API}/benchmarks", True),
+    "benchmarks.json": (f"{API}/benchmarks?include_run_config=true", True),  # run_config: search evals only.
     "rankings_daily.json": (f"{API}/datasets/rankings-daily", True),
     "models.json": (f"{API}/models", False),
 }
@@ -94,6 +97,22 @@ def _as_of(meta: dict) -> str:
     return stamp[:10]
 
 
+def _rank_duplicates(items: list[dict]) -> list[dict]:
+    """Copy items, adding `_dup_rank` (1, 2, ...) to Design Arena entries that share slug, name, arena and category,
+    ordered by tournament count then Elo (descending). Unique entries get no rank, so their ids never change."""
+    groups: dict[tuple, list[dict]] = {}
+    out = [dict(it) for it in items]
+    for it in out:
+        if it.get("source") == "design-arena":
+            k = (it["model_permaslug"], it.get("display_name"), it["arena"], it["category"])
+            groups.setdefault(k, []).append(it)
+    for same in (g for g in groups.values() if len(g) > 1):
+        ordered = sorted(same, key=lambda x: (-((x.get("tournament_stats") or {}).get("total") or 0), -x["elo"]))
+        for rank, it in enumerate(ordered, 1):
+            it["_dup_rank"] = rank
+    return out
+
+
 def _plain_name(display: str) -> str:
     return strip_config_label(_ORG_PREFIX.sub("", display.strip()))
 
@@ -142,7 +161,7 @@ class OpenRouterAdapter(SourceAdapter):
         _check_scales([it for it in items if it.get("source") == "artificial-analysis"])
         names = self._clean_names(items)
         rows, unmapped = [], {}
-        for it in items:
+        for it in _rank_duplicates(items):
             source = it.get("source")
             if source not in CITATIONS:
                 unmapped[str(source)] = "unknown upstream source; not shown until reviewed"
@@ -182,7 +201,7 @@ class OpenRouterAdapter(SourceAdapter):
                 "value": float(it[field]),
                 "unit": "score",
                 "evaluator": "Artificial Analysis",
-                "reasoning_effort": label_effort(display),
+                "reasoning_effort": "unknown",  # Best across configurations: no single effort (docstring).
                 "_row_key": f"aa|{base['raw_model']}|{field}",
                 "extra": {"display_name": display, "note": "best across AA-evaluated configurations"},
             }
@@ -194,7 +213,7 @@ class OpenRouterAdapter(SourceAdapter):
     def _design_arena(it: dict, base: dict, display: str) -> list[dict]:
         stats = it.get("tournament_stats") or {}
         key = f"da|{base['raw_model']}|{display}|{it['arena']}|{it['category']}"
-        dup_safe = f"{key}|{stats.get('total')}"  # Two upstream entries can share slug and name (e.g. two "GLM 5.1").
+        dup_safe = key + (f"#{it['_dup_rank']}" if it.get("_dup_rank") else "")  # Stable across days (docstring).
         return [
             base
             | {
@@ -215,6 +234,8 @@ class OpenRouterAdapter(SourceAdapter):
         if score is None:
             return []
         engine, surface = it.get("search_engine"), it.get("search_surface")
+        run = it.get("run_config") or {}
+        effort = str(run.get("reasoning_effort") or "").lower()
         return [
             base
             | {
@@ -222,8 +243,7 @@ class OpenRouterAdapter(SourceAdapter):
                 "value": float(score) * 100,  # Docs: 0-1, higher is better.
                 "unit": "percent",
                 "evaluator": "OpenRouter",
-                "n_samples": it.get("total_tasks"),
-                "reasoning_effort": "unknown",  # Run settings are not published for these evals.
+                "reasoning_effort": effort if effort in EFFORTS else "unknown",
                 "tools": f"web search: {engine} ({surface})" if engine else None,
                 "eval_date": str(it.get("last_run_timestamp") or "")[:10] or None,
                 "_row_key": f"or|{base['raw_model']}|{it['benchmark_type']}|{engine}|{surface}",
@@ -232,6 +252,9 @@ class OpenRouterAdapter(SourceAdapter):
                     "metric": it.get("primary_metric") or "accuracy",
                     "accuracy_stddev_across_runs": it.get("accuracy_stddev"),
                     "avg_cost_per_task_usd": it.get("avg_cost_per_task"),
+                    "tasks_across_runs": it.get("total_tasks"),
+                    "max_agent_turns": run.get("max_agent_turns"),
+                    "temperature": run.get("temperature"),
                 },
             }
         ]

@@ -103,3 +103,32 @@ def test_usage_is_daily_tokens_without_the_other_bucket():
     use = OpenRouterAdapter().usage(FIX)
     assert "other" not in set(use.model_permaslug) and len(use) > 0
     assert use.total_tokens.dtype == "int64" and set(use.as_of) == {AS_OF}
+
+
+def test_ids_do_not_change_when_tournament_counts_grow(tmp_path):
+    # Review M4 #3: a daily-growing counter in the row key re-keyed every Design Arena row each day.
+    raw = tmp_path / "raw"
+    shutil.copytree(FIX, raw)
+    before = OpenRouterAdapter().parse(raw)
+    payload = json.loads((raw / "benchmarks.json").read_text(encoding="utf-8"))
+    for it in payload["data"]:
+        if it.get("source") == "design-arena":
+            it["tournament_stats"]["total"] = (it["tournament_stats"].get("total") or 0) + 100
+    (raw / "benchmarks.json").write_text(json.dumps(payload), encoding="utf-8")
+    assert set(OpenRouterAdapter().parse(raw).score_id) == set(before.score_id)
+
+
+def test_aa_states_no_effort_and_search_evals_read_run_config(tmp_path):
+    raw = tmp_path / "raw"
+    shutil.copytree(FIX, raw)
+    payload = json.loads((raw / "benchmarks.json").read_text(encoding="utf-8"))
+    search = next(it for it in payload["data"] if it.get("search_engine"))
+    search["run_config"] = {"reasoning_effort": "High", "max_agent_turns": 30, "temperature": 1}
+    (raw / "benchmarks.json").write_text(json.dumps(payload), encoding="utf-8")
+    out = OpenRouterAdapter().parse(raw)
+    assert set(out[out.raw_benchmark.str.startswith("artificial-analysis/")].reasoning_effort) == {"unknown"}
+    row = out[
+        (out.raw_model == search["model_permaslug"]) & (out.raw_benchmark == f"openrouter/{search['benchmark_type']}")
+    ]
+    assert list(row.reasoning_effort) == ["high"] and json.loads(row.extra.iloc[0])["max_agent_turns"] == 30
+    assert out.n_samples.isna().all()  # total_tasks counts tasks across runs, not items.

@@ -50,9 +50,10 @@ IPS_SUBSETS = {"agent"}  # Inverse-propensity-scored arenas: `score` columns ins
 OVERALL = "overall"
 
 
-def subset_url(subset: str) -> str:
-    """Direct download URL of a subset's `latest` split (the Hub's resolve endpoint on the main branch)."""
-    return f"{HUB}/datasets/{REPO}/resolve/main/{subset}/{SPLIT_FILE}"
+def subset_url(subset: str, revision: str = "main") -> str:
+    """Direct download URL of a subset's `latest` split at a revision (branch or commit sha), as built by
+    huggingface_hub.hf_hub_url: {endpoint}/datasets/{repo}/resolve/{revision}/{filename}."""
+    return f"{HUB}/datasets/{REPO}/resolve/{revision}/{subset}/{SPLIT_FILE}"
 
 
 def _num(v: object) -> float | None:
@@ -78,8 +79,10 @@ class LMArenaAdapter(SourceAdapter):
 
     def fetch(self, raw_dir: Path, http: Http) -> None:
         http.download(INFO_URL, raw_dir / "dataset_info.json")
+        # Download the files of the commit just recorded, so a push between the two requests cannot mix revisions.
+        sha = json.loads((raw_dir / "dataset_info.json").read_text(encoding="utf-8")).get("sha") or "main"
         for subset in SUBSETS:
-            http.download(subset_url(subset), raw_dir / subset / SPLIT_FILE)
+            http.download(subset_url(subset, sha), raw_dir / subset / SPLIT_FILE)
 
     def parse(self, raw_dir: Path) -> pd.DataFrame:
         fetched_at = now_iso()
