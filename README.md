@@ -4,6 +4,28 @@
 
 > Status: under construction. Milestones M0–M4 are built: three sources (Epoch AI, LMArena, OpenRouter), model-name resolution, one headline score per model and benchmark, the static site, and its daily refresh and deployment. More sources come next (M5). See [reports/plan.md](reports/plan.md) and [reports/progress.md](reports/progress.md); current counts are in [data/processed/summary.json](data/processed/summary.json).
 
+**Live site: [burnycoder.github.io/countless-llm-benchmarks-on-one-place](https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/)**
+
+<a href="https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/matrix/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/matrix-dark.png"><img src="docs/images/matrix-light.png" alt="Score matrix: rows are models, columns are benchmarks, and each cell's colour is the score's percentile within its benchmark; filters for category, headline source, minimum coverage, weights and release date sit above the grid."></picture></a>
+
+| [A benchmark page](https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/benchmarks/gpqa-diamond/) (GPQA Diamond) | [A model page](https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/models/anthropic/claude-opus-5-5/) (Claude Opus 5.5) |
+|---|---|
+| <a href="https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/benchmarks/gpqa-diamond/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/benchmark-dark.png"><img src="docs/images/benchmark-light.png" alt="GPQA Diamond page: metadata (category, metric, chance level, ceiling, best score) and the frontier over time, a step line of the best score so far over every model's score by release date, with chance and ceiling lines."></picture></a> | <a href="https://burnycoder.github.io/countless-llm-benchmarks-on-one-place/models/anthropic/claude-opus-5-5/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/model-dark.png"><img src="docs/images/model-light.png" alt="Claude Opus 5.5 page: metadata, the names the model has in each source, and one dot per benchmark showing its percentile, grouped by category."></picture></a> |
+
+Screenshots of the site built from the data of 2026-12-09, in light and dark mode (GitHub shows the one matching your theme). Every number in them comes from `data/processed/`.
+
+<details><summary>Regenerate the screenshots</summary>
+
+Build the site and start the preview (`npm --prefix site run build`, then `npm --prefix site run preview -- --port 4321`), then capture each page with headless Edge or Chrome. Use `preferredColorScheme=1` for light and `0` for dark:
+
+```bash
+msedge --headless=new --hide-scrollbars --blink-settings=preferredColorScheme=1 --window-size=1440,1250 --virtual-time-budget=15000 --screenshot=docs/images/matrix-light.png http://localhost:4321/countless-llm-benchmarks-on-one-place/matrix/
+```
+
+Window sizes used: matrix 1440×1250, benchmark page 1440×960, model page 1440×900.
+
+</details>
+
 ## Why
 
 Scores for frontier models are scattered over dozens of leaderboards. Existing aggregators each
