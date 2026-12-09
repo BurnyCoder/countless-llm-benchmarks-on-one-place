@@ -4,14 +4,20 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 
 ## 2026-12-09: M2, entity resolution, headline cells, site
 
-**Overall status:** M0 and M1 are merged (PR #1). M2 is implemented on `feat/m2-resolve-merge-site` and under review; once merged, 3 of 10 milestones are done. Nothing is long-running. All counts below come from `data/processed/summary.json`, `data/processed/*.csv` and the build log of `uv run llmbench build`.
+**Overall status:** M0 and M1 are merged (PR #1). M2 is implemented on `feat/m2-resolve-merge-site`; an independent review found 15 issues, which are addressed below. Once merged, 3 of 10 milestones are done. Nothing is long-running. All counts below come from `data/processed/summary.json`, `data/processed/*.csv` and the build log of `uv run llmbench build`.
 
 **Done:**
 - **Entity resolution** (`resolve.py`): 1,311 distinct (source, model name) pairs map to 541 canonical `org/model` ids. By method: source registry 1,083, row group name 226, normalized key 2. Unresolved: 0. There is no fuzzy matching; a key that matches two models is reported, not merged.
-- **Headline cells** (`merge.py`): 7,447 reports become 5,022 cells (541 models × 84 benchmarks). Of these, 641 are not independently run (developer-reported, or evaluator unknown) and 24 carry a conflict flag. The headline rule never looks at the value (rule on the site's About page).
+- **Headline cells** (`merge.py`): 7,447 reports become 5,022 cells (541 models × 84 benchmarks).
+  - 680 are not independently run (developer-reported, or evaluator unknown).
+  - 23 carry a conflict flag.
+  - 233 are tie-broken: another report ties on every rule key with a different value.
+
+  The headline rule never looks at the value (rule on the site's About page).
 - **Build** (`llmbench build`): resolve → merge → global gate → `data/processed/` (committed) → site JSON. The global gate blocks publishing on a >30% cell drop or when no tier-A source succeeded within 7 days.
 - **Site** (Astro 7.4.14, Tabulator 6.7.1, Observable Plot 0.6.19): 631 static pages, i.e. home, matrix, catalog, 84 benchmark pages, 541 model pages, sources, about. `astro check` reports 0 errors.
-- **Tests:** 124 offline tests pass (43 for naming and resolution).
+- **Tests:** 154 offline tests pass.
+- **Offline re-parse:** `llmbench fetch --offline` re-parses the newest local raw payload. A parser change can then be checked against the same data, and the re-parse never updates `last_success`.
 
 **M2 verification (plan table row M2):**
 
@@ -21,7 +27,7 @@ The newest entry is at the top. Each entry answers four questions: what is done,
 | Size budget | `matrix.json` is 0.18 MB, under the 1.5 MB budget. The page JSON (`benchmarks.json` 1.95 MB, `models.json` 1.76 MB) is used only at build time |
 | `npm run build` | 631 pages; no page contains a visible `undefined`, `NaN` or `null` (grep over `site/dist`) |
 | Tooltip 1 vs `cells.csv` | GPT-6.2 Sol × ARC-AGI-1: site shows 97.5%, percentile 91, independent, effort max, "several reports"; CSV: 97.5, 91.3, maintainer, max, 5 reports. The provenance dialog lists the 5 reports and marks the max-effort one as headline |
-| Tooltip 2 vs `cells.csv` | Llama 2-70B × WinoGrande: site shows 80.2 in italics, percentile 79, not independent, effort not stated; CSV: 80.2, 79.2, run_by unknown, 1 report |
+| Tooltip 2 vs `cells.csv` | Llama 2-70B × WinoGrande: site shows 80.2 in italics, percentile 79, not independent, effort not stated; CSV: 80.2, 79.2, run_by unknown, 1 report. All three cells are unchanged after the review fixes |
 | Flags vs `cells.csv` | GSM8K page: the 4 rows with a conflict badge (davinci-002, MPT-30B, Falcon-40B, Llama 2-70B) are exactly the 4 GSM8K conflict cells in the CSV |
 | Golden alias tests | Partial: 43 naming/resolution tests, against about 60 golden cases planned. Carried forward to M4, when LMArena and OpenRouter names arrive |
 
@@ -33,14 +39,22 @@ The newest entry is at the top. Each entry answers four questions: what is done,
   - Reasoning effort is read from labels such as "Claude Opus 4.6 (120K, Max)" when the model version only states a budget.
 - **Wrong homepage links.** For 19 Epoch registry entries marked "model-developer", `homepage_link` points at the report the scores came from. For example, ANLI linked to the Phi-3 report. These links are dropped; the original papers of 17 classic benchmarks were added after checking each title with the arXiv API.
 
+**Independent review** (`reports/reviews/2026-12-09-m2-review.md`, response table at its end). The review re-implemented the headline rule and matched all 5,022 cells. It also found problems in the inputs and the labels. All fixes were checked by an offline re-parse of the same raw download:
+- **Run-by defaults:** rows without a usable link no longer default to "maintainer". 375 rows changed and 39 more headline cells are marked not independent.
+- **Reasoning effort:** explicit "reasoning off" no longer beats an unstated (default) configuration. 51 headline values changed, e.g. MiniMax-M3 GPQA Diamond 81.3 → 90.9.
+- **Flags:** tie-broken cells are flagged instead of hidden.
+- **Security:** a latent HTML injection through Tabulator headers is fixed.
+- **Open weights:** 116 models without access information now show "not stated" instead of "closed".
+
 **Known issues, carried forward:**
 - **Canonical groups are inherited from Epoch.**
   - `gemini-exp-1206` is grouped with Gemini 2.0 Flash (Dec 2024).
   - `Llama-2-70b-chat` and the base `Llama-2-70b-hf` share "Llama 2-70B".
   - The conflict flag surfaces some of these merges (SimpleBench, GSM8K); a reviewed alias override is the planned fix.
-- **Ties between identical independent reports.**
-  - These are broken by `score_id`: deterministic, but arbitrary.
-  - Example: Llama 2-70B on GSM8K has two HELM-classic rows with the same URL and no distinguishing metadata (13.3 and 48.4). The headline is 13.3 and the cell is flagged as a conflict.
+- **Ties between reports with equal metadata.**
+  - 233 cells are decided by `score_id`: deterministic, but arbitrary. They are flagged `tie_broken`.
+  - Example: Llama 2-70B on GSM8K has two HELM-classic rows with the same URL and no distinguishing metadata (13.3 and 48.4). The headline is 13.3; the cell is flagged both as a conflict and as tie-broken.
+  - Ties are most common on classic benchmarks compiled from papers (MMLU 21, TriviaQA 20, BBH 19).
 - **Unknown organization:** 103 of 541 models have org `unknown`, because Epoch has no organization for them.
 - **Effort not stated:** 2,965 of 5,022 cells have no stated reasoning effort.
 - **Missing cells are blank, not hatched.** The dataviz guidance treats texture as an opt-in accessibility channel, not decoration.

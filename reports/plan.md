@@ -113,7 +113,7 @@ Housekeeping files:
   - Dates and provenance: `eval_date`, `source_as_of`, `fetched_at`, `source_url`, `license`, `attribution`, plus `extra` (JSON).
 - **cells**: one headline score per (model, benchmark).
   - Headline rule: independent beats self-reported, then the highest effort, then the latest date.
-  - Also stores `pct_within` (percentile within the benchmark), `headroom_frac`, `n_reports`, `conflict` and `self_report_only`.
+  - Also stores `pct_within` (percentile within the benchmark), `headroom_frac`, `n_reports`, `conflict`, `not_independent` and `tie_broken` (M2 review: a hash-decided headline between different values is flagged).
 - **models**: id, display name, org, family, `release_date` (+ which source supplied it), open_weights, params, OpenRouter slug, known names.
 - **benchmarks**: id (each version gets its own ID), name, family, category, description, metric, unit, `higher_is_better`, `chance`, `ceiling`, the links, `superseded_by`, quality flag (from Epoch Benchmark Reviews), aliases, and generated fields (saturated, frontier, n_models).
   - Categories: Epoch AI's 13 benchmark domains (primary = first listed), plus `human-preference`, `factuality` and `composite-index` (AA indices, ECI). Composite indices are kept out of all analyses. See preregistration Amendment 1.
