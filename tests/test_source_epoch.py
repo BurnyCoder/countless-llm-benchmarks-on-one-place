@@ -372,6 +372,20 @@ def test_identical_keys_without_id_get_distinct_ids(tmp_path):
     assert out[out.raw_benchmark == "HLE"].score_id.nunique() == 2
 
 
+def test_colliding_keys_keep_their_ids_when_upstream_reorders_rows(tmp_path):
+    # PR #3 review: a #n suffix in file order would swap which value each score_id names when rows are reordered.
+    def twice(d, values):
+        return pd.concat([d.drop(columns=["id"]).head(1)] * 2, ignore_index=True).assign(Accuracy=values)
+
+    ids = {}
+    for name, values in (("fwd", ["0.5", "0.6"]), ("rev", ["0.6", "0.5"])):
+        edit = {"hle_external.csv": lambda d, v=values: twice(d, v)}
+        out = EpochAdapter().parse(variant(tmp_path / name, edit=edit))
+        hle = out[out.raw_benchmark == "HLE"]
+        ids[name] = dict(zip(hle.value.round(6), hle.score_id, strict=True))
+    assert ids["fwd"] == ids["rev"] and len(ids["fwd"]) == 2
+
+
 def test_model_metadata_keys_are_stripped(tmp_path, caplog):
     def spaced(d):
         d.loc[d.model_version == "glm-5.4_max", "model_version"] = "glm-5.4_max "

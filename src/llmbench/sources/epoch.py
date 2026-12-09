@@ -213,6 +213,18 @@ def _content_key(rec: dict) -> str:
     return hashlib.sha1("\x1f".join(parts).encode("utf-8")).hexdigest()[:16]  # \x1f = unit separator.
 
 
+def _upstream_id(rec: dict) -> str | None:
+    """Epoch's Airtable record id; most files call the column `id`, some `ID`."""
+    return rec.get("id") or rec.get("ID") or None
+
+
+def _record_digest(rec: dict) -> str:
+    """SHA-1 of a record's non-empty fields: the same for the same measurement whatever its row position, and
+    unchanged when upstream adds an empty column. Disambiguates different records that share a content key."""
+    filled = {k: str(v).strip() for k, v in rec.items() if str(v or "").strip()}
+    return hashlib.sha1(json.dumps(filled, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:8]
+
+
 def _shots(v: str | None) -> str | None:
     """Normalise a shot setting: "0-shot", "0\\n", " 5 " -> "0", "5"; words such as "few" are kept."""
     return re.sub(r"\s*-?\s*shots?$", "", (v or "").strip().lower()) or None
@@ -346,7 +358,11 @@ class EpochAdapter(SourceAdapter):
         }.get(default_run_by, "not stated (via Epoch AI)")
         rows: list[dict] = []
         raw_values: list[float] = []
-        variants: dict[str, list[str]] = {}  # Content key -> distinct full records seen with it (file order).
+        # Content key -> digests of the distinct scored records without an upstream id that share it.
+        variants: dict[str, set[str]] = {}
+        for rec in records:
+            if _num(rec.get(spec.score_col)) is not None and rec.get("Model version") and not _upstream_id(rec):
+                variants.setdefault(_content_key(rec), set()).add(_record_digest(rec))
         no_model = disagree = implausible = 0
         for rec in records:
             raw_value = _num(rec.get(spec.score_col))
@@ -388,15 +404,13 @@ class EpochAdapter(SourceAdapter):
             flags = [name for col, name in FLAG_SCAFFOLDS.items() if str(rec.get(col) or "").strip().lower() == "true"]
             scaffold = " + ".join(filter(None, [_first(rec, SCAFFOLD_COLS), *flags])) or _variant(model_version)
             # Airtable id when present (an id seen twice stays one score_id, so a conflicting copy reaches the
-            # gate); otherwise a key from fixed columns, suffixed #n only when *different* records share it.
-            row_key = rec.get("id") or rec.get("ID")
+            # gate); otherwise a key from fixed columns. When *different* records share that key, each gets its
+            # own digest as a suffix, never a position, so reordered upstream rows keep their ids (PR #3 review).
+            row_key = _upstream_id(rec)
             if not row_key:
                 row_key = _content_key(rec)
-                seen = variants.setdefault(row_key, [])
-                full = json.dumps(rec, sort_keys=True, ensure_ascii=False)
-                if full not in seen:
-                    seen.append(full)
-                row_key += f"#{seen.index(full)}" if seen.index(full) else ""
+                if len(variants[row_key]) > 1:
+                    row_key += "#" + _record_digest(rec)
             if external:
                 run_by = classify_run_by(src_link, default=default_run_by)
                 evaluator = host_of(src_link) or default_evaluator
@@ -433,7 +447,7 @@ class EpochAdapter(SourceAdapter):
                     "raw_release_date": rec.get("Release date") or meta.get("date"),
                     "extra": {
                         "file": fname,
-                        "epoch_id": rec.get("id") or rec.get("ID"),
+                        "epoch_id": _upstream_id(rec),
                         "notes": (rec.get("Notes") or "")[:300],
                         "leaderboard_updated": rec.get("Last updated"),
                     },
