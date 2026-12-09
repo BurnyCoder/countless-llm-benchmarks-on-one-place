@@ -51,6 +51,20 @@
   "homepage_link": "https://www.tbench.ai/?version=2.0",
   "short_description": "A benchmark of tasks which require a model to complete tasks using a computer terminal, testing its ability to understand and employ the programs available to it.\n"
  },
+ "deepswe": {
+  "added_date": "2026-07-15",
+  "id": "deepswe",
+  "title": "DeepSWE v1.1",
+  "evaluator": "benchmark-creator",
+  "category": "Coding",
+  "domains": [
+   "Software engineering",
+   "Agent"
+  ],
+  "slug": "deepswe",
+  "homepage_link": "https://deepswe.datacurve.ai/",
+  "short_description": "A benchmark of original, long-horizon software engineering tasks written from scratch across active open-source repositories.\n"
+ },
  "metr-time-horizons": {
   "added_date": "2025-08-21",
   "id": "metr_time_horizons",
@@ -66,6 +80,19 @@
   "score_unit": "minutes",
   "short_description": "Durations of the longest task that models can complete correctly more often than not, across a set of software engineering and related tasks.\n"
  },
+ "apex-agents": {
+  "added_date": "2026-02-20",
+  "id": "apex_agents",
+  "title": "APEX-Agents",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "domains": [
+   "Agent"
+  ],
+  "slug": "apex-agents",
+  "homepage_link": "https://www.mercor.com/apex/apex-agents-leaderboard/",
+  "short_description": "A benchmark evaluating whether AI agents can execute long-horizon professional tasks in investment banking, management consulting, and corporate law within realistic simulated work environments.\n"
+ },
  "hle": {
   "added_date": "2026-02-20",
   "id": "hle",
@@ -78,6 +105,19 @@
   "slug": "hle",
   "homepage_link": "https://scale.com/leaderboard/humanitys_last_exam",
   "short_description": "A set of 2,500 expert-authored questions spanning over 100 academic subjects, designed to test the limits of frontier AI models on problems that require deep, specialized knowledge.\n"
+ },
+ "deepresearchbench": {
+  "added_date": "2025-08-21",
+  "id": "deepresearchbench",
+  "title": "DeepResearchBench",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "non_percentage_score": true,
+  "domains": [
+   "Long context"
+  ],
+  "slug": "deepresearchbench",
+  "short_description": "A benchmark of models’ ability to gather information from the internet to answer questions, testing models’ ability to find and synthesize information.\n"
  },
  "webdev-arena": {
   "added_date": "2025-08-21",
@@ -93,6 +133,19 @@
   "non_percentage_score": true,
   "score_unit": "integer",
   "short_description": "A platform where users vote on which of two anonymous models do a better job producing websites according to the user’s requests. Previously known as WebDev Arena, now a subset of [Text Arena](https://arena.ai/leaderboard/text).\n"
+ },
+ "lech-mazur-writing": {
+  "added_date": "2025-10-27",
+  "id": "lech_mazur_writing",
+  "title": "Lech Mazur Writing",
+  "evaluator": "benchmark-creator",
+  "domains": [
+   "Writing & creativity"
+  ],
+  "slug": "lech-mazur-writing",
+  "non_percentage_score": true,
+  "homepage_link": "https://github.com/lechmazur/writing",
+  "short_description": "A creative story-writing benchmark where models must weave ten assigned elements into short stories, graded on a 0–10 rubric by a panel of LLM judges. Frozen at the benchmark's final 0–10 leaderboard (August 2025).\n"
  },
  "live-bench": {
   "added_date": "2025-10-27",
@@ -117,6 +170,34 @@
   "homepage_link": "https://crfm.stanford.edu/helm/lite/latest",
   "short_description": "A multi-task exam-style benchmark covering dozens of academic and professional subjects to test breadth of knowledge and problem solving.\n"
  },
+ "osworld-2": {
+  "added_date": "2026-06-26",
+  "id": "osworld_2",
+  "title": "OSWorld 2.0",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "domains": [
+   "Computer use",
+   "Agent"
+  ],
+  "slug": "osworld-2",
+  "homepage_link": "https://osworld-v2.xlang.ai/",
+  "short_description": "A computer-use agent benchmark of 108 long-horizon, real-world desktop and web tasks.\n"
+ },
+ "exploitbench": {
+  "added_date": "2026-06-22",
+  "id": "exploitbench",
+  "title": "ExploitBench v0.1",
+  "evaluator": "benchmark-creator",
+  "category": "Agents",
+  "domains": [
+   "Software engineering",
+   "Agent"
+  ],
+  "slug": "exploitbench",
+  "homepage_link": "https://exploitbench.ai/",
+  "short_description": "A benchmark measuring how far LLM agents can climb a \"capability ladder\" of software exploitation against real, hardened security vulnerabilities.\n"
+ },
  "forecastbench": {
   "added_date": "2026-06-22",
   "id": "forecastbench",
@@ -130,5 +211,20 @@
   "slug": "forecastbench",
   "homepage_link": "https://www.forecastbench.org/leaderboards/",
   "short_description": "A dynamic, continuously updated benchmark of AI forecasting ability on real-world future events, with direct comparison to human superforecasters and the general public.\n"
+ },
+ "lmca": {
+  "added_date": "2026-08-31",
+  "id": "lmca",
+  "title": "LMCA",
+  "evaluator": "benchmark-creator",
+  "category": "Miscellaneous",
+  "non_percentage_score": true,
+  "domains": [
+   "Conceptual reasoning"
+  ],
+  "slug": "lmca",
+  "homepage_link": "https://conceptualreasoning.ai/lmca",
+  "paper_link": "https://arxiv.org/abs/2607.27499",
+  "short_description": "A benchmark measuring how well models judge the quality of conceptual arguments, scored by agreement with expert ratings.\n"
  }
 }
