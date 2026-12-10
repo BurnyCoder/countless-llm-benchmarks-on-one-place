@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-09",
+  "as_of": "2026-12-10",
   "categories": {
     "agent": 10,
     "composite-index": 12,
@@ -36,11 +36,11 @@
   },
   "sources": {
     "epoch": {
-      "as_of": "2026-12-09",
+      "as_of": "2026-12-10",
       "rows": 7448
     },
     "lmarena": {
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "rows": 929
     },
     "openrouter": {

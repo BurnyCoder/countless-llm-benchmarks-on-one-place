@@ -1,6 +1,6 @@
 {
   "epoch": {
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
@@ -9,8 +9,8 @@
     "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-09",
-    "last_success": "2026-12-09",
+    "last_attempt": "2026-12-10",
+    "last_success": "2026-12-10",
     "license": "CC-BY-4.0",
     "n_benchmarks": 84,
     "n_models": 1311,
@@ -30,7 +30,7 @@
     "tier": "A"
   },
   "lmarena": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "attribution": "LMArena, 'Arena Leaderboard Dataset', https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -39,8 +39,8 @@
     "forced": null,
     "homepage": "https://arena.ai/leaderboard",
     "id": "lmarena",
-    "last_attempt": "2026-12-09",
-    "last_success": "2026-12-09",
+    "last_attempt": "2026-12-10",
+    "last_success": "2026-12-10",
     "license": "CC-BY-4.0",
     "n_benchmarks": 6,
     "n_models": 539,
@@ -69,28 +69,21 @@
     "cadence": "daily",
     "data_url": "https://openrouter.ai/api/v1/benchmarks",
     "default_run_by": "third_party",
-    "error": null,
-    "forced": null,
+    "error": "missing env: ['OPENROUTER_API_KEY']",
     "homepage": "https://openrouter.ai/rankings",
     "id": "openrouter",
-    "last_attempt": "2026-12-09",
+    "last_attempt": "2026-12-10",
     "last_success": "2026-12-09",
     "license": "CC-BY-4.0",
     "n_benchmarks": 31,
     "n_models": 359,
     "name": "OpenRouter Data API (Artificial Analysis, Design Arena, OpenRouter evals)",
-    "notes": {
-      "skipped": {
-        "coding_index, agentic_index": "retired by Artificial Analysis (always null)"
-      },
-      "unmapped": {}
-    },
     "redistribute": true,
     "requires_env": [
       "OPENROUTER_API_KEY"
     ],
     "rows": 2470,
-    "status": "ok",
+    "status": "skipped",
     "terms_url": "https://openrouter.ai/docs/cookbook/administration/data-api",
     "tier": "A"
   }
