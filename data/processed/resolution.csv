@@ -376,6 +376,7 @@ epoch,Qwen3.6 27B,qwen/qwen3-6-27b,group
 epoch,Qwen3.7-Max,qwen/qwen3-7-max,group
 epoch,Qwen3.7-Plus,qwen/qwen3-7-plus,group
 epoch,Qwen3.8 Max (0902),qwen/qwen3-8-max-0902,group
+epoch,Qwen4-35B-A3B_xhigh,qwen/qwen4-35b-a3b,registry
 epoch,Qwen4-Max,qwen/qwen4-max,group
 epoch,RedPajama-INCITE-7B-Base,unknown/redpajama-incite-7b-base,registry
 epoch,Ring-2.6-1T,ant-group/ring-2-6-1t,registry
@@ -522,11 +523,11 @@ epoch,claude-opus-4-20250514_32K,anthropic/claude-opus-4,registry
 epoch,claude-opus-4-20250514_8K,anthropic/claude-opus-4,registry
 epoch,claude-opus-4-20250514_unknown,anthropic/claude-opus-4,registry
 epoch,claude-opus-4-5-20251101,anthropic/claude-opus-4-5,registry
-epoch,claude-opus-4-5-20251101_128K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_16K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_32K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_48K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_59K,anthropic/claude-opus-4-5,registry
+epoch,claude-opus-4-5-20251101_60K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_64K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_8K,anthropic/claude-opus-4-5,registry
 epoch,claude-opus-4-5-20251101_high,anthropic/claude-opus-4-5,registry
@@ -789,6 +790,7 @@ epoch,gemma-3-27b-it,google/gemma-3-27b,registry
 epoch,gemma-3-4b-it,google/gemma-3-4b,registry
 epoch,gemma-4-26b-a4b,google/gemma-4-26b-a4b,registry
 epoch,gemma-4-26b-a4b-it_minimal,google/gemma-4-26b-a4b,registry
+epoch,gemma-4-31B-it-self-hosted,google/gemma-4-31b-it,registry
 epoch,gemma-4-31b-it,google/gemma-4-31b-it,registry
 epoch,gemma-4-31b-it_minimal,google/gemma-4-31b-it,registry
 epoch,gemma-7b,google/gemma-7b,registry
@@ -1129,6 +1131,7 @@ epoch,mpt-30b-instruct,mosaicml/mpt-30b,registry
 epoch,mpt-7b,mosaicml/mpt-7b,registry
 epoch,muse-ember-1.0_max,meta/muse-ember,registry
 epoch,muse-ember-1.0_unknown,meta/muse-ember,registry
+epoch,muse-ember-1.1_max,meta/muse-ember-1-1,registry
 epoch,muse-glimmer_high,meta/muse-glimmer,registry
 epoch,muse-spark,meta/muse-spark,registry
 epoch,muse-spark-1.1,meta/muse-spark-1-1,registry

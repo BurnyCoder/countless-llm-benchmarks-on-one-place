@@ -343,11 +343,11 @@ epoch,claude-opus-4-20250514_32K,Claude Opus 4,Claude Opus 4,Anthropic,2025-05-2
 epoch,claude-opus-4-20250514_8K,Claude Opus 4,Claude Opus 4,Anthropic,2025-05-22,API access
 epoch,claude-opus-4-20250514_unknown,Claude Opus 4,Claude Opus 4,Anthropic,2025-05-22,API access
 epoch,claude-opus-4-5-20251101,Claude Opus 4.5,Claude Opus 4.5 (no thinking),Anthropic,2025-11-24,API access
-epoch,claude-opus-4-5-20251101_128K,Claude Opus 4.5,Claude Opus 4.5 (128k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_16K,Claude Opus 4.5,Claude Opus 4.5 (16k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_32K,Claude Opus 4.5,Claude Opus 4.5 (32k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_48K,Claude Opus 4.5,Claude Opus 4.5 (48k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_59K,Claude Opus 4.5,Claude Opus 4.5 (59k thinking),Anthropic,2025-11-24,API access
+epoch,claude-opus-4-5-20251101_60K,Claude Opus 4.5,Claude Opus 4.5 (60k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_64K,Claude Opus 4.5,Claude Opus 4.5 (64k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_8K,Claude Opus 4.5,Claude Opus 4.5 (8k thinking),Anthropic,2025-11-24,API access
 epoch,claude-opus-4-5-20251101_high,Claude Opus 4.5,Claude Opus 4.5 (high),Anthropic,2025-11-24,API access
@@ -667,6 +667,12 @@ epoch,gemma-3-4b-it,Gemma 3 4B,,Google DeepMind,2025-03-12,Open weights (restric
 epoch,gemma-4-26b-a4b,Gemma 4 26B A4B,Gemma 4 26B A4B,Google DeepMind,2026-04-02,Open weights (unrestricted)
 epoch,gemma-4-26b-a4b-it_minimal,Gemma 4 26B A4B,Gemma 4 26B A4B,Google DeepMind,2026-04-02,Open weights (unrestricted)
 epoch,gemma-4-26b-a4b_minimal,Gemma 4 26B A4B,Gemma 4 26B A4B,Google DeepMind,2026-04-02,Open weights (unrestricted)
+epoch,gemma-4-31B-it-qat-w4a16-ct,Gemma 4 31B IT QAT,Gemma 4 31B IT QAT (thinking),Google DeepMind,2026-06-05,Open weights (unrestricted)
+epoch,gemma-4-31B-it-qat-w4a16-ct_none,Gemma 4 31B IT QAT,Gemma 4 31B IT QAT (no thinking),Google DeepMind,2026-06-05,Open weights (unrestricted)
+epoch,gemma-4-31B-it-qat-w4a16-ct_unknown,Gemma 4 31B IT QAT,Gemma 4 31B IT QAT (unknown),Google DeepMind,2026-06-05,Open weights (unrestricted)
+epoch,gemma-4-31B-it-self-hosted,Gemma 4 31B IT,"Gemma 4 31B IT (self-hosted, thinking)",Google DeepMind,2026-04-02,Open weights (restricted use)
+epoch,gemma-4-31B-it-self-hosted_none,Gemma 4 31B IT,"Gemma 4 31B IT (self-hosted, no thinking)",Google DeepMind,2026-04-02,Open weights (restricted use)
+epoch,gemma-4-31B-it-self-hosted_unknown,Gemma 4 31B IT,"Gemma 4 31B IT (self-hosted, unknown)",Google DeepMind,2026-04-02,Open weights (restricted use)
 epoch,gemma-4-31b-it,Gemma 4 31B IT,Gemma 4 31B IT,Google DeepMind,2026-04-02,Open weights (restricted use)
 epoch,gemma-4-31b-it_minimal,Gemma 4 31B IT,Gemma 4 31B IT,Google DeepMind,2026-04-02,Open weights (restricted use)
 epoch,gemma-7b,Gemma 7B,,Google DeepMind,2024-02-21,Open weights (restricted use)
@@ -881,6 +887,12 @@ epoch,gpt-6.2-sol_max,GPT-6.2 Sol,GPT-6.2 Sol (max),OpenAI,2026-11-17,API access
 epoch,gpt-6.2-sol_medium,GPT-6.2 Sol,GPT-6.2 Sol (medium),OpenAI,2026-11-17,API access
 epoch,gpt-6.2-sol_unknown,GPT-6.2 Sol,GPT-6.2 Sol (unknown thinking),OpenAI,2026-11-17,API access
 epoch,gpt-6.2-sol_xhigh,GPT-6.2 Sol,GPT-6.2 Sol (xhigh),OpenAI,2026-11-17,API access
+epoch,gpt-6.3-astra_high,GPT-6.3 Astra,GPT-6.3 Astra (high),OpenAI,2026-12-11,API access
+epoch,gpt-6.3-astra_low,GPT-6.3 Astra,GPT-6.3 Astra (low),OpenAI,2026-12-11,API access
+epoch,gpt-6.3-astra_max,GPT-6.3 Astra,GPT-6.3 Astra (max),OpenAI,2026-12-11,API access
+epoch,gpt-6.3-astra_medium,GPT-6.3 Astra,GPT-6.3 Astra (medium),OpenAI,2026-12-11,API access
+epoch,gpt-6.3-astra_unknown,GPT-6.3 Astra,GPT-6.3 Astra (unknown thinking),OpenAI,2026-12-11,API access
+epoch,gpt-6.3-astra_xhigh,GPT-6.3 Astra,GPT-6.3 Astra (xhigh),OpenAI,2026-12-11,API access
 epoch,gpt-j-6b,GPT-J-6B,,"EleutherAI,LAION",2021-08-05,Open weights (unrestricted)
 epoch,gpt-neo-2.7B,GPT-Neo-2.7B,,EleutherAI,2021-03-30,Open weights (unrestricted)
 epoch,gpt-neox-20b,GPT-NeoX-20B,,EleutherAI,2022-04-07,Open weights (unrestricted)
@@ -940,6 +952,9 @@ epoch,grok-4.7_unknown,Grok 4.7,Grok 4.7 (unknown),xAI,2026-09-21,API access
 epoch,grok-4.7_xhigh,Grok 4.7,Grok 4.7 (xhigh),xAI,2026-09-21,API access
 epoch,grok-build-0.1,Grok Build 0.1,Grok Build 0.1,xAI,2026-05-29,API access
 epoch,grok-code-fast-1,grok-code-fast-1,,,2025-08-28,
+epoch,hy4-fp8-modal_high,Tencent Hy4,"Tencent Hy4 (FP8, high)",Tencent,2026-11-04,Open weights (restricted use)
+epoch,hy4-fp8-modal_none,Tencent Hy4,"Tencent Hy4 (FP8, none)",Tencent,2026-11-04,Open weights (restricted use)
+epoch,hy4-fp8-modal_unknown,Tencent Hy4,"Tencent Hy4 (FP8, unknown)",Tencent,2026-11-04,Open weights (restricted use)
 epoch,hy4-preview_unknown,Tencent Hy4 preview,Tencent Hy4 preview (unknown),Tencent,2026-08-28,Open weights (unrestricted)
 epoch,inkling-2-mini_high,Inkling 2 Mini,Inkling 2 Mini (high),Thinking Machines,2026-11-20,Open weights (unrestricted)
 epoch,inkling-2-mini_low,Inkling 2 Mini,Inkling 2 Mini (low),Thinking Machines,2026-11-20,Open weights (unrestricted)
@@ -1057,6 +1072,13 @@ epoch,muse-ember-1.0_medium,Muse Ember,Muse Ember (medium),Meta AI,2026-11-09,AP
 epoch,muse-ember-1.0_minimal,Muse Ember,Muse Ember (minimal),Meta AI,2026-11-09,API access
 epoch,muse-ember-1.0_unknown,Muse Ember,Muse Ember (unknown),Meta AI,2026-11-09,API access
 epoch,muse-ember-1.0_xhigh,Muse Ember,Muse Ember (xhigh),Meta AI,2026-11-09,API access
+epoch,muse-ember-1.1_high,Muse Ember 1.1,Muse Ember 1.1 (high),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_low,Muse Ember 1.1,Muse Ember 1.1 (low),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_max,Muse Ember 1.1,Muse Ember 1.1 (max),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_medium,Muse Ember 1.1,Muse Ember 1.1 (medium),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_minimal,Muse Ember 1.1,Muse Ember 1.1 (minimal),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_unknown,Muse Ember 1.1,Muse Ember 1.1 (unknown),Meta AI,2026-12-08,API access
+epoch,muse-ember-1.1_xhigh,Muse Ember 1.1,Muse Ember 1.1 (xhigh),Meta AI,2026-12-08,API access
 epoch,muse-glimmer_high,Muse Glimmer,Muse Glimmer (high),Meta AI,2026-08-10,Open weights (unrestricted)
 epoch,muse-spark,Muse Spark,Muse Spark,Meta AI,2026-04-08,API access
 epoch,muse-spark-1.1,Muse Spark 1.1,Muse Spark 1.1,Meta AI,2026-07-09,API access
