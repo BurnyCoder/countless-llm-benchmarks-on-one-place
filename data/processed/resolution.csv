@@ -1,4 +1,5 @@
 source_id,raw_model,model_id,method
+epoch,Amazon Ergo,amazon/amazon-ergo,group
 epoch,Aria,unknown/aria,registry
 epoch,Baichuan 2-7B,baichuan/baichuan-2-7b,group
 epoch,Baichuan-13B-Base,baichuan/baichuan-1-13b,registry
@@ -94,6 +95,7 @@ epoch,GLM-5.1,z-ai/glm-5-1,group
 epoch,GLM-5.2,z-ai/glm-5-2,group
 epoch,GLM-5.3,z-ai/glm-5-3,group
 epoch,GLM-5.3-Flash,z-ai/glm-5-3-flash,group
+epoch,GLM-5.4,z-ai/glm-5-4,group
 epoch,GLaM (MoE),google/glam,registry
 epoch,GPT-3.5 Turbo (Jan 2024),openai/gpt-3-5-turbo-jan-2024,group
 epoch,GPT-3.5 Turbo (Jun 2023),openai/gpt-3-5-turbo-jun-2023,group
@@ -185,6 +187,7 @@ epoch,INTELLECT-1-Instruct,prime-intellect/intellect-1,registry
 epoch,Inflection-1,inflection-ai/inflection-1,registry
 epoch,Inkling,thinkingmachines/inkling,registry
 epoch,Inkling 2 Mini,thinkingmachines/inkling-2-mini,group
+epoch,Inkling 2 Small,thinkingmachines/inkling-2-small,group
 epoch,Inkling-Small,thinkingmachines/inkling-small,group
 epoch,Inkling_high,thinkingmachines/inkling,registry
 epoch,Inkling_xhigh,thinkingmachines/inkling,registry
@@ -285,6 +288,7 @@ epoch,Mixtral-8x22B-v0.1,mistralai/mixtral-8x22b,registry
 epoch,Mixtral-8x7B-Instruct-v0.1,mistralai/mixtral-8x7b,registry
 epoch,Mixtral-8x7B-v0.1,mistralai/mixtral-8x7b,registry
 epoch,Muse Ember,meta/muse-ember,group
+epoch,Muse Ember 1.1,meta/muse-ember-1-1,group
 epoch,Muse Spark,meta/muse-spark,group
 epoch,Muse Spark 1.1,meta/muse-spark-1-1,group
 epoch,Muse Spark 1.2,meta/muse-spark-1-2,group
@@ -376,6 +380,10 @@ epoch,Qwen3.6 27B,qwen/qwen3-6-27b,group
 epoch,Qwen3.7-Max,qwen/qwen3-7-max,group
 epoch,Qwen3.7-Plus,qwen/qwen3-7-plus,group
 epoch,Qwen3.8 Max (0902),qwen/qwen3-8-max-0902,group
+epoch,Qwen4-35B-A3B,qwen/qwen4-35b-a3b,group
+epoch,Qwen4-35B-A3B_high,qwen/qwen4-35b-a3b,registry
+epoch,Qwen4-35B-A3B_low,qwen/qwen4-35b-a3b,registry
+epoch,Qwen4-35B-A3B_none,qwen/qwen4-35b-a3b,registry
 epoch,Qwen4-35B-A3B_xhigh,qwen/qwen4-35b-a3b,registry
 epoch,Qwen4-Max,qwen/qwen4-max,group
 epoch,RedPajama-INCITE-7B-Base,unknown/redpajama-incite-7b-base,registry
@@ -818,6 +826,8 @@ epoch,glm-5.3_high,z-ai/glm-5-3,registry
 epoch,glm-5.3_low,z-ai/glm-5-3,registry
 epoch,glm-5.3_max,z-ai/glm-5-3,registry
 epoch,glm-5.3_unknown,z-ai/glm-5-3,registry
+epoch,glm-5.4_high,z-ai/glm-5-4,registry
+epoch,glm-5.4_low,z-ai/glm-5-4,registry
 epoch,glm-5.4_max,z-ai/glm-5-4,registry
 epoch,gpt-3.5-turbo-0125,openai/gpt-3-5-turbo-jan-2024,registry
 epoch,gpt-3.5-turbo-0613,openai/gpt-3-5-turbo-jun-2023,registry
@@ -1043,6 +1053,7 @@ epoch,grok-4.7_unknown,x-ai/grok-4-7,registry
 epoch,grok-4.7_xhigh,x-ai/grok-4-7,registry
 epoch,grok-build-0.1,x-ai/grok-build-0-1,registry
 epoch,grok-code-fast-1,unknown/grok-code-fast-1,registry
+epoch,hy4-fp8-modal_high,tencent/tencent-hy4,registry
 epoch,hy4-preview_unknown,tencent/tencent-hy4-preview,registry
 epoch,inkling-2-mini_unknown,thinkingmachines/inkling-2-mini,registry
 epoch,inkling-2-mini_xhigh,thinkingmachines/inkling-2-mini,registry
@@ -1131,6 +1142,7 @@ epoch,mpt-30b-instruct,mosaicml/mpt-30b,registry
 epoch,mpt-7b,mosaicml/mpt-7b,registry
 epoch,muse-ember-1.0_max,meta/muse-ember,registry
 epoch,muse-ember-1.0_unknown,meta/muse-ember,registry
+epoch,muse-ember-1.0_xhigh,meta/muse-ember,registry
 epoch,muse-ember-1.1_max,meta/muse-ember-1-1,registry
 epoch,muse-glimmer_high,meta/muse-glimmer,registry
 epoch,muse-spark,meta/muse-spark,registry
@@ -1146,6 +1158,7 @@ epoch,muse-spark-1.3_medium,meta/muse-spark-1-3,registry
 epoch,muse-spark-1.3_minimal,meta/muse-spark-1-3,registry
 epoch,muse-spark-1.3_unknown,meta/muse-spark-1-3,registry
 epoch,muse-spark-1.3_xhigh,meta/muse-spark-1-3,registry
+epoch,muse-wonder-1.0_high,meta/muse-wonder,registry
 epoch,muse-wonder-1.0_max,meta/muse-wonder,registry
 epoch,muse-wonder-1.0_unknown,meta/muse-wonder,registry
 epoch,muse-wonder-1.0_xhigh,meta/muse-wonder,registry

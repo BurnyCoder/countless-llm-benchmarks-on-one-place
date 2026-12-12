@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-11",
+  "as_of": "2026-12-12",
   "categories": {
     "agent": 10,
     "composite-index": 12,
@@ -12,32 +12,32 @@
     "mathematics": 9,
     "multimodal": 10,
     "other": 3,
-    "science": 8,
+    "science": 9,
     "software-engineering": 25,
     "world-knowledge": 3,
     "writing-creativity": 1
   },
-  "n_benchmarks": 113,
-  "n_benchmarks_catalog": 113,
-  "n_cells": 7935,
+  "n_benchmarks": 114,
+  "n_benchmarks_catalog": 114,
+  "n_cells": 8009,
   "n_conflict_cells": 18,
-  "n_models": 864,
+  "n_models": 865,
   "n_not_independent_cells": 680,
-  "n_scores": 10795,
+  "n_scores": 10947,
   "n_sources": 3,
   "n_tie_broken_cells": 175,
   "n_unresolved_names": 2,
   "resolution_methods": {
     "alias": 4,
-    "group": 226,
+    "group": 231,
     "key": 404,
     "new": 276,
-    "registry": 1300
+    "registry": 1308
   },
   "sources": {
     "epoch": {
-      "as_of": "2026-12-11",
-      "rows": 7467
+      "as_of": "2026-12-12",
+      "rows": 7619
     },
     "lmarena": {
       "as_of": "2026-12-10",
@@ -48,5 +48,7 @@
       "rows": 2398
     }
   },
-  "uncurated_benchmarks": []
+  "uncurated_benchmarks": [
+    "critpt-v2"
+  ]
 }
