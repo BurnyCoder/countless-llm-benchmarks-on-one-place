@@ -19,18 +19,18 @@
   },
   "n_benchmarks": 114,
   "n_benchmarks_catalog": 114,
-  "n_cells": 8009,
+  "n_cells": 8010,
   "n_conflict_cells": 18,
-  "n_models": 865,
+  "n_models": 866,
   "n_not_independent_cells": 680,
-  "n_scores": 10947,
+  "n_scores": 10948,
   "n_sources": 3,
   "n_tie_broken_cells": 175,
   "n_unresolved_names": 2,
   "resolution_methods": {
     "alias": 4,
     "group": 231,
-    "key": 404,
+    "key": 405,
     "new": 276,
     "registry": 1308
   },
@@ -40,8 +40,8 @@
       "rows": 7619
     },
     "lmarena": {
-      "as_of": "2026-12-10",
-      "rows": 930
+      "as_of": "2026-12-12",
+      "rows": 931
     },
     "openrouter": {
       "as_of": "2026-12-09",
