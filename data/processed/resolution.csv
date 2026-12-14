@@ -1000,6 +1000,7 @@ epoch,gpt-6.2-sol_max,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_medium,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_unknown,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_xhigh,openai/gpt-6-2-sol,registry
+epoch,gpt-6.3-astra_max,openai/gpt-6-3-astra,registry
 epoch,gpt-j-6b,eleutherai/gpt-j-6b,registry
 epoch,gpt-neo-2.7B,eleutherai/gpt-neo-2-7b,registry
 epoch,gpt-neox-20b,eleutherai/gpt-neox-20b,registry
@@ -1670,6 +1671,7 @@ lmarena,Llama 4 Maverick 17B 128E Instruct,meta/llama-4-maverick,key
 lmarena,Llama 4 Scout 17B 16E Instruct,meta/llama-4-scout,key
 lmarena,LongCat-Flash-Chat,meituan/longcat-flash-chat,new
 lmarena,LongCat-Flash-Chat Exp (2602),meituan/longcat-flash-chat-exp-2602,new
+lmarena,MAI-Code-2.1,microsoft-ai/mai-code-2-1,new
 lmarena,MPT 30B Chat,unknown/mpt-30b-chat,new
 lmarena,MPT 7B Chat,unknown/mpt-7b-chat,new
 lmarena,Magistral Medium (2506),mistralai/magistral-medium-1-1,key
