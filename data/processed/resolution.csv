@@ -800,6 +800,7 @@ epoch,gemma-3-27b-it,google/gemma-3-27b,registry
 epoch,gemma-3-4b-it,google/gemma-3-4b,registry
 epoch,gemma-4-26b-a4b,google/gemma-4-26b-a4b,registry
 epoch,gemma-4-26b-a4b-it_minimal,google/gemma-4-26b-a4b,registry
+epoch,gemma-4-31B-it-qat-w4a16-ct,google/gemma-4-31b-it-qat,registry
 epoch,gemma-4-31B-it-self-hosted,google/gemma-4-31b-it,registry
 epoch,gemma-4-31b-it,google/gemma-4-31b-it,registry
 epoch,gemma-4-31b-it_minimal,google/gemma-4-31b-it,registry
@@ -1334,21 +1335,21 @@ epoch,yi-lightning,01-ai/yi-lightning,registry
 epoch,zai-org/GLM-4.6,z-ai/glm-4-6,registry
 epoch,zai-org/GLM-4.7,z-ai/glm-4-7,registry
 epoch,zai-org/glm-4.7,z-ai/glm-4-7,registry
-lmarena,Alpaca 13B,unknown/alpaca-13b,new
+lmarena,Alpaca 13B,stanford/alpaca-13b,new
 lmarena,Amazon Nova 2 Lite,amazon/amazon-nova-2-lite,new
 lmarena,Amazon Nova Lite 1.0,amazon/amazon-nova-lite-1-0,new
 lmarena,Amazon Nova Micro 1.0,amazon/amazon-nova-micro-1-0,new
 lmarena,Amazon Nova Pro 1.0,amazon/amazon-nova-pro-1-0,new
 lmarena,Amazon-Web-Search-Agent,amazon/amazon-web-search-agent,new
-lmarena,Athene 70B (0725),unknown/athene-70b-0725,new
-lmarena,Athene V2 Chat,unknown/athene-v2-chat,new
+lmarena,Athene 70B (0725),nexusflow/athene-70b-0725,new
+lmarena,Athene V2 Chat,nexusflow/athene-v2-chat,new
 lmarena,Aya Expanse 32B,cohere/aya-expanse-32b,new
 lmarena,Aya Expanse 8B,cohere/aya-expanse-8b,new
 lmarena,Aya Vision 32B,cohere/aya-vision-32b,new
 lmarena,Beam 1.0 501B A23B,reflection/beam-1-0-501b-a23b,key
-lmarena,ChatGLM 6B,unknown/chatglm-6b,new
+lmarena,ChatGLM 6B,tsinghua/chatglm-6b,new
 lmarena,ChatGLM2 6B,unknown/chatglm2-6b,key
-lmarena,ChatGLM3 6B,unknown/chatglm3-6b,new
+lmarena,ChatGLM3 6B,tsinghua/chatglm3-6b,new
 lmarena,ChatGPT-4o Latest (20250326),openai/chatgpt-4o-latest-20250326,new
 lmarena,Claude 3 Haiku (20240307),anthropic/claude-3-haiku,key
 lmarena,Claude 3 Opus (20240229),anthropic/claude-3-opus,key
@@ -1405,7 +1406,7 @@ lmarena,Command A (03-2025),cohere/command-a,key
 lmarena,Command R,cohere/command-r,new
 lmarena,Command R (08-2024),cohere/command-r-08-2024,key
 lmarena,Command R+ (08-2024),cohere/command-r-plus,key
-lmarena,DBRX Instruct Preview,unknown/dbrx-instruct-preview,new
+lmarena,DBRX Instruct Preview,databricks/dbrx-instruct-preview,new
 lmarena,DeepSeek LLM 67B Chat,deepseek/deepseek-llm-67b,key
 lmarena,DeepSeek-Coder-V2,deepseek/deepseek-coder-v2,new
 lmarena,DeepSeek-R1,deepseek/deepseek-r1,key
@@ -1435,7 +1436,7 @@ lmarena,Devstral Medium (2507),mistralai/devstral-medium-2507,new
 lmarena,Diffbot-Small-XL,diffbot/diffbot-small-xl,new
 lmarena,Dola Seed 2.0 Pro,bytedance/dola-seed-2-0-pro,new
 lmarena,Dolly 2.0 12B,databricks/dolly-2-0-12b,key
-lmarena,Dolphin 2.2.1 Mistral 7B,unknown/dolphin-2-2-1-mistral-7b,new
+lmarena,Dolphin 2.2.1 Mistral 7B,cognitive-computations/dolphin-2-2-1-mistral-7b,new
 lmarena,ERNIE 5.0 (0110),baidu/ernie-5-0-0110,new
 lmarena,ERNIE 5.1,baidu/ernie-5-1,new
 lmarena,ERNIE-5.0-Preview (1022),baidu/ernie-5-0-preview-1022,new
@@ -1443,8 +1444,8 @@ lmarena,ERNIE-5.0-Preview (1203),baidu/ernie-5-0-preview-1203,new
 lmarena,ERNIE-5.0-Preview (1220),baidu/ernie-5-0-preview-1220,new
 lmarena,Ergo,amazon/amazon-ergo,key
 lmarena,Ernie 5.5 Flash Preview,baidu/ernie-5-5-flash-preview,key
-lmarena,Falcon 180B Chat,unknown/falcon-180b-chat,new
-lmarena,FastChat-T5 3B,unknown/fastchat-t5-3b,new
+lmarena,Falcon 180B Chat,tii/falcon-180b-chat,new
+lmarena,FastChat-T5 3B,lmsys/fastchat-t5-3b,new
 lmarena,GLM-4 (0520),z-ai/glm-4-0520,key
 lmarena,GLM-4-Plus,z-ai/glm-4-plus,new
 lmarena,GLM-4-Plus (0111),z-ai/glm-4-plus-0111,new
@@ -1527,7 +1528,7 @@ lmarena,GPT-6.1 Terra (Medium),openai/gpt-6-1-terra,key
 lmarena,GPT-6.2 Astra (Max),openai/gpt-6-2-astra,key
 lmarena,GPT-6.2 Sol (Max),openai/gpt-6-2-sol,key
 lmarena,GPT-6.3 Astra (Max),openai/gpt-6-3-astra,key
-lmarena,GPT4All 13B Snoozy,unknown/gpt4all-13b-snoozy,new
+lmarena,GPT4All 13B Snoozy,nomic-ai/gpt4all-13b-snoozy,new
 lmarena,Gemini 1.5 Flash (001),google/gemini-1-5-flash-may-2024,key
 lmarena,Gemini 1.5 Flash (002),google/gemini-1-5-flash-sep-2024,key
 lmarena,Gemini 1.5 Flash-8B (001),google/gemini-1-5-flash-8b,key
@@ -1557,9 +1558,7 @@ lmarena,Gemini 3.7 Flash (High),google/gemini-3-7-flash,key
 lmarena,Gemini 3.8 Flash (High),google/gemini-3-8-flash,key
 lmarena,Gemini 4 Argon (High),google/gemini-4-argon,key
 lmarena,Gemini 4 Carbon (High),google/gemini-4-carbon,key
-lmarena,Gemini 4 Hydrogen (High),google/gemini-4-hydrogen,key
 lmarena,Gemini 4 Hydrogen (xHigh),google/gemini-4-hydrogen,key
-lmarena,Gemini 4 Neon (High),google/gemini-4-neon,key
 lmarena,Gemini 4 Neon (xHigh),google/gemini-4-neon,key
 lmarena,Gemini Advanced (0514),google/gemini-advanced-0514,new
 lmarena,Gemini Pro,google/gemini-pro,new
@@ -1569,7 +1568,7 @@ lmarena,Gemma 1.1 7B IT,google/gemma-1-1-7b-it,new
 lmarena,Gemma 2 27B IT,google/gemma-2-27b,key
 lmarena,Gemma 2 2B IT,google/gemma-2-2b-it,new
 lmarena,Gemma 2 9B IT,google/gemma-2-9b,key
-lmarena,Gemma 2 9B IT SimPO,unknown/gemma-2-9b-it-simpo,new
+lmarena,Gemma 2 9B IT SimPO,princeton/gemma-2-9b-it-simpo,new
 lmarena,Gemma 2B IT,google/gemma-2b-it,new
 lmarena,Gemma 3 12B IT,google/gemma-3-12b,key
 lmarena,Gemma 3 27B IT,google/gemma-3-27b,key
@@ -1610,7 +1609,7 @@ lmarena,Grok 4.6 (High),x-ai/grok-4-6,key
 lmarena,Grok 4.6 (xHigh),x-ai/grok-4-6,key
 lmarena,Grok 4.7 (xHigh),x-ai/grok-4-7,key
 lmarena,Grok Code Fast 1,unknown/grok-code-fast-1,key
-lmarena,Guanaco 33B,unknown/guanaco-33b,new
+lmarena,Guanaco 33B,uw/guanaco-33b,new
 lmarena,Hunyuan Large (2025-02-10),tencent/hunyuan-large-2025-02-10,new
 lmarena,Hunyuan Large Vision,tencent/hunyuan-large-vision,new
 lmarena,Hunyuan Standard (2025-02-10),tencent/hunyuan-standard-2025-02-10,new
@@ -1624,17 +1623,18 @@ lmarena,Hunyuan Vision 1.5 Thinking,tencent/hunyuan-vision-1-5-thinking,new
 lmarena,Hy3,tencent/hy3,key
 lmarena,Hy3 preview,tencent/hy3-preview,new
 lmarena,Hy4,tencent/hy4,key
+lmarena,Hy4 Flash,tencent/hy4-flash,key
 lmarena,Hy4 preview,tencent/tencent-hy4-preview,key
-lmarena,INTELLECT-3,unknown/intellect-3,new
+lmarena,INTELLECT-3,prime-intellect/intellect-3,new
 lmarena,Inkling,thinkingmachines/inkling,key
 lmarena,Inkling 2 Mini,thinkingmachines/inkling-2-mini,key
 lmarena,Inkling 2 Small,thinkingmachines/inkling-2-small,key
 lmarena,Inkling-Small,thinkingmachines/inkling-small,key
-lmarena,InternLM2.5 20B Chat,unknown/internlm2-5-20b-chat,new
+lmarena,InternLM2.5 20B Chat,internlm/internlm2-5-20b-chat,new
 lmarena,InternVL2 26B,opengvlab/internvl2-26b,new
 lmarena,InternVL2 4B,opengvlab/internvl2-4b,new
-lmarena,Jamba 1.5 Large,unknown/jamba-1-5-large,new
-lmarena,Jamba 1.5 Mini,unknown/jamba-1-5-mini,new
+lmarena,Jamba 1.5 Large,ai21-labs/jamba-1-5-large,new
+lmarena,Jamba 1.5 Mini,ai21-labs/jamba-1-5-mini,new
 lmarena,KAT-Coder-Pro V1,kwaikat/kat-coder-pro-v1,new
 lmarena,Kimi K2 Preview (0711),moonshotai/kimi-k2-preview-0711,new
 lmarena,Kimi K2 Preview (0905),moonshotai/kimi-k2-preview-0905,new
@@ -1645,7 +1645,7 @@ lmarena,Kimi K2.6,moonshotai/kimi-k2-6,key
 lmarena,Kimi K2.7 Code,moonshotai/kimi-k2-7-code,key
 lmarena,Kimi K3 (Max),moonshotai/kimi-k3,key
 lmarena,Kimi K3.1 Pro (Max),moonshotai/kimi-k3-1-pro,key
-lmarena,Koala 13B,unknown/koala-13b,new
+lmarena,Koala 13B,uc-berkeley/koala-13b,new
 lmarena,LLaMA 13B,meta/llama-13b,key
 lmarena,LLaVA 1.6 34B,llava/llava-1-6-34b,new
 lmarena,LLaVA-OneVision Qwen2 72B OV,llava/llava-onevision-qwen2-72b-ov,new
@@ -1679,8 +1679,8 @@ lmarena,Llama 4 Scout 17B 16E Instruct,meta/llama-4-scout,key
 lmarena,LongCat-Flash-Chat,meituan/longcat-flash-chat,new
 lmarena,LongCat-Flash-Chat Exp (2602),meituan/longcat-flash-chat-exp-2602,new
 lmarena,MAI-Code-2.1,microsoft-ai/mai-code-2-1,new
-lmarena,MPT 30B Chat,unknown/mpt-30b-chat,new
-lmarena,MPT 7B Chat,unknown/mpt-7b-chat,new
+lmarena,MPT 30B Chat,mosaicml/mpt-30b-chat,new
+lmarena,MPT 7B Chat,mosaicml/mpt-7b-chat,new
 lmarena,Magistral Medium (2506),mistralai/magistral-medium-1-1,key
 lmarena,Mercury,inception-ai/mercury,new
 lmarena,Mercury 2,inception-labs/mercury-2,key
@@ -1739,16 +1739,16 @@ lmarena,NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4),nvidia/nvidia-nemotron-3-5
 lmarena,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),nvidia/nvidia-nemotron-3-5-super-vl-120b-a12b-nvfp4,new
 lmarena,Nemotron 3 Ultra,nvidia/nemotron-3-ultra,key
 lmarena,Nemotron-4 340B Instruct,nvidia/nemotron-4-340b,key
-lmarena,Nous Hermes 2 Mixtral 8x7B DPO,unknown/nous-hermes-2-mixtral-8x7b-dpo,new
+lmarena,Nous Hermes 2 Mixtral 8x7B DPO,nousresearch/nous-hermes-2-mixtral-8x7b-dpo,new
 lmarena,OLMo 2 32B Instruct (0325),allenai/olmo-2-32b-instruct-0325,new
 lmarena,OLMo 7B Instruct,allenai/olmo-7b-instruct,new
 lmarena,Olmo 3 32B Think,allenai/olmo-3-32b-think,new
 lmarena,Olmo 3.1 32B Instruct,allenai/olmo-3-1-32b-instruct,new
 lmarena,Olmo 3.1 32B Think,allenai/olmo-3-1-32b-think,new
-lmarena,OpenAssistant Pythia 12B,unknown/openassistant-pythia-12b,new
-lmarena,OpenChat 3.5,unknown/openchat-3-5,new
-lmarena,OpenChat 3.5 (0106),unknown/openchat-3-5-0106,new
-lmarena,OpenHermes 2.5 Mistral 7B,unknown/openhermes-2-5-mistral-7b,new
+lmarena,OpenAssistant Pythia 12B,openassistant/openassistant-pythia-12b,new
+lmarena,OpenChat 3.5,openchat/openchat-3-5,new
+lmarena,OpenChat 3.5 (0106),openchat/openchat-3-5-0106,new
+lmarena,OpenHermes 2.5 Mistral 7B,nousresearch/openhermes-2-5-mistral-7b,new
 lmarena,PaLM 2,google/palm-2,new
 lmarena,Phi-3 Medium 4K Instruct,microsoft/phi-3-medium-4k-instruct,new
 lmarena,Phi-3 Mini 128K Instruct,microsoft/phi-3-mini-3-8b,key
@@ -1814,23 +1814,23 @@ lmarena,Qwen3.8-Max,qwen/qwen-3-8-max,key
 lmarena,Qwen3.8-Max (0902),qwen/qwen3-8-max-0902,key
 lmarena,Qwen4-35B-A3B,qwen/qwen4-35b-a3b,key
 lmarena,Qwen4-Max (xHigh),qwen/qwen4-max,key
-lmarena,RWKV-4 Raven 14B,unknown/rwkv-4-raven-14b,new
-lmarena,Reka Core (20240904),unknown/reka-core-20240904,new
-lmarena,Reka Flash (20240904),unknown/reka-flash-20240904,new
-lmarena,Reka Flash 21B (20240226),unknown/reka-flash-21b-20240226,new
-lmarena,"Reka Flash 21B (Online, 20240226)",unknown/reka-flash-21b-online-20240226,new
+lmarena,RWKV-4 Raven 14B,rwkv/rwkv-4-raven-14b,new
+lmarena,Reka Core (20240904),reka-ai/reka-core-20240904,new
+lmarena,Reka Flash (20240904),reka-ai/reka-flash-20240904,new
+lmarena,Reka Flash 21B (20240226),reka-ai/reka-flash-21b-20240226,new
+lmarena,"Reka Flash 21B (Online, 20240226)",reka-ai/reka-flash-21b-online-20240226,new
 lmarena,Ring-flash-2.0,ant-group/ring-flash-2-0,new
 lmarena,SOLAR 10.7B Instruct v1.0,upstage/solar-10-7b-instruct-v1-0,new
 lmarena,Seed2.1 Pro Preview,bytedance/seed2-1-pro-preview,new
-lmarena,SmolLM2 1.7B Instruct,unknown/smollm2-1-7b-instruct,new
-lmarena,Snowflake Arctic Instruct,unknown/snowflake-arctic-instruct,new
+lmarena,SmolLM2 1.7B Instruct,huggingface/smollm2-1-7b-instruct,new
+lmarena,Snowflake Arctic Instruct,snowflake/snowflake-arctic-instruct,new
 lmarena,Solar Pro 4,upstage/solar-pro-4,key
 lmarena,Sonar Pro (High),perplexity/sonar,key
 lmarena,Sonar Reasoning Pro (High),perplexity/sonar-reasoning-pro,key
 lmarena,Spark-X2.6,synlan/spark-x2-6,new
 lmarena,StableLM Tuned Alpha 7B,unknown/stablelm-tuned-alpha-7b,key
-lmarena,Starling LM 7B Alpha,unknown/starling-lm-7b-alpha,new
-lmarena,Starling LM 7B Beta,unknown/starling-lm-7b-beta,new
+lmarena,Starling LM 7B Alpha,uc-berkeley/starling-lm-7b-alpha,new
+lmarena,Starling LM 7B Beta,nexusflow/starling-lm-7b-beta,new
 lmarena,Step 5 Preview,stepfun/step-5-preview,key
 lmarena,Step 5 Preview (High),stepfun/step-5-preview,key
 lmarena,Step-1V 32K,stepfun/step-1v-32k,new
@@ -1839,23 +1839,23 @@ lmarena,Step-1o Vision 32K (High Res),stepfun/step-1o-vision-32k-high-res,new
 lmarena,Step-2 16K Exp (202412),stepfun/step-2-16k-exp-202412,new
 lmarena,Step-3,stepfun/step-3,new
 lmarena,Step-3.5-Flash,stepfun/step-3-5-flash,key
-lmarena,StripedHyena Nous 7B,unknown/stripedhyena-nous-7b,new
-lmarena,Trinity Large Preview,unknown/trinity-large-preview,new
+lmarena,StripedHyena Nous 7B,together-ai/stripedhyena-nous-7b,new
+lmarena,Trinity Large Preview,arcee-ai/trinity-large-preview,new
 lmarena,Trinity Large Thinking,arcee-ai/trinity-large-thinking,key
-lmarena,Tulu 2 DPO 70B,unknown/tulu-2-dpo-70b,new
+lmarena,Tulu 2 DPO 70B,allenai-uw/tulu-2-dpo-70b,new
 lmarena,U2 Flash,unisound/u2-flash,new
-lmarena,Vicuna 13B,unknown/vicuna-13b,new
-lmarena,Vicuna 33B,unknown/vicuna-33b,new
-lmarena,Vicuna 7B,unknown/vicuna-7b,new
+lmarena,Vicuna 13B,lmsys/vicuna-13b,new
+lmarena,Vicuna 33B,lmsys/vicuna-33b,new
+lmarena,Vicuna 7B,lmsys/vicuna-7b,new
 lmarena,WizardLM 13B,microsoft/wizardlm-13b,new
 lmarena,WizardLM 70B,microsoft/wizardlm-70b,new
 lmarena,Yi 1.5 34B Chat,01-ai/yi-1-5-34b,key
 lmarena,Yi 34B Chat,01-ai/yi-34b,key
 lmarena,Yi Lightning,01-ai/yi-lightning,key
 lmarena,Yi Vision,zeroone-ai/yi-vision,new
-lmarena,Zephyr 7B Alpha,unknown/zephyr-7b-alpha,new
-lmarena,Zephyr 7B Beta,unknown/zephyr-7b-beta,new
-lmarena,Zephyr ORPO 141B A35B v0.1,unknown/zephyr-orpo-141b-a35b-v0-1,new
+lmarena,Zephyr 7B Alpha,huggingface/zephyr-7b-alpha,new
+lmarena,Zephyr 7B Beta,huggingface/zephyr-7b-beta,new
+lmarena,Zephyr ORPO 141B A35B v0.1,huggingface/zephyr-orpo-141b-a35b-v0-1,new
 lmarena,amazon-nova-experimental-chat (10-09),amazon/amazon-nova-experimental-chat-10-09,new
 lmarena,amazon-nova-experimental-chat (10-20),amazon/amazon-nova-experimental-chat-10-20,new
 lmarena,amazon-nova-experimental-chat (11-10),amazon/amazon-nova-experimental-chat-11-10,new

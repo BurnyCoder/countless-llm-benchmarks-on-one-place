@@ -19,29 +19,29 @@
   },
   "n_benchmarks": 114,
   "n_benchmarks_catalog": 114,
-  "n_cells": 8032,
+  "n_cells": 8045,
   "n_conflict_cells": 18,
-  "n_models": 867,
+  "n_models": 868,
   "n_not_independent_cells": 680,
-  "n_scores": 10979,
+  "n_scores": 10992,
   "n_sources": 3,
-  "n_tie_broken_cells": 175,
-  "n_unresolved_names": 2,
+  "n_tie_broken_cells": 176,
+  "n_unresolved_names": 3,
   "resolution_methods": {
     "alias": 4,
     "group": 233,
-    "key": 405,
+    "key": 404,
     "new": 277,
-    "registry": 1314
+    "registry": 1315
   },
   "sources": {
     "epoch": {
       "as_of": "2026-12-16",
-      "rows": 7648
+      "rows": 7656
     },
     "lmarena": {
-      "as_of": "2026-12-13",
-      "rows": 933
+      "as_of": "2026-12-15",
+      "rows": 938
     },
     "openrouter": {
       "as_of": "2026-12-09",

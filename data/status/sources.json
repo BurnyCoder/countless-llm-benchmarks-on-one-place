@@ -13,7 +13,7 @@
     "last_success": "2026-12-16",
     "license": "CC-BY-4.0",
     "n_benchmarks": 85,
-    "n_models": 1335,
+    "n_models": 1336,
     "name": "Epoch AI Benchmarking Hub",
     "notes": {
       "skipped": {
@@ -24,13 +24,13 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 7648,
+    "rows": 7656,
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
   },
   "lmarena": {
-    "as_of": "2026-12-13",
+    "as_of": "2026-12-15",
     "attribution": "LMArena, 'Arena Leaderboard Dataset', https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -50,15 +50,15 @@
         "agent": "0 non-overall or older rows (categories: later milestone)",
         "document": "0 non-overall or older rows (categories: later milestone)",
         "search": "0 non-overall or older rows (categories: later milestone)",
-        "text_style_control": "10893 non-overall or older rows (categories: later milestone)",
+        "text_style_control": "10959 non-overall or older rows (categories: later milestone)",
         "vision_style_control": "1006 non-overall or older rows (categories: later milestone)",
-        "webdev": "560 non-overall or older rows (categories: later milestone)"
+        "webdev": "567 non-overall or older rows (categories: later milestone)"
       },
       "unmapped": {}
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 935,
+    "rows": 941,
     "status": "ok",
     "terms_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "tier": "A"
