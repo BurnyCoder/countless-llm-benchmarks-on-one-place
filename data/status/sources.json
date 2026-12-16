@@ -1,6 +1,6 @@
 {
   "epoch": {
-    "as_of": "2026-12-14",
+    "as_of": "2026-12-16",
     "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
@@ -9,11 +9,11 @@
     "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-14",
-    "last_success": "2026-12-14",
+    "last_attempt": "2026-12-16",
+    "last_success": "2026-12-16",
     "license": "CC-BY-4.0",
     "n_benchmarks": 85,
-    "n_models": 1328,
+    "n_models": 1335,
     "name": "Epoch AI Benchmarking Hub",
     "notes": {
       "skipped": {
@@ -24,7 +24,7 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 7621,
+    "rows": 7648,
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
@@ -39,8 +39,8 @@
     "forced": null,
     "homepage": "https://arena.ai/leaderboard",
     "id": "lmarena",
-    "last_attempt": "2026-12-14",
-    "last_success": "2026-12-14",
+    "last_attempt": "2026-12-16",
+    "last_success": "2026-12-16",
     "license": "CC-BY-4.0",
     "n_benchmarks": 6,
     "n_models": 541,
@@ -72,7 +72,7 @@
     "error": "missing env: ['OPENROUTER_API_KEY']",
     "homepage": "https://openrouter.ai/rankings",
     "id": "openrouter",
-    "last_attempt": "2026-12-14",
+    "last_attempt": "2026-12-16",
     "last_success": "2026-12-09",
     "license": "CC-BY-4.0",
     "n_benchmarks": 31,

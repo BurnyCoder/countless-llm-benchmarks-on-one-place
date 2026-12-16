@@ -135,6 +135,7 @@ epoch,GPT-6.1 Sol,openai/gpt-6-1-sol,group
 epoch,GPT-6.1 Terra,openai/gpt-6-1-terra,group
 epoch,GPT-6.2 Astra,openai/gpt-6-2-astra,group
 epoch,GPT-6.2 Sol,openai/gpt-6-2-sol,group
+epoch,GPT-6.3 Astra,openai/gpt-6-3-astra,group
 epoch,Gemini 1.5 Flash (May 2024),google/gemini-1-5-flash-may-2024,group
 epoch,Gemini 1.5 Flash (Sep 2024),google/gemini-1-5-flash-sep-2024,group
 epoch,Gemini 1.5 Pro (May 2024),google/gemini-1-5-pro-may-2024,group
@@ -402,6 +403,7 @@ epoch,T5-3B,google/t5-3b,registry
 epoch,T5-Base,unknown/t5-base,registry
 epoch,T5-Large,unknown/t5-large,registry
 epoch,T5-Small,unknown/t5-small,registry
+epoch,Tencent Hy4,tencent/tencent-hy4,group
 epoch,TimeMarker,unknown/timemarker,registry
 epoch,VITA,unknown/vita,registry
 epoch,VITA-1.5,unknown/vita-1-5,registry
@@ -1000,7 +1002,12 @@ epoch,gpt-6.2-sol_max,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_medium,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_unknown,openai/gpt-6-2-sol,registry
 epoch,gpt-6.2-sol_xhigh,openai/gpt-6-2-sol,registry
+epoch,gpt-6.3-astra_high,openai/gpt-6-3-astra,registry
+epoch,gpt-6.3-astra_low,openai/gpt-6-3-astra,registry
 epoch,gpt-6.3-astra_max,openai/gpt-6-3-astra,registry
+epoch,gpt-6.3-astra_medium,openai/gpt-6-3-astra,registry
+epoch,gpt-6.3-astra_unknown,openai/gpt-6-3-astra,registry
+epoch,gpt-6.3-astra_xhigh,openai/gpt-6-3-astra,registry
 epoch,gpt-j-6b,eleutherai/gpt-j-6b,registry
 epoch,gpt-neo-2.7B,eleutherai/gpt-neo-2-7b,registry
 epoch,gpt-neox-20b,eleutherai/gpt-neox-20b,registry

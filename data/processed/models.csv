@@ -149,7 +149,7 @@ deepseek/deepseek-v3-2-exp,DeepSeek-V3.2-Exp,deepseek,DeepSeek,2025-09-29,True,D
 deepseek/deepseek-v3-2-speciale,DeepSeek-V3.2-Speciale,deepseek,DeepSeek,2025-12-01,True,DeepSeek-V3.2-Speciale,3,3,epoch|openrouter
 deepseek/deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,DeepSeek,2025-03-24,True,DeepSeek-V3-0324|chutes/DeepSeek-V3-0324|deepseek/deepseek-chat-v3-0324,16,16,epoch|lmarena|openrouter
 deepseek/deepseek-v4-1-flash,DeepSeek V4.1 Flash,deepseek,DeepSeek,2026-09-09,True,deepseek-v4.1-flash_high|deepseek-v4.1-flash_low|deepseek-v4.1-flash_max|deepseek-v4.1-flash_none|deepseek-v4.1-flash_unknown|deepseek/deepseek-v4.1-flash-20260910,30,30,epoch|lmarena|openrouter
-deepseek/deepseek-v4-1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,2026-10-17,True,deepseek-v4.1-flash-1017_high|deepseek-v4.1-flash-1017_low|deepseek-v4.1-flash-1017_max|deepseek-v4.1-flash-1017_medium|deepseek-v4.1-flash-1017_none|deepseek-v4.1-flash-1017_unknown|deepseek/deepseek-v4.1-flash-20261017,36,36,epoch|lmarena|openrouter
+deepseek/deepseek-v4-1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,2026-10-17,True,deepseek-v4.1-flash-1017_high|deepseek-v4.1-flash-1017_low|deepseek-v4.1-flash-1017_max|deepseek-v4.1-flash-1017_medium|deepseek-v4.1-flash-1017_none|deepseek-v4.1-flash-1017_unknown|deepseek/deepseek-v4.1-flash-20261017,37,37,epoch|lmarena|openrouter
 deepseek/deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-flash_high|deepseek-v4-flash_max|deepseek-v4-flash_none|deepseek-v4-flash_unknown,10,10,epoch|lmarena
 deepseek/deepseek-v4-flash-0423,DeepSeek V4 Flash 0423,deepseek,deepseek,,True,deepseek/deepseek-v4-flash-20260423,11,11,openrouter
 deepseek/deepseek-v4-flash-0731,DeepSeek V4 Flash 0731,deepseek,DeepSeek,2026-07-31,True,deepseek-v4-flash-0731_high|deepseek-v4-flash-0731_low|deepseek-v4-flash-0731_max|deepseek-v4-flash-0731_none|deepseek-v4-flash-0731_unknown|deepseek/deepseek-v4-flash-20260731,33,33,epoch|openrouter
@@ -331,7 +331,7 @@ meta/muse-spark-1-1,Muse Spark 1.1,meta,Meta AI,2026-07-09,False,meta/muse-spark
 meta/muse-spark-1-2,Muse Spark 1.2,meta,Meta AI,2026-08-05,False,meta/muse-spark-1.2-20260805|muse-spark-1.2|muse-spark-1.2_xhigh,25,25,epoch|lmarena|openrouter
 meta/muse-spark-1-3,Muse Spark 1.3,meta,Meta AI,2026-09-02,False,meta/muse-spark-1.3-20260902|muse-spark-1.3_high|muse-spark-1.3_low|muse-spark-1.3_max|muse-spark-1.3_medium|muse-spark-1.3_minimal|muse-spark-1.3_unknown|muse-spark-1.3_xhigh,42,42,epoch|lmarena|openrouter
 meta/muse-spark-open,Muse Spark Open,meta,Meta AI,2026-10-15,True,Muse-Spark-Open-816B-A42B_high|Muse-Spark-Open-816B-A42B_low|Muse-Spark-Open-816B-A42B_medium|Muse-Spark-Open-816B-A42B_unknown|Muse-Spark-Open-816B-A42B_xhigh|meta/muse-spark-open-20261015,29,29,epoch|lmarena|openrouter
-meta/muse-wonder,Muse Wonder,meta,Meta AI,2026-10-12,False,meta/muse-wonder-20261012|muse-wonder-1.0_high|muse-wonder-1.0_low|muse-wonder-1.0_max|muse-wonder-1.0_medium|muse-wonder-1.0_minimal|muse-wonder-1.0_unknown|muse-wonder-1.0_xhigh,38,38,epoch|lmarena|openrouter
+meta/muse-wonder,Muse Wonder,meta,Meta AI,2026-10-12,False,meta/muse-wonder-20261012|muse-wonder-1.0_high|muse-wonder-1.0_low|muse-wonder-1.0_max|muse-wonder-1.0_medium|muse-wonder-1.0_minimal|muse-wonder-1.0_unknown|muse-wonder-1.0_xhigh,39,39,epoch|lmarena|openrouter
 meta/muse-wonder-full,Muse Wonder Full,meta,meta,,,Muse Wonder Full (Max),2,2,lmarena
 meta/opt-1-3b,OPT-1.3B,meta,Meta AI,2022-05-11,True,opt-1.3b,6,0,epoch
 meta/opt-175b,OPT-175B,meta,Meta AI,2022-05-02,True,opt-175b,3,3,epoch
@@ -522,7 +522,7 @@ openai/gpt-6-1-sol,GPT-6.1 Sol,openai,OpenAI,2026-09-29,False,gpt-6.1-sol_high|g
 openai/gpt-6-1-terra,GPT-6.1 Terra,openai,OpenAI,2026-10-26,False,gpt-6.1-terra_high|gpt-6.1-terra_low|gpt-6.1-terra_max|gpt-6.1-terra_medium|gpt-6.1-terra_none|gpt-6.1-terra_unknown|gpt-6.1-terra_xhigh|openai/gpt-6.1-terra-20261026,36,36,epoch|lmarena|openrouter
 openai/gpt-6-2-astra,GPT-6.2 Astra,openai,OpenAI,2026-11-17,False,gpt-6.2-astra_high|gpt-6.2-astra_low|gpt-6.2-astra_max|gpt-6.2-astra_medium|gpt-6.2-astra_promax|gpt-6.2-astra_unknown|gpt-6.2-astra_xhigh|openai/gpt-6.2-astra-20261117|openai/gpt-6.2-astra-pro-20261117,38,38,epoch|lmarena|openrouter
 openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh|openai/gpt-6.2-sol-20261117,37,37,epoch|lmarena|openrouter
-openai/gpt-6-3-astra,GPT-6.3 Astra,openai,OpenAI,2026-12-11,False,gpt-6.3-astra_high|gpt-6.3-astra_low|gpt-6.3-astra_max|gpt-6.3-astra_medium|gpt-6.3-astra_unknown|gpt-6.3-astra_xhigh,3,3,epoch|lmarena
+openai/gpt-6-3-astra,GPT-6.3 Astra,openai,OpenAI,2026-12-11,False,gpt-6.3-astra_high|gpt-6.3-astra_low|gpt-6.3-astra_max|gpt-6.3-astra_medium|gpt-6.3-astra_unknown|gpt-6.3-astra_xhigh,19,19,epoch|lmarena
 openai/gpt-6-astra,GPT-6 Astra,openai,OpenAI,2026-09-03,False,gpt-6-astra_high|gpt-6-astra_low|gpt-6-astra_max|gpt-6-astra_medium|gpt-6-astra_none|gpt-6-astra_promax|gpt-6-astra_unknown|gpt-6-astra_xhigh|openai/gpt-6-astra-20260903|openai/gpt-6-astra-pro-20260903,55,55,epoch|lmarena|openrouter
 openai/gpt-6-luna,GPT-6 Luna,openai,OpenAI,2026-09-22,False,gpt-6-luna_high|gpt-6-luna_low|gpt-6-luna_max|gpt-6-luna_medium|gpt-6-luna_none|gpt-6-luna_unknown|gpt-6-luna_xhigh|openai/gpt-6-luna-20260922,41,41,epoch|lmarena|openrouter
 openai/gpt-6-luna-decisions,GPT-6 Luna Decisions,openai,OpenAI,2026-09-22,False,gpt-6-luna-decisions,1,1,openrouter
@@ -684,7 +684,7 @@ tencent/hy3-preview,Hy3 preview,tencent,tencent,,,Hy3 preview,2,2,lmarena
 tencent/hy3-preview-20260421,Hy3-preview,tencent,tencent,,,tencent/hy3-preview-20260421,1,1,openrouter
 tencent/hy4,Hy4,tencent,tencent,,True,tencent/hy4-20261104,18,18,lmarena|openrouter
 tencent/hy4-flash,Hy4 flash,tencent,tencent,,True,tencent/hy4-flash-20261116,12,12,openrouter
-tencent/tencent-hy4,Tencent Hy4,tencent,Tencent,2026-11-04,True,hy4-fp8-modal_high|hy4-fp8-modal_none|hy4-fp8-modal_unknown,8,8,epoch
+tencent/tencent-hy4,Tencent Hy4,tencent,Tencent,2026-11-04,True,hy4-fp8-modal_high|hy4-fp8-modal_none|hy4-fp8-modal_unknown,9,9,epoch
 tencent/tencent-hy4-preview,Tencent Hy4 preview,tencent,Tencent,2026-08-28,True,hy4-preview_unknown,5,5,epoch|lmarena|openrouter
 thinkingmachines/inkling,Inkling,thinkingmachines,Thinking Machines,2026-07-15,True,Inkling|Inkling_high|Inkling_xhigh|thinkingmachines/inkling-20260715,42,42,epoch|lmarena|openrouter
 thinkingmachines/inkling-2-mini,Inkling 2 Mini,thinkingmachines,Thinking Machines,2026-11-20,True,inkling-2-mini_high|inkling-2-mini_low|inkling-2-mini_medium|inkling-2-mini_minimal|inkling-2-mini_unknown|inkling-2-mini_xhigh|thinkingmachines/inkling-2-mini-20261120,24,24,epoch|lmarena|openrouter
