@@ -1,11 +1,11 @@
 {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "categories": {
     "agent": 10,
     "composite-index": 12,
     "computer-use": 2,
     "conceptual-reasoning": 6,
-    "games": 7,
+    "games": 8,
     "human-preference": 5,
     "language-understanding": 8,
     "long-context": 4,
@@ -17,27 +17,27 @@
     "world-knowledge": 3,
     "writing-creativity": 1
   },
-  "n_benchmarks": 114,
-  "n_benchmarks_catalog": 114,
-  "n_cells": 8045,
+  "n_benchmarks": 115,
+  "n_benchmarks_catalog": 115,
+  "n_cells": 8072,
   "n_conflict_cells": 18,
   "n_models": 868,
   "n_not_independent_cells": 680,
-  "n_scores": 10992,
+  "n_scores": 11019,
   "n_sources": 3,
   "n_tie_broken_cells": 176,
   "n_unresolved_names": 3,
   "resolution_methods": {
     "alias": 4,
-    "group": 233,
+    "group": 234,
     "key": 404,
     "new": 277,
     "registry": 1315
   },
   "sources": {
     "epoch": {
-      "as_of": "2026-12-16",
-      "rows": 7656
+      "as_of": "2026-12-17",
+      "rows": 7683
     },
     "lmarena": {
       "as_of": "2026-12-15",
@@ -49,6 +49,7 @@
     }
   },
   "uncurated_benchmarks": [
-    "critpt-v2"
+    "critpt-v2",
+    "mazebench"
   ]
 }

@@ -170,6 +170,7 @@ epoch,Gemma 2B,google/gemma-2b,group
 epoch,Gemma 3 27B,google/gemma-3-27b,group
 epoch,Gemma 4 26B A4B,google/gemma-4-26b-a4b,group
 epoch,Gemma 4 31B IT,google/gemma-4-31b-it,group
+epoch,Gemma 4 31B IT QAT,google/gemma-4-31b-it-qat,group
 epoch,Gemma 7B,google/gemma-7b,group
 epoch,Gopher (280B),google/gopher-280b,registry
 epoch,Grok 3,x-ai/grok-3,group
