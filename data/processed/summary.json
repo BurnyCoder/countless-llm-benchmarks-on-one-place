@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "categories": {
     "agent": 10,
     "composite-index": 12,
@@ -19,29 +19,29 @@
   },
   "n_benchmarks": 115,
   "n_benchmarks_catalog": 115,
-  "n_cells": 8072,
+  "n_cells": 8081,
   "n_conflict_cells": 18,
   "n_models": 868,
   "n_not_independent_cells": 680,
-  "n_scores": 11019,
+  "n_scores": 11028,
   "n_sources": 3,
-  "n_tie_broken_cells": 176,
+  "n_tie_broken_cells": 172,
   "n_unresolved_names": 3,
   "resolution_methods": {
     "alias": 4,
     "group": 234,
-    "key": 404,
+    "key": 406,
     "new": 277,
-    "registry": 1315
+    "registry": 1316
   },
   "sources": {
     "epoch": {
-      "as_of": "2026-12-17",
-      "rows": 7683
+      "as_of": "2026-12-18",
+      "rows": 7695
     },
     "lmarena": {
-      "as_of": "2026-12-15",
-      "rows": 938
+      "as_of": "2026-12-17",
+      "rows": 935
     },
     "openrouter": {
       "as_of": "2026-12-09",

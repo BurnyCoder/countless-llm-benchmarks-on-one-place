@@ -833,6 +833,7 @@ epoch,glm-5.3_unknown,z-ai/glm-5-3,registry
 epoch,glm-5.4_high,z-ai/glm-5-4,registry
 epoch,glm-5.4_low,z-ai/glm-5-4,registry
 epoch,glm-5.4_max,z-ai/glm-5-4,registry
+epoch,glm-5.4_unknown,z-ai/glm-5-4,registry
 epoch,gpt-3.5-turbo-0125,openai/gpt-3-5-turbo-jan-2024,registry
 epoch,gpt-3.5-turbo-0613,openai/gpt-3-5-turbo-jun-2023,registry
 epoch,gpt-3.5-turbo-1106,openai/gpt-3-5-turbo-nov-2023,registry
@@ -1529,6 +1530,7 @@ lmarena,GPT-6.1 Terra (Medium),openai/gpt-6-1-terra,key
 lmarena,GPT-6.2 Astra (Max),openai/gpt-6-2-astra,key
 lmarena,GPT-6.2 Sol (Max),openai/gpt-6-2-sol,key
 lmarena,GPT-6.3 Astra (Max),openai/gpt-6-3-astra,key
+lmarena,GPT-6.3 Astra (Medium),openai/gpt-6-3-astra,key
 lmarena,GPT4All 13B Snoozy,nomic-ai/gpt4all-13b-snoozy,new
 lmarena,Gemini 1.5 Flash (001),google/gemini-1-5-flash-may-2024,key
 lmarena,Gemini 1.5 Flash (002),google/gemini-1-5-flash-sep-2024,key
@@ -1723,6 +1725,7 @@ lmarena,Molmo 2 8B,allenai/molmo-2-8b,new
 lmarena,Molmo 72B (0924),allenai/molmo-72b-0924,new
 lmarena,Molmo 7B-D (0924),allenai/molmo-7b-d-0924,new
 lmarena,Muse Ember (Max),meta/muse-ember,key
+lmarena,Muse Ember 1.0 (Max),meta/muse-ember,key
 lmarena,Muse Ember 1.1 (Max),meta/muse-ember-1-1,key
 lmarena,Muse Glimmer,meta/muse-glimmer,key
 lmarena,Muse Spark,meta/muse-spark,key

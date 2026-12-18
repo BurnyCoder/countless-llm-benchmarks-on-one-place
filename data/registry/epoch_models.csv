@@ -190,11 +190,11 @@ epoch,Qwen3-30B-A3B_none,Qwen3-30B-A3B,,Alibaba,2025-04-29,Open weights (unrestr
 epoch,Qwen3-32B,Qwen3-32B,,Alibaba,2025-04-28,Open weights (unrestricted)
 epoch,Qwen3-32B_none,Qwen3-32B,,Alibaba,2025-04-29,Open weights (unrestricted)
 epoch,Qwen3-Coder-480B-A35B-Instruct,Qwen3-Coder-480B-A35B,,Alibaba,2025-07-31,Open weights (unrestricted)
-epoch,Qwen4-35B-A3B_high,Qwen4-35B-A3B,Qwen4-35B-A3B (high),Alibaba,2026-12-04,
-epoch,Qwen4-35B-A3B_low,Qwen4-35B-A3B,Qwen4-35B-A3B (low),Alibaba,2026-12-04,
-epoch,Qwen4-35B-A3B_none,Qwen4-35B-A3B,Qwen4-35B-A3B (none),Alibaba,2026-12-04,
-epoch,Qwen4-35B-A3B_unknown,Qwen4-35B-A3B,Qwen4-35B-A3B (unknown),Alibaba,2026-12-04,
-epoch,Qwen4-35B-A3B_xhigh,Qwen4-35B-A3B,Qwen4-35B-A3B (xhigh),Alibaba,2026-12-04,
+epoch,Qwen4-35B-A3B_high,Qwen4-35B-A3B,Qwen4-35B-A3B (high),Alibaba,2026-12-04,Open weights (unrestricted)
+epoch,Qwen4-35B-A3B_low,Qwen4-35B-A3B,Qwen4-35B-A3B (low),Alibaba,2026-12-04,Open weights (unrestricted)
+epoch,Qwen4-35B-A3B_none,Qwen4-35B-A3B,Qwen4-35B-A3B (none),Alibaba,2026-12-04,Open weights (unrestricted)
+epoch,Qwen4-35B-A3B_unknown,Qwen4-35B-A3B,Qwen4-35B-A3B (unknown),Alibaba,2026-12-04,Open weights (unrestricted)
+epoch,Qwen4-35B-A3B_xhigh,Qwen4-35B-A3B,Qwen4-35B-A3B (xhigh),Alibaba,2026-12-04,Open weights (unrestricted)
 epoch,RedPajama-INCITE-7B-Base,RedPajama-INCITE-7B-Base,,,2023-05-04,
 epoch,Ring-2.6-1T,Ring-2.6-1T,Ring-2.6-1T,Ant Group,2026-05-14,Open weights (unrestricted)
 epoch,ST-LLM,ST-LLM,,,2024-03-28,
@@ -1031,6 +1031,14 @@ epoch,mimo-v2.6-flash,MiMo-V2.6 Flash,MiMo-V2.6 Flash,Xiaomi Corp,2026-09-21,Ope
 epoch,mimo-v2.6-pro,MiMo-V2.6 Pro,MiMo-V2.6 Pro,Xiaomi Corp,2026-09-21,Open weights (unrestricted)
 epoch,ministral-3b-2410,Ministral 3B,,Mistral AI,2024-10-16,API access
 epoch,ministral-8b-2410,Ministral 8B,,Mistral AI,2024-10-16,Open weights (non-commercial)
+epoch,mistral-5-0-flash_high,Mistral 5 Flash Preview,Mistral 5 Flash Preview (high),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-flash_low,Mistral 5 Flash Preview,Mistral 5 Flash Preview (low),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-flash_max,Mistral 5 Flash Preview,Mistral 5 Flash Preview (max),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-flash_unknown,Mistral 5 Flash Preview,Mistral 5 Flash Preview (unknown),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-nano_high,Mistral 5 Nano Preview,Mistral 5 Nano Preview (high),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-nano_low,Mistral 5 Nano Preview,Mistral 5 Nano Preview (low),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-nano_max,Mistral 5 Nano Preview,Mistral 5 Nano Preview (max),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
+epoch,mistral-5-0-nano_unknown,Mistral 5 Nano Preview,Mistral 5 Nano Preview (unknown),"Mistral AI,Nvidia",2026-12-17,Open weights (restricted use)
 epoch,mistral-large-2402,Mistral Large,,Mistral AI,2024-02-26,API access
 epoch,mistral-large-2407,Mistral Large 2 (Jul 2024),,Mistral AI,2024-07-24,Open weights (non-commercial)
 epoch,mistral-large-2411,Mistral Large 2 (Nov 2024),,Mistral AI,2024-11-18,Open weights (non-commercial)
@@ -1210,18 +1218,18 @@ epoch,qwen3.5-397b-a17b_none,Qwen3.5 397B-A17B,Qwen3.5 397B-A17B,Alibaba,2026-02
 epoch,qwen3.5-4b_none,Qwen3.5-4B,,Alibaba,2026-02-24,Open weights (restricted use)
 epoch,qwen3.5-9B,Qwen3.5-9B,Qwen3.5 9B,Alibaba,2026-02-24,Open weights (restricted use)
 epoch,qwen3.5-9B_none,Qwen3.5-9B,Qwen3.5 9B,Alibaba,2026-02-24,Open weights (restricted use)
-epoch,qwen3.5-flash,Qwen 3.5 Flash (hosted 35B-A3B),Qwen3.5 Flash,Alibaba,2026-02-25,
-epoch,qwen3.5-flash_none,Qwen 3.5 Flash (hosted 35B-A3B),Qwen3.5 Flash,Alibaba,2026-02-25,
-epoch,qwen3.5-plus,Qwen 3.5 Plus (hosted 397B-A17B),Qwen3.5 Plus,Alibaba,2026-02-16,
-epoch,qwen3.5-plus_none,Qwen 3.5 Plus (hosted 397B-A17B),Qwen3.5 Plus,Alibaba,2026-02-16,
+epoch,qwen3.5-flash,Qwen 3.5 Flash (hosted 35B-A3B),Qwen3.5 Flash,Alibaba,2026-02-25,API access
+epoch,qwen3.5-flash_none,Qwen 3.5 Flash (hosted 35B-A3B),Qwen3.5 Flash,Alibaba,2026-02-25,API access
+epoch,qwen3.5-plus,Qwen 3.5 Plus (hosted 397B-A17B),Qwen3.5 Plus,Alibaba,2026-02-16,API access
+epoch,qwen3.5-plus_none,Qwen 3.5 Plus (hosted 397B-A17B),Qwen3.5 Plus,Alibaba,2026-02-16,API access
 epoch,qwen3.6-27b,Qwen3.6 27B,Qwen3.6 27B,Alibaba,2026-04-22,Open weights (unrestricted)
 epoch,qwen3.6-27b_none,Qwen3.6 27B,Qwen3.6 27B,Alibaba,2026-04-22,Open weights (unrestricted)
 epoch,qwen3.6-35b-a3b,Qwen 3.6 35B-A3B,Qwen3.6 35B-A3B,Alibaba,2026-04-14,Open weights (unrestricted)
 epoch,qwen3.6-35b-a3b_none,Qwen 3.6 35B-A3B,Qwen3.6 35B-A3B,Alibaba,2026-04-14,Open weights (unrestricted)
-epoch,qwen3.6-flash,Qwen 3.6 Flash,Qwen 3.6 Flash (2026-04-16),Alibaba,2026-04-27,
-epoch,qwen3.6-flash_none,Qwen 3.6 Flash,Qwen 3.6 Flash (2026-04-16),Alibaba,2026-04-27,
-epoch,qwen3.6-max-preview,Qwen 3.6 Max (Preview),Qwen 3.6 Max (Preview),Alibaba,2026-04-20,
-epoch,qwen3.6-max-preview_none,Qwen 3.6 Max (Preview),Qwen 3.6 Max (Preview),Alibaba,2026-04-20,
+epoch,qwen3.6-flash,Qwen 3.6 Flash,Qwen 3.6 Flash (2026-04-16),Alibaba,2026-04-27,API access
+epoch,qwen3.6-flash_none,Qwen 3.6 Flash,Qwen 3.6 Flash (2026-04-16),Alibaba,2026-04-27,API access
+epoch,qwen3.6-max-preview,Qwen 3.6 Max (Preview),Qwen 3.6 Max (Preview),Alibaba,2026-04-20,API access
+epoch,qwen3.6-max-preview_none,Qwen 3.6 Max (Preview),Qwen 3.6 Max (Preview),Alibaba,2026-04-20,API access
 epoch,qwen3.6-plus,Qwen 3.6 Plus,Qwen 3.6 Plus (2026-04-02),Alibaba,2026-03-31,API access
 epoch,qwen3.6-plus_none,Qwen 3.6 Plus,Qwen 3.6 Plus (2026-04-02),Alibaba,2026-03-31,API access
 epoch,qwen3.7-flash,Qwen3.7 Flash,Qwen3.7 Flash,Alibaba,2026-07-27,API access
