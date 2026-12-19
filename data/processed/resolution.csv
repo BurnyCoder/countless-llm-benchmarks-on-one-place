@@ -269,6 +269,7 @@ epoch,MiniMax-M2.5,minimax/minimax-m2-5,registry
 epoch,MiniMax-M2.7,minimax/minimax-m2-7,registry
 epoch,MiniMax-M3,minimax/minimax-m3,registry
 epoch,MiniMax-M3_none,minimax/minimax-m3,registry
+epoch,Mistral 5 Flash Preview,mistralai/mistral-5-flash-preview,group
 epoch,Mistral 7B v0.1,mistralai/mistral-7b-v0-1,group
 epoch,Mistral Large,mistralai/mistral-large,group
 epoch,Mistral Large 2 (Jul 2024),mistralai/mistral-large-2-jul-2024,group
@@ -1124,6 +1125,8 @@ epoch,mimo-v2.6-flash,xiaomi/mimo-v2-6-flash,registry
 epoch,mimo-v2.6-pro,xiaomi/mimo-v2-6-pro,registry
 epoch,ministral-3b-2410,mistralai/ministral-3b,registry
 epoch,ministral-8b-2410,mistralai/ministral-8b,registry
+epoch,mistral-5-0-flash_max,mistralai/mistral-5-flash-preview,registry
+epoch,mistral-5-0-nano_max,mistralai/mistral-5-nano-preview,registry
 epoch,mistral-large-2402,mistralai/mistral-large,registry
 epoch,mistral-large-2407,mistralai/mistral-large-2-jul-2024,registry
 epoch,mistral-large-2411,mistralai/mistral-large-2-nov-2024,registry
@@ -1564,6 +1567,7 @@ lmarena,Gemini 4 Carbon (High),google/gemini-4-carbon,key
 lmarena,Gemini 4 Hydrogen (xHigh),google/gemini-4-hydrogen,key
 lmarena,Gemini 4 Neon (xHigh),google/gemini-4-neon,key
 lmarena,Gemini Advanced (0514),google/gemini-advanced-0514,new
+lmarena,Gemini Helium (xHigh),google/gemini-helium,new
 lmarena,Gemini Pro,google/gemini-pro,new
 lmarena,Gemini Pro (Dev API),google/gemini-pro-dev-api,new
 lmarena,Gemma 1.1 2B IT,google/gemma-1-1-2b-it,new
@@ -1705,6 +1709,8 @@ lmarena,MiniMax-M3,minimax/minimax-m3,key
 lmarena,MiniMax-M3.1-Flash,minimax/minimax-m3-1-flash,key
 lmarena,MiniMax-M4,minimax/minimax-m4,key
 lmarena,Ministral 8B (2410),mistralai/ministral-8b,key
+lmarena,Mistral 5 Flash (max),mistralai/mistral-5-flash,new
+lmarena,Mistral 5 Nano (max),mistralai/mistral-5-nano,new
 lmarena,Mistral 7B Instruct,mistralai/mistral-7b-instruct,new
 lmarena,Mistral 7B Instruct v0.2,mistralai/mistral-7b-v0-2,key
 lmarena,Mistral Large (2402),mistralai/mistral-large,key
@@ -1724,7 +1730,6 @@ lmarena,Mixtral 8x7B Instruct v0.1,mistralai/mixtral-8x7b,key
 lmarena,Molmo 2 8B,allenai/molmo-2-8b,new
 lmarena,Molmo 72B (0924),allenai/molmo-72b-0924,new
 lmarena,Molmo 7B-D (0924),allenai/molmo-7b-d-0924,new
-lmarena,Muse Ember (Max),meta/muse-ember,key
 lmarena,Muse Ember 1.0 (Max),meta/muse-ember,key
 lmarena,Muse Ember 1.1 (Max),meta/muse-ember-1-1,key
 lmarena,Muse Glimmer,meta/muse-glimmer,key
@@ -1825,6 +1830,7 @@ lmarena,Reka Flash 21B (20240226),reka-ai/reka-flash-21b-20240226,new
 lmarena,"Reka Flash 21B (Online, 20240226)",reka-ai/reka-flash-21b-online-20240226,new
 lmarena,Ring-flash-2.0,ant-group/ring-flash-2-0,new
 lmarena,SOLAR 10.7B Instruct v1.0,upstage/solar-10-7b-instruct-v1-0,new
+lmarena,Seed-2.2-turbo,bytedance/seed-2-2-turbo,new
 lmarena,Seed2.1 Pro Preview,bytedance/seed2-1-pro-preview,new
 lmarena,SmolLM2 1.7B Instruct,huggingface/smollm2-1-7b-instruct,new
 lmarena,Snowflake Arctic Instruct,snowflake/snowflake-arctic-instruct,new

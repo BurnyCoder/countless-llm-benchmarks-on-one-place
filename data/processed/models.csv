@@ -26,7 +26,7 @@ allenai/olmo-3-32b-think,Olmo 3 32B Think,allenai,allenai,,,Olmo 3 32B Think,1,1
 allenai/olmo-3-32b-think-20251121,Olmo 3 32B Think,allenai,allenai,,,allenai/olmo-3-32b-think-20251121,1,1,openrouter
 allenai/olmo-3-7b-think-20251121,Olmo 3 7B Think,allenai,allenai,,,allenai/olmo-3-7b-think-20251121,1,1,openrouter
 allenai/olmo-7b-instruct,OLMo 7B Instruct,allenai,allenai,,,OLMo 7B Instruct|allenai/olmo-7b-instruct,2,2,lmarena|openrouter
-amazon/amazon-ergo,Amazon Ergo,amazon,Amazon,2026-12-01,True,Ergo|amazon/ergo-1.0-20261201,20,20,epoch|lmarena|openrouter
+amazon/amazon-ergo,Amazon Ergo,amazon,Amazon,2026-12-01,True,Ergo|amazon/ergo-1.0-20261201,22,22,epoch|lmarena|openrouter
 amazon/amazon-nova-2-lite,Amazon Nova 2 Lite,amazon,amazon,,,Amazon Nova 2 Lite,1,1,lmarena
 amazon/amazon-nova-experimental-chat-10-09,amazon-nova-experimental-chat,amazon,amazon,,,amazon-nova-experimental-chat (10-09),1,1,lmarena
 amazon/amazon-nova-experimental-chat-10-20,amazon-nova-experimental-chat,amazon,amazon,,,amazon-nova-experimental-chat (10-20),1,1,lmarena
@@ -107,6 +107,7 @@ bytedance/doubao-seed-2-0-pro,Doubao-Seed-2.0 Pro,bytedance,ByteDance,2026-02-14
 bytedance/doubao-seed-2-1-pro,Doubao Seed 2.1 Pro,bytedance,ByteDance,2026-06-23,False,doubao-seed-2.1-pro-260628_high|doubao-seed-2.1-pro-260628_low|doubao-seed-2.1-pro-260628_medium|doubao-seed-2.1-pro-260628_none|doubao-seed-2.1-pro-260628_unknown,4,4,epoch
 bytedance/doubao-seed-2-1-turbo,Doubao Seed 2.1 Turbo,bytedance,ByteDance,2026-06-23,False,doubao-seed-2.1-turbo-260628_high|doubao-seed-2.1-turbo-260628_low|doubao-seed-2.1-turbo-260628_medium|doubao-seed-2.1-turbo-260628_none|doubao-seed-2.1-turbo-260628_unknown,4,4,epoch
 bytedance/doubao-seed-evolving-nov-2026,Doubao Seed Evolving (Nov 2026),bytedance,ByteDance,2026-11-02,False,doubao-seed-evolving_high|doubao-seed-evolving_low|doubao-seed-evolving_medium|doubao-seed-evolving_none|doubao-seed-evolving_unknown,4,4,epoch
+bytedance/seed-2-2-turbo,Seed-2.2-turbo,bytedance,bytedance,,,Seed-2.2-turbo,1,1,lmarena
 bytedance/seed2-1-pro-preview,Seed2.1 Pro Preview,bytedance,bytedance,,,Seed2.1 Pro Preview,1,1,lmarena
 bytedance/video-salmonn-2-plus,video-SALMONN 2+,bytedance,ByteDance,2025-06-18,,video-SALMONN-2plus,1,1,epoch
 cerebras-systems/cerebras-gpt-13b,Cerebras-GPT-13B,cerebras-systems,Cerebras Systems,2023-03-20,True,Cerebras-GPT-13B,8,1,epoch
@@ -215,6 +216,7 @@ google/gemini-4-hydrogen,Gemini 4 Hydrogen,google,Google DeepMind,2026-11-12,Fal
 google/gemini-4-neon,Gemini 4 Neon,google,Google DeepMind,2026-11-18,False,gemini-4-neon_high|gemini-4-neon_low|gemini-4-neon_medium|gemini-4-neon_unknown|gemini-4-neon_xhigh|google/gemini-4-neon-20261118,47,47,epoch|lmarena|openrouter
 google/gemini-advanced-0514,Gemini Advanced,google,google,,,Gemini Advanced (0514),1,1,lmarena
 google/gemini-decision-1-20261111,Gemini Decision 1,google,google,,,google/gemini-decision-1-20261111,1,1,openrouter
+google/gemini-helium,Gemini Helium,google,google,,,Gemini Helium (xHigh),3,3,lmarena
 google/gemini-pro,Gemini Pro,google,google,,,Gemini Pro,1,1,lmarena
 google/gemini-pro-dev-api,Gemini Pro (Dev API),google,google,,,Gemini Pro (Dev API),1,1,lmarena
 google/gemini-robotics-er-1-6,Gemini Robotics-ER 1.6,google,Google DeepMind,2026-04-14,False,gemini-robotics-er-1.6-preview,1,1,epoch
@@ -404,6 +406,10 @@ mistralai/ministral-3-3b-2512,Ministral 3 3B 2512,mistralai,mistralai,,True,mist
 mistralai/ministral-3-8b-2512,Ministral 3 8B 2512,mistralai,mistralai,,True,mistralai/ministral-8b-2512,6,6,openrouter
 mistralai/ministral-3b,Ministral 3B,mistralai,Mistral AI,2024-10-16,False,Ministral-3B|ministral-3b-2410,4,4,epoch
 mistralai/ministral-8b,Ministral 8B,mistralai,Mistral AI,2024-10-16,True,Ministral-8B-Instruct-2410|ministral-8b-2410,4,4,epoch|lmarena
+mistralai/mistral-5-flash,Mistral 5 Flash,mistralai,mistral,,,Mistral 5 Flash (max),1,1,lmarena
+mistralai/mistral-5-flash-preview,Mistral 5 Flash Preview,mistralai,Mistral AI,2026-12-17,True,mistral-5-0-flash_high|mistral-5-0-flash_low|mistral-5-0-flash_max|mistral-5-0-flash_unknown,8,8,epoch
+mistralai/mistral-5-nano,Mistral 5 Nano,mistralai,mistral,,,Mistral 5 Nano (max),1,1,lmarena
+mistralai/mistral-5-nano-preview,Mistral 5 Nano Preview,mistralai,Mistral AI,2026-12-17,True,mistral-5-0-nano_high|mistral-5-0-nano_low|mistral-5-0-nano_max|mistral-5-0-nano_unknown,1,1,epoch
 mistralai/mistral-7b-instruct,Mistral 7B Instruct,mistralai,mistral,,,Mistral 7B Instruct,1,1,lmarena
 mistralai/mistral-7b-v0-1,Mistral 7B v0.1,mistralai,Mistral AI,2023-09-27,True,Mistral-7B-Instruct-v0.1|Mistral-7B-v0.1,12,4,epoch
 mistralai/mistral-7b-v0-2,Mistral 7B v0.2,mistralai,Mistral AI,2023-12-11,True,Mistral-7B-Instruct-v0.2,5,1,epoch|lmarena
