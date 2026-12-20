@@ -726,7 +726,7 @@ tencent/hy3-preview,Hy3 preview,tencent,tencent,,,Hy3 preview,2,2,lmarena
 tencent/hy3-preview-20260421,Hy3-preview,tencent,tencent,,,tencent/hy3-preview-20260421,1,1,openrouter
 tencent/hy4,Hy4,tencent,tencent,,True,tencent/hy4-20261104,18,18,lmarena|openrouter
 tencent/hy4-flash,Hy4 flash,tencent,tencent,,True,tencent/hy4-flash-20261116,14,14,lmarena|openrouter
-tencent/tencent-hy4,Tencent Hy4,tencent,Tencent,2026-11-04,True,hy4-fp8-modal_high|hy4-fp8-modal_none|hy4-fp8-modal_unknown,10,10,epoch
+tencent/tencent-hy4,Tencent Hy4,tencent,Tencent,2026-11-04,True,hy4-fp8-modal_high|hy4-fp8-modal_none|hy4-fp8-modal_unknown,11,11,epoch
 tencent/tencent-hy4-preview,Tencent Hy4 preview,tencent,Tencent,2026-08-28,True,hy4-preview_unknown,5,5,epoch|lmarena|openrouter
 thinkingmachines/inkling,Inkling,thinkingmachines,Thinking Machines,2026-07-15,True,Inkling|Inkling_high|Inkling_xhigh|thinkingmachines/inkling-20260715,42,42,epoch|lmarena|openrouter
 thinkingmachines/inkling-2-mini,Inkling 2 Mini,thinkingmachines,Thinking Machines,2026-11-20,True,inkling-2-mini_high|inkling-2-mini_low|inkling-2-mini_medium|inkling-2-mini_minimal|inkling-2-mini_unknown|inkling-2-mini_xhigh|thinkingmachines/inkling-2-mini-20261120,25,25,epoch|lmarena|openrouter
