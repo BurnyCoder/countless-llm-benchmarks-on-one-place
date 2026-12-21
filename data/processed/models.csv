@@ -343,6 +343,8 @@ meta/llama-7b,LLaMA-7B,meta,Meta AI,2023-02-24,True,LLaMA-7B,13,3,epoch
 meta/muse-ember,Muse Ember,meta,Meta AI,2026-11-09,False,meta/muse-ember-20261109|muse-ember-1.0_high|muse-ember-1.0_low|muse-ember-1.0_max|muse-ember-1.0_medium|muse-ember-1.0_minimal|muse-ember-1.0_unknown|muse-ember-1.0_xhigh,33,33,epoch|lmarena|openrouter
 meta/muse-ember-1-1,Muse Ember 1.1,meta,Meta AI,2026-12-08,False,meta/muse-ember-1.1-20261208|muse-ember-1.1_high|muse-ember-1.1_low|muse-ember-1.1_max|muse-ember-1.1_medium|muse-ember-1.1_minimal|muse-ember-1.1_unknown|muse-ember-1.1_xhigh,12,12,epoch|lmarena
 meta/muse-glimmer,Muse Glimmer,meta,Meta AI,2026-08-10,True,muse-glimmer_high,5,5,epoch|lmarena
+meta/muse-glimmer-1-5,Muse Glimmer 1.5,meta,Meta AI,2026-12-18,True,Muse-Glimmer-1.5-30B_high|Muse-Glimmer-1.5-30B_low|Muse-Glimmer-1.5-30B_medium|Muse-Glimmer-1.5-30B_unknown|Muse-Glimmer-1.5-30B_xhigh,7,7,epoch
+meta/muse-glimmer-1-5-int4,Muse Glimmer 1.5 INT4,meta,Meta AI,2026-12-18,True,Muse-Glimmer-1.5-30B-GGUF_high|Muse-Glimmer-1.5-30B-GGUF_low|Muse-Glimmer-1.5-30B-GGUF_medium|Muse-Glimmer-1.5-30B-GGUF_unknown|Muse-Glimmer-1.5-30B-GGUF_xhigh,6,6,epoch
 meta/muse-glimmer-30b,Muse Glimmer 30B,meta,meta,,True,meta/muse-glimmer-30b-20260810,16,16,openrouter
 meta/muse-spark,Muse Spark,meta,Meta AI,2026-04-08,False,muse-spark,13,13,epoch|lmarena
 meta/muse-spark-1-1,Muse Spark 1.1,meta,Meta AI,2026-07-09,False,meta/muse-spark-1.1-20260709|muse-spark-1.1|muse-spark-1.1_high|muse-spark-1.1_medium|muse-spark-1.1_xhigh,25,25,epoch|lmarena|openrouter
