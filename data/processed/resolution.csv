@@ -6,6 +6,7 @@ epoch,Baichuan-13B-Base,baichuan/baichuan-1-13b,registry
 epoch,Baichuan-2-13B-Base,baichuan/baichuan2-13b,registry
 epoch,Baichuan-2-7B-Base,baichuan/baichuan-2-7b,registry
 epoch,Baichuan-7B,baichuan/baichuan1-7b,registry
+epoch,Baichuan1-7B,baichuan/baichuan1-7b,group
 epoch,Baichuan2-13B,baichuan/baichuan2-13b,group
 epoch,Baichuan2-13B-Chat,unknown/baichuan2-13b-chat,registry
 epoch,Beam 1.0,reflection/beam-1-0,group
@@ -15,6 +16,7 @@ epoch,Chat-Uni-Vi-7B-v1.5 + 100k SG-WV,unknown/chat-uni-vi-7b-v1-5-100k-sg-wv,re
 epoch,Chat-UniVi-7B-v1.5,unknown/chat-univi-7b-v1-5,registry
 epoch,Chinchilla (70B),google/chinchilla,registry
 epoch,Claude 2,anthropic/claude-2,group
+epoch,Claude 2.1,anthropic/claude-2-1,group
 epoch,Claude 3 Haiku,anthropic/claude-3-haiku,group
 epoch,Claude 3 Opus,anthropic/claude-3-opus,group
 epoch,Claude 3 Sonnet,anthropic/claude-3-sonnet,group
@@ -80,6 +82,8 @@ epoch,DeepSeek-V4-Flash,deepseek/deepseek-v4-flash,group
 epoch,DeepSeek-V4-Pro,deepseek/deepseek-v4-pro,group
 epoch,Dolly 2.0-12b,databricks/dolly-2-0-12b,group
 epoch,Doubao Seed 1.8,bytedance/doubao-seed-1-8,group
+epoch,Doubao Seed 2.0 Lite (Apr 2026),bytedance/doubao-seed-2-0-lite-apr-2026,group
+epoch,Doubao-Seed-2.0 Pro,bytedance/doubao-seed-2-0-pro,group
 epoch,Dracarys2-72B-Instruct,unknown/dracarys2-72b-instruct,registry
 epoch,Dracarys2-Llama-3.1-70B-Instruct,unknown/dracarys2-llama-3-1-70b-instruct,registry
 epoch,Ergo,amazon/amazon-ergo,registry
@@ -136,6 +140,8 @@ epoch,GPT-6.1 Terra,openai/gpt-6-1-terra,group
 epoch,GPT-6.2 Astra,openai/gpt-6-2-astra,group
 epoch,GPT-6.2 Sol,openai/gpt-6-2-sol,group
 epoch,GPT-6.3 Astra,openai/gpt-6-3-astra,group
+epoch,GPT-Ada,openai/gpt-ada,group
+epoch,Gemini 1.0 Pro,google/gemini-1-0-pro,group
 epoch,Gemini 1.5 Flash (May 2024),google/gemini-1-5-flash-may-2024,group
 epoch,Gemini 1.5 Flash (Sep 2024),google/gemini-1-5-flash-sep-2024,group
 epoch,Gemini 1.5 Pro (May 2024),google/gemini-1-5-pro-may-2024,group
@@ -167,6 +173,7 @@ epoch,Gemini 4 Neon,google/gemini-4-neon,group
 epoch,Gemma 2 27B,google/gemma-2-27b,group
 epoch,Gemma 2 9B,google/gemma-2-9b,group
 epoch,Gemma 2B,google/gemma-2b,group
+epoch,Gemma 3 12B,google/gemma-3-12b,group
 epoch,Gemma 3 27B,google/gemma-3-27b,group
 epoch,Gemma 4 26B A4B,google/gemma-4-26b-a4b,group
 epoch,Gemma 4 31B IT,google/gemma-4-31b-it,group
@@ -270,14 +277,17 @@ epoch,MiniMax-M2.7,minimax/minimax-m2-7,registry
 epoch,MiniMax-M3,minimax/minimax-m3,registry
 epoch,MiniMax-M3_none,minimax/minimax-m3,registry
 epoch,Mistral 5 Flash Preview,mistralai/mistral-5-flash-preview,group
+epoch,Mistral 5 Nano Preview,mistralai/mistral-5-nano-preview,group
 epoch,Mistral 7B v0.1,mistralai/mistral-7b-v0-1,group
 epoch,Mistral Large,mistralai/mistral-large,group
 epoch,Mistral Large 2 (Jul 2024),mistralai/mistral-large-2-jul-2024,group
+epoch,Mistral Large 2 (Nov 2024),mistralai/mistral-large-2-nov-2024,group
 epoch,Mistral Large 4,mistralai/mistral-large-4,group
 epoch,Mistral Large 4 Preview,mistralai/mistral-large-4-preview,group
 epoch,Mistral Medium 3,mistralai/mistral-medium-3,group
 epoch,Mistral Medium 3.5,mistralai/mistral-medium-3-5,group
 epoch,Mistral NeMo,mistralai/mistral-nemo,group
+epoch,Mistral Small 3.1,mistralai/mistral-small-3-1,group
 epoch,Mistral-7B-Instruct-v0.1,mistralai/mistral-7b-v0-1,registry
 epoch,Mistral-7B-Instruct-v0.2,mistralai/mistral-7b-v0-2,registry
 epoch,Mistral-7B-Instruct-v0.3,mistralai/mistral-7b-v0-3,registry
@@ -292,12 +302,15 @@ epoch,Mixtral-8x7B-Instruct-v0.1,mistralai/mixtral-8x7b,registry
 epoch,Mixtral-8x7B-v0.1,mistralai/mixtral-8x7b,registry
 epoch,Muse Ember,meta/muse-ember,group
 epoch,Muse Ember 1.1,meta/muse-ember-1-1,group
+epoch,Muse Glimmer 1.5,meta/muse-glimmer-1-5,group
+epoch,Muse Glimmer 1.5 INT4,meta/muse-glimmer-1-5-int4,group
 epoch,Muse Spark,meta/muse-spark,group
 epoch,Muse Spark 1.1,meta/muse-spark-1-1,group
 epoch,Muse Spark 1.2,meta/muse-spark-1-2,group
 epoch,Muse Spark 1.3,meta/muse-spark-1-3,group
 epoch,Muse Spark Open,meta/muse-spark-open,group
 epoch,Muse Wonder,meta/muse-wonder,group
+epoch,Muse-Glimmer-1.5-30B-GGUF_high,meta/muse-glimmer-1-5-int4,registry
 epoch,Muse-Glimmer-1.5-30B-GGUF_xhigh,meta/muse-glimmer-1-5-int4,registry
 epoch,Muse-Glimmer-1.5-30B_high,meta/muse-glimmer-1-5,registry
 epoch,Muse-Glimmer-1.5-30B_xhigh,meta/muse-glimmer-1-5,registry
@@ -350,6 +363,7 @@ epoch,Qwen2-72B,qwen/qwen2-72b,group
 epoch,Qwen2-VL-72B-Instruct,unknown/qwen2-vl-72b-instruct,registry
 epoch,Qwen2-VL-7B-Instruct,unknown/qwen2-vl-7b-instruct,registry
 epoch,Qwen2.5-72B,qwen/qwen2-5-72b,registry
+epoch,Qwen2.5-7B,qwen/qwen2-5-7b,group
 epoch,Qwen2.5-Coder (1.5B),qwen/qwen2-5-coder-1-5b,group
 epoch,Qwen2.5-Coder (7B),qwen/qwen2-5-coder-7b,group
 epoch,Qwen2.5-Coder-0.5B,unknown/qwen2-5-coder-0-5b,registry
@@ -383,6 +397,7 @@ epoch,Qwen3.5 397B-A17B,qwen/qwen3-5-397b-a17b,group
 epoch,Qwen3.5-35B-A3B,qwen/qwen3-5-35b-a3b,group
 epoch,Qwen3.5-9B,qwen/qwen3-5-9b,group
 epoch,Qwen3.6 27B,qwen/qwen3-6-27b,group
+epoch,Qwen3.7 Flash,qwen/qwen3-7-flash,group
 epoch,Qwen3.7-Max,qwen/qwen3-7-max,group
 epoch,Qwen3.7-Plus,qwen/qwen3-7-plus,group
 epoch,Qwen3.8 Max (0902),qwen/qwen3-8-max-0902,group
@@ -579,6 +594,7 @@ epoch,claude-opus-5-5_max,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_medium,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_unknown,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_xhigh,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-6_max,anthropic/claude-opus-5-6,registry
 epoch,claude-opus-5_high,anthropic/claude-opus-5,registry
 epoch,claude-opus-5_low,anthropic/claude-opus-5,registry
 epoch,claude-opus-5_max,anthropic/claude-opus-5,registry
@@ -620,6 +636,7 @@ epoch,claude-sonnet-5-5_max,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_medium,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_unknown,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_xhigh,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-6_max,anthropic/claude-sonnet-5-6,registry
 epoch,claude-sonnet-5_high,anthropic/claude-sonnet-5,registry
 epoch,claude-sonnet-5_low,anthropic/claude-sonnet-5,registry
 epoch,claude-sonnet-5_max,anthropic/claude-sonnet-5,registry
@@ -791,6 +808,7 @@ epoch,gemini-4-neon_medium,google/gemini-4-neon,registry
 epoch,gemini-4-neon_unknown,google/gemini-4-neon,registry
 epoch,gemini-4-neon_xhigh,google/gemini-4-neon,registry
 epoch,gemini-exp-1206,google/gemini-2-0-flash-dec-2024,registry
+epoch,gemini-helium_xhigh,google/gemini-helium,registry
 epoch,gemini-robotics-er-1.5-preview,unknown/gemini-robotics-er-1-5-preview,registry
 epoch,gemini-robotics-er-1.6-preview,google/gemini-robotics-er-1-6,registry
 epoch,gemma-2-27b,google/gemma-2-27b,registry
@@ -1015,6 +1033,7 @@ epoch,gpt-6.3-astra_max,openai/gpt-6-3-astra,registry
 epoch,gpt-6.3-astra_medium,openai/gpt-6-3-astra,registry
 epoch,gpt-6.3-astra_unknown,openai/gpt-6-3-astra,registry
 epoch,gpt-6.3-astra_xhigh,openai/gpt-6-3-astra,registry
+epoch,gpt-ada_max,openai/gpt-ada,registry
 epoch,gpt-j-6b,eleutherai/gpt-j-6b,registry
 epoch,gpt-neo-2.7B,eleutherai/gpt-neo-2-7b,registry
 epoch,gpt-neox-20b,eleutherai/gpt-neox-20b,registry
@@ -1095,6 +1114,7 @@ epoch,kimi-k2.5_none,moonshotai/kimi-k2-5,registry
 epoch,kimi-k2.6,moonshotai/kimi-k2-6,registry
 epoch,kimi-k2.6_none,moonshotai/kimi-k2-6,registry
 epoch,kimi-k2.7-code,moonshotai/kimi-k2-7-code,registry
+epoch,kimi-k3-together_max,moonshotai/kimi-k3,registry
 epoch,kimi-k3.1-pro-together_max,moonshotai/kimi-k3-1-pro,registry
 epoch,kimi-k3.1-pro_max,moonshotai/kimi-k3-1-pro,registry
 epoch,kimi-k3.1-pro_unknown,moonshotai/kimi-k3-1-pro,registry
@@ -1437,7 +1457,6 @@ lmarena,DeepSeek-V4-Flash Preview (High),deepseek/deepseek-v4-flash-preview,new
 lmarena,DeepSeek-V4-Pro,deepseek/deepseek-v4-pro,key
 lmarena,"DeepSeek-V4-Pro (High, 20260813)",deepseek/deepseek-v4-pro-0813,key
 lmarena,DeepSeek-V4-Pro Preview (High),deepseek/deepseek-v4-pro-preview,new
-lmarena,DeepSeek-V4.1-Flash-20260910 (Max),deepseek/deepseek-v4-1-flash,key
 lmarena,DeepSeek-V4.1-Flash-20261017 (Max),deepseek/deepseek-v4-1-flash-1017,key
 lmarena,Devstral 2,mistralai/devstral-2,new
 lmarena,Devstral Medium (2507),mistralai/devstral-medium-2507,new
@@ -1570,7 +1589,7 @@ lmarena,Gemini 4 Carbon (High),google/gemini-4-carbon,key
 lmarena,Gemini 4 Hydrogen (xHigh),google/gemini-4-hydrogen,key
 lmarena,Gemini 4 Neon (xHigh),google/gemini-4-neon,key
 lmarena,Gemini Advanced (0514),google/gemini-advanced-0514,new
-lmarena,Gemini Helium (xHigh),google/gemini-helium,new
+lmarena,Gemini Helium (xHigh),google/gemini-helium,key
 lmarena,Gemini Pro,google/gemini-pro,new
 lmarena,Gemini Pro (Dev API),google/gemini-pro-dev-api,new
 lmarena,Gemma 1.1 2B IT,google/gemma-1-1-2b-it,new
@@ -1655,6 +1674,7 @@ lmarena,Kimi K2.6,moonshotai/kimi-k2-6,key
 lmarena,Kimi K2.7 Code,moonshotai/kimi-k2-7-code,key
 lmarena,Kimi K3 (Max),moonshotai/kimi-k3,key
 lmarena,Kimi K3.1 Pro (Max),moonshotai/kimi-k3-1-pro,key
+lmarena,Kimi K3.2 Flash (Max),moonshotai/kimi-k3-2-flash,new
 lmarena,Koala 13B,uc-berkeley/koala-13b,new
 lmarena,LLaMA 13B,meta/llama-13b,key
 lmarena,LLaVA 1.6 34B,llava/llava-1-6-34b,new

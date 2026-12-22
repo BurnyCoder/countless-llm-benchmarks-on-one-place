@@ -395,6 +395,12 @@ epoch,claude-opus-5-5_max,Claude Opus 5.5,Claude Opus 5.5 (max),Anthropic,2026-0
 epoch,claude-opus-5-5_medium,Claude Opus 5.5,Claude Opus 5.5 (medium),Anthropic,2026-09-22,API access
 epoch,claude-opus-5-5_unknown,Claude Opus 5.5,Claude Opus 5.5 (unknown),Anthropic,2026-09-22,API access
 epoch,claude-opus-5-5_xhigh,Claude Opus 5.5,Claude Opus 5.5 (xhigh),Anthropic,2026-09-22,API access
+epoch,claude-opus-5-6_high,Claude Opus 5.6,Claude Opus 5.6 (high),Anthropic,2026-12-21,API access
+epoch,claude-opus-5-6_low,Claude Opus 5.6,Claude Opus 5.6 (low),Anthropic,2026-12-21,API access
+epoch,claude-opus-5-6_max,Claude Opus 5.6,Claude Opus 5.6 (max),Anthropic,2026-12-21,API access
+epoch,claude-opus-5-6_medium,Claude Opus 5.6,Claude Opus 5.6 (medium),Anthropic,2026-12-21,API access
+epoch,claude-opus-5-6_unknown,Claude Opus 5.6,Claude Opus 5.6 (unknown),Anthropic,2026-12-21,API access
+epoch,claude-opus-5-6_xhigh,Claude Opus 5.6,Claude Opus 5.6 (xhigh),Anthropic,2026-12-21,API access
 epoch,claude-opus-5_high,Claude Opus 5,Claude Opus 5 (high),Anthropic,2026-07-24,API access
 epoch,claude-opus-5_low,Claude Opus 5,Claude Opus 5 (low),Anthropic,2026-07-24,API access
 epoch,claude-opus-5_max,Claude Opus 5,Claude Opus 5 (max),Anthropic,2026-07-24,API access
@@ -439,6 +445,12 @@ epoch,claude-sonnet-5-5_max,Claude Sonnet 5.5,Claude Sonnet 5.5 (max),Anthropic,
 epoch,claude-sonnet-5-5_medium,Claude Sonnet 5.5,Claude Sonnet 5.5 (medium),Anthropic,2026-09-28,API access
 epoch,claude-sonnet-5-5_unknown,Claude Sonnet 5.5,Claude Sonnet 5.5 (unknown),Anthropic,2026-09-28,API access
 epoch,claude-sonnet-5-5_xhigh,Claude Sonnet 5.5,Claude Sonnet 5.5 (xhigh),Anthropic,2026-09-28,API access
+epoch,claude-sonnet-5-6_high,Claude Sonnet 5.6,Claude Sonnet 5.6 (high),Anthropic,2026-12-21,API access
+epoch,claude-sonnet-5-6_low,Claude Sonnet 5.6,Claude Sonnet 5.6 (low),Anthropic,2026-12-21,API access
+epoch,claude-sonnet-5-6_max,Claude Sonnet 5.6,Claude Sonnet 5.6 (max),Anthropic,2026-12-21,API access
+epoch,claude-sonnet-5-6_medium,Claude Sonnet 5.6,Claude Sonnet 5.6 (medium),Anthropic,2026-12-21,API access
+epoch,claude-sonnet-5-6_unknown,Claude Sonnet 5.6,Claude Sonnet 5.6 (unknown),Anthropic,2026-12-21,API access
+epoch,claude-sonnet-5-6_xhigh,Claude Sonnet 5.6,Claude Sonnet 5.6 (xhigh),Anthropic,2026-12-21,API access
 epoch,claude-sonnet-5_16K,Claude Sonnet 5,Claude Sonnet 5 (16k thinking),Anthropic,2026-06-30,API access
 epoch,claude-sonnet-5_high,Claude Sonnet 5,Claude Sonnet 5 (high),Anthropic,2026-06-30,API access
 epoch,claude-sonnet-5_low,Claude Sonnet 5,Claude Sonnet 5 (low),Anthropic,2026-06-30,API access
@@ -662,6 +674,12 @@ epoch,gemini-4-neon_medium,Gemini 4 Neon,Gemini 4 Neon (medium),Google DeepMind,
 epoch,gemini-4-neon_unknown,Gemini 4 Neon,Gemini 4 Neon (unknown),Google DeepMind,2026-11-18,API access
 epoch,gemini-4-neon_xhigh,Gemini 4 Neon,Gemini 4 Neon (xhigh),Google DeepMind,2026-11-18,API access
 epoch,gemini-exp-1206,Gemini 2.0 Flash (Dec 2024),,"Google DeepMind,Google",2024-12-06,API access
+epoch,gemini-helium_high,Gemini Helium,Gemini Helium (high),Google DeepMind,2026-12-18,
+epoch,gemini-helium_low,Gemini Helium,Gemini Helium (low),Google DeepMind,2026-12-18,
+epoch,gemini-helium_medium,Gemini Helium,Gemini Helium (medium),Google DeepMind,2026-12-18,
+epoch,gemini-helium_minimal,Gemini Helium,Gemini Helium (minimal),Google DeepMind,2026-12-18,
+epoch,gemini-helium_unknown,Gemini Helium,Gemini Helium (unknown),Google DeepMind,2026-12-18,
+epoch,gemini-helium_xhigh,Gemini Helium,Gemini Helium (xhigh),Google DeepMind,2026-12-18,
 epoch,gemini-robotics-er-1.5-preview,gemini-robotics-er-1.5-preview,,,2025-09-26,
 epoch,gemini-robotics-er-1.6-preview,Gemini Robotics-ER 1.6,Gemini Robotics-ER 1.6 Preview,Google,2026-04-14,API access
 epoch,gemma-2-27b,Gemma 2 27B,,Google DeepMind,2024-06-24,Open weights (restricted use)
@@ -903,6 +921,8 @@ epoch,gpt-6.3-astra_max,GPT-6.3 Astra,GPT-6.3 Astra (max),OpenAI,2026-12-11,API 
 epoch,gpt-6.3-astra_medium,GPT-6.3 Astra,GPT-6.3 Astra (medium),OpenAI,2026-12-11,API access
 epoch,gpt-6.3-astra_unknown,GPT-6.3 Astra,GPT-6.3 Astra (unknown thinking),OpenAI,2026-12-11,API access
 epoch,gpt-6.3-astra_xhigh,GPT-6.3 Astra,GPT-6.3 Astra (xhigh),OpenAI,2026-12-11,API access
+epoch,gpt-ada_max,GPT-Ada,GPT-Ada (max),OpenAI,2026-12-21,Limited access
+epoch,gpt-ada_unknown,GPT-Ada,GPT-Ada (unknown thinking),OpenAI,2026-12-21,Limited access
 epoch,gpt-j-6b,GPT-J-6B,,"EleutherAI,LAION",2021-08-05,Open weights (unrestricted)
 epoch,gpt-neo-2.7B,GPT-Neo-2.7B,,EleutherAI,2021-03-30,Open weights (unrestricted)
 epoch,gpt-neox-20b,GPT-NeoX-20B,,EleutherAI,2022-04-07,Open weights (unrestricted)
@@ -997,6 +1017,9 @@ epoch,kimi-k2.5_none,Kimi K2.5,Kimi K2.5 (instant),Moonshot,2026-01-27,Open weig
 epoch,kimi-k2.6,Kimi K2.6,Kimi K2.6,Moonshot,2026-04-20,Open weights (unrestricted)
 epoch,kimi-k2.6_none,Kimi K2.6,,Moonshot,2026-04-20,Open weights (unrestricted)
 epoch,kimi-k2.7-code,Kimi K2.7 Code,Kimi K2.7 Code,Moonshot,2026-06-12,Open weights (unrestricted)
+epoch,kimi-k3-together_high,Kimi K3,"Kimi K3 (Together, high)",Moonshot,2026-07-16,Open weights (non-commercial)
+epoch,kimi-k3-together_low,Kimi K3,"Kimi K3 (Together, low)",Moonshot,2026-07-16,Open weights (non-commercial)
+epoch,kimi-k3-together_max,Kimi K3,"Kimi K3 (Together, max)",Moonshot,2026-07-16,Open weights (non-commercial)
 epoch,kimi-k3.1-pro-together_high,Kimi K3.1 Pro,"Kimi K3.1 Pro (Together, high)",Moonshot,2026-10-23,Open weights (restricted use)
 epoch,kimi-k3.1-pro-together_low,Kimi K3.1 Pro,"Kimi K3.1 Pro (Together, low)",Moonshot,2026-10-23,Open weights (restricted use)
 epoch,kimi-k3.1-pro-together_max,Kimi K3.1 Pro,"Kimi K3.1 Pro (Together, max)",Moonshot,2026-10-23,Open weights (restricted use)
