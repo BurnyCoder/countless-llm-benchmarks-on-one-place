@@ -1,6 +1,6 @@
 {
   "epoch": {
-    "as_of": "2026-12-22",
+    "as_of": "2026-12-23",
     "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
@@ -9,11 +9,11 @@
     "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-22",
-    "last_success": "2026-12-22",
+    "last_attempt": "2026-12-23",
+    "last_success": "2026-12-23",
     "license": "CC-BY-4.0",
     "n_benchmarks": 86,
-    "n_models": 1364,
+    "n_models": 1381,
     "name": "Epoch AI Benchmarking Hub",
     "notes": {
       "skipped": {
@@ -26,13 +26,13 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 7780,
+    "rows": 7836,
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
   },
   "lmarena": {
-    "as_of": "2026-12-21",
+    "as_of": "2026-12-22",
     "attribution": "LMArena, 'Arena Leaderboard Dataset', https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -41,11 +41,11 @@
     "forced": null,
     "homepage": "https://arena.ai/leaderboard",
     "id": "lmarena",
-    "last_attempt": "2026-12-22",
-    "last_success": "2026-12-22",
+    "last_attempt": "2026-12-23",
+    "last_success": "2026-12-23",
     "license": "CC-BY-4.0",
     "n_benchmarks": 6,
-    "n_models": 546,
+    "n_models": 547,
     "name": "LMArena (arena.ai) leaderboards",
     "notes": {
       "skipped": {
@@ -60,7 +60,7 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 956,
+    "rows": 957,
     "status": "ok",
     "terms_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "tier": "A"
@@ -74,7 +74,7 @@
     "error": "missing env: ['OPENROUTER_API_KEY']",
     "homepage": "https://openrouter.ai/rankings",
     "id": "openrouter",
-    "last_attempt": "2026-12-22",
+    "last_attempt": "2026-12-23",
     "last_success": "2026-12-09",
     "license": "CC-BY-4.0",
     "n_benchmarks": 31,

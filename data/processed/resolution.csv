@@ -38,11 +38,13 @@ epoch,Claude Opus 4.7,anthropic/claude-opus-4-7,group
 epoch,Claude Opus 4.8,anthropic/claude-opus-4-8,group
 epoch,Claude Opus 5,anthropic/claude-opus-5,group
 epoch,Claude Opus 5.5,anthropic/claude-opus-5-5,group
+epoch,Claude Opus 5.6,anthropic/claude-opus-5-6,group
 epoch,Claude Sonnet 4,anthropic/claude-sonnet-4,group
 epoch,Claude Sonnet 4.5,anthropic/claude-sonnet-4-5,group
 epoch,Claude Sonnet 4.6,anthropic/claude-sonnet-4-6,group
 epoch,Claude Sonnet 5,anthropic/claude-sonnet-5,group
 epoch,Claude Sonnet 5.5,anthropic/claude-sonnet-5-5,group
+epoch,Claude Sonnet 5.6,anthropic/claude-sonnet-5-6,group
 epoch,CodeQwen1.5-7B,unknown/codeqwen1-5-7b,registry
 epoch,Composer 2.5,cursor/composer-2-5,registry
 epoch,DeepSeek Coder 33B,deepseek/deepseek-coder-33b,group
@@ -170,6 +172,7 @@ epoch,Gemini 4 Argon,google/gemini-4-argon,group
 epoch,Gemini 4 Carbon,google/gemini-4-carbon,group
 epoch,Gemini 4 Hydrogen,google/gemini-4-hydrogen,group
 epoch,Gemini 4 Neon,google/gemini-4-neon,group
+epoch,Gemini Helium,google/gemini-helium,group
 epoch,Gemma 2 27B,google/gemma-2-27b,group
 epoch,Gemma 2 9B,google/gemma-2-9b,group
 epoch,Gemma 2B,google/gemma-2b,group
@@ -594,7 +597,12 @@ epoch,claude-opus-5-5_max,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_medium,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_unknown,anthropic/claude-opus-5-5,registry
 epoch,claude-opus-5-5_xhigh,anthropic/claude-opus-5-5,registry
+epoch,claude-opus-5-6_high,anthropic/claude-opus-5-6,registry
+epoch,claude-opus-5-6_low,anthropic/claude-opus-5-6,registry
 epoch,claude-opus-5-6_max,anthropic/claude-opus-5-6,registry
+epoch,claude-opus-5-6_medium,anthropic/claude-opus-5-6,registry
+epoch,claude-opus-5-6_unknown,anthropic/claude-opus-5-6,registry
+epoch,claude-opus-5-6_xhigh,anthropic/claude-opus-5-6,registry
 epoch,claude-opus-5_high,anthropic/claude-opus-5,registry
 epoch,claude-opus-5_low,anthropic/claude-opus-5,registry
 epoch,claude-opus-5_max,anthropic/claude-opus-5,registry
@@ -636,7 +644,12 @@ epoch,claude-sonnet-5-5_max,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_medium,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_unknown,anthropic/claude-sonnet-5-5,registry
 epoch,claude-sonnet-5-5_xhigh,anthropic/claude-sonnet-5-5,registry
+epoch,claude-sonnet-5-6_high,anthropic/claude-sonnet-5-6,registry
+epoch,claude-sonnet-5-6_low,anthropic/claude-sonnet-5-6,registry
 epoch,claude-sonnet-5-6_max,anthropic/claude-sonnet-5-6,registry
+epoch,claude-sonnet-5-6_medium,anthropic/claude-sonnet-5-6,registry
+epoch,claude-sonnet-5-6_unknown,anthropic/claude-sonnet-5-6,registry
+epoch,claude-sonnet-5-6_xhigh,anthropic/claude-sonnet-5-6,registry
 epoch,claude-sonnet-5_high,anthropic/claude-sonnet-5,registry
 epoch,claude-sonnet-5_low,anthropic/claude-sonnet-5,registry
 epoch,claude-sonnet-5_max,anthropic/claude-sonnet-5,registry
@@ -808,6 +821,10 @@ epoch,gemini-4-neon_medium,google/gemini-4-neon,registry
 epoch,gemini-4-neon_unknown,google/gemini-4-neon,registry
 epoch,gemini-4-neon_xhigh,google/gemini-4-neon,registry
 epoch,gemini-exp-1206,google/gemini-2-0-flash-dec-2024,registry
+epoch,gemini-helium_high,google/gemini-helium,registry
+epoch,gemini-helium_low,google/gemini-helium,registry
+epoch,gemini-helium_medium,google/gemini-helium,registry
+epoch,gemini-helium_minimal,google/gemini-helium,registry
 epoch,gemini-helium_xhigh,google/gemini-helium,registry
 epoch,gemini-robotics-er-1.5-preview,unknown/gemini-robotics-er-1-5-preview,registry
 epoch,gemini-robotics-er-1.6-preview,google/gemini-robotics-er-1-6,registry
@@ -1427,6 +1444,7 @@ lmarena,Claude Sonnet 5 (Search),anthropic/claude-sonnet-5,key
 lmarena,Claude Sonnet 5.5 (High),anthropic/claude-sonnet-5-5,key
 lmarena,Claude Sonnet 5.5 (Max),anthropic/claude-sonnet-5-5,key
 lmarena,Claude Sonnet 5.5 (xHigh),anthropic/claude-sonnet-5-5,key
+lmarena,Claude Sonnet 5.6 (Max),anthropic/claude-sonnet-5-6,key
 lmarena,Code Llama 34B Instruct,meta/code-llama-34b-instruct,new
 lmarena,Code Llama 70B Instruct,meta/code-llama-70b-instruct,new
 lmarena,CogVLM2 Llama3 Chat 19B,z-ai/cogvlm2-llama3-chat-19b,new
