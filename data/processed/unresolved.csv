@@ -1,4 +1,4 @@
 source_id,raw_model,reason,candidates,n_rows
 lmarena,Command R+,dated-sibling,cohere/command-r-plus,1
-lmarena,DeepSeek-V4.1-Flash-20261214 (Max),ambiguous,deepseek/deepseek-v4-1-flash|deepseek/deepseek-v4-1-flash-1017,2
+lmarena,DeepSeek-V4.1-Flash-20261214 (Max),ambiguous,deepseek/deepseek-v4-1-flash|deepseek/deepseek-v4-1-flash-1017,3
 lmarena,GPT-4o (Search),ambiguous,openai/gpt-4o-aug-2024|openai/gpt-4o-may-2024|openai/gpt-4o-nov-2024,1
