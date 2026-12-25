@@ -743,7 +743,6 @@ epoch,gemini-2.5-flash-lite-preview-06-17-thinking,google/gemini-2-5-flash-lite-
 epoch,gemini-2.5-flash-lite-preview-06-17_16K,google/gemini-2-5-flash-lite-jun-2025,registry
 epoch,gemini-2.5-flash-lite-preview-09-2025,google/gemini-2-5-flash-lite-sep-2025,registry
 epoch,gemini-2.5-flash-preview-04-17,google/gemini-2-5-flash-apr-2025,registry
-epoch,gemini-2.5-flash-preview-04-17 (16K thinking),google/gemini-2-5-flash-apr-2025,registry
 epoch,gemini-2.5-flash-preview-04-17 (24K thinking),google/gemini-2-5-flash-apr-2025,registry
 epoch,gemini-2.5-flash-preview-05-20,google/gemini-2-5-flash-may-2025,registry
 epoch,gemini-2.5-flash-preview-05-20_16K,google/gemini-2-5-flash-may-2025,registry
@@ -1433,6 +1432,7 @@ lmarena,Claude Opus 5.5 (High),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.5 (Max),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.5 (Medium),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.6 (High),anthropic/claude-opus-5-6,key
+lmarena,Claude Opus 5.6 (Medium),anthropic/claude-opus-5-6,key
 lmarena,Claude Sonnet 4 (20250514),anthropic/claude-sonnet-4,key
 lmarena,"Claude Sonnet 4 (Thinking 32K, 20250514)",anthropic/claude-sonnet-4,key
 lmarena,Claude Sonnet 4.5 (20250929),anthropic/claude-sonnet-4-5,key
@@ -1446,6 +1446,7 @@ lmarena,Claude Sonnet 5.5 (High),anthropic/claude-sonnet-5-5,key
 lmarena,Claude Sonnet 5.5 (Max),anthropic/claude-sonnet-5-5,key
 lmarena,Claude Sonnet 5.5 (xHigh),anthropic/claude-sonnet-5-5,key
 lmarena,Claude Sonnet 5.6 (Max),anthropic/claude-sonnet-5-6,key
+lmarena,Claude Sonnet 5.6 (Medium),anthropic/claude-sonnet-5-6,key
 lmarena,Code Llama 34B Instruct,meta/code-llama-34b-instruct,new
 lmarena,Code Llama 70B Instruct,meta/code-llama-70b-instruct,new
 lmarena,CogVLM2 Llama3 Chat 19B,z-ai/cogvlm2-llama3-chat-19b,new
