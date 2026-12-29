@@ -159,6 +159,7 @@ deepseek/deepseek-v3-2-speciale,DeepSeek-V3.2-Speciale,deepseek,DeepSeek,2025-12
 deepseek/deepseek-v3-mar-2025,DeepSeek-V3 (Mar 2025),deepseek,DeepSeek,2025-03-24,True,DeepSeek-V3-0324|chutes/DeepSeek-V3-0324|deepseek/deepseek-chat-v3-0324,16,16,epoch|lmarena|openrouter
 deepseek/deepseek-v4-1-flash,DeepSeek V4.1 Flash,deepseek,DeepSeek,2026-09-09,True,deepseek-v4.1-flash_high|deepseek-v4.1-flash_low|deepseek-v4.1-flash_max|deepseek-v4.1-flash_none|deepseek-v4.1-flash_unknown|deepseek/deepseek-v4.1-flash-20260910,28,28,epoch|openrouter
 deepseek/deepseek-v4-1-flash-1017,DeepSeek V4.1 Flash 1017,deepseek,DeepSeek,2026-10-17,True,deepseek-v4.1-flash-1017_high|deepseek-v4.1-flash-1017_low|deepseek-v4.1-flash-1017_max|deepseek-v4.1-flash-1017_medium|deepseek-v4.1-flash-1017_none|deepseek-v4.1-flash-1017_unknown|deepseek/deepseek-v4.1-flash-20261017,38,38,epoch|lmarena|openrouter
+deepseek/deepseek-v4-1-flash-1214,DeepSeek V4.1 Flash 1214,deepseek,DeepSeek,2026-12-14,,deepseek-v4.1-flash-1214_high|deepseek-v4.1-flash-1214_low|deepseek-v4.1-flash-1214_max|deepseek-v4.1-flash-1214_none|deepseek-v4.1-flash-1214_unknown,11,11,epoch|lmarena
 deepseek/deepseek-v4-flash,DeepSeek-V4-Flash,deepseek,DeepSeek,2026-04-24,True,deepseek-v4-flash_high|deepseek-v4-flash_max|deepseek-v4-flash_none|deepseek-v4-flash_unknown,10,10,epoch|lmarena
 deepseek/deepseek-v4-flash-0423,DeepSeek V4 Flash 0423,deepseek,deepseek,,True,deepseek/deepseek-v4-flash-20260423,11,11,openrouter
 deepseek/deepseek-v4-flash-0731,DeepSeek V4 Flash 0731,deepseek,DeepSeek,2026-07-31,True,deepseek-v4-flash-0731_high|deepseek-v4-flash-0731_low|deepseek-v4-flash-0731_max|deepseek-v4-flash-0731_none|deepseek-v4-flash-0731_unknown|deepseek/deepseek-v4-flash-20260731,33,33,epoch|openrouter
@@ -218,7 +219,7 @@ google/gemini-4-hydrogen,Gemini 4 Hydrogen,google,Google DeepMind,2026-11-12,Fal
 google/gemini-4-neon,Gemini 4 Neon,google,Google DeepMind,2026-11-18,False,gemini-4-neon_high|gemini-4-neon_low|gemini-4-neon_medium|gemini-4-neon_unknown|gemini-4-neon_xhigh|google/gemini-4-neon-20261118,47,47,epoch|lmarena|openrouter
 google/gemini-advanced-0514,Gemini Advanced,google,google,,,Gemini Advanced (0514),1,1,lmarena
 google/gemini-decision-1-20261111,Gemini Decision 1,google,google,,,google/gemini-decision-1-20261111,1,1,openrouter
-google/gemini-helium,Gemini Helium,google,Google DeepMind,2026-12-18,,gemini-helium_high|gemini-helium_low|gemini-helium_medium|gemini-helium_minimal|gemini-helium_unknown|gemini-helium_xhigh,13,13,epoch|lmarena
+google/gemini-helium,Gemini Helium,google,Google DeepMind,2026-12-18,,gemini-helium_high|gemini-helium_low|gemini-helium_medium|gemini-helium_minimal|gemini-helium_unknown|gemini-helium_xhigh,15,15,epoch|lmarena
 google/gemini-pro,Gemini Pro,google,google,,,Gemini Pro,1,1,lmarena
 google/gemini-pro-dev-api,Gemini Pro (Dev API),google,google,,,Gemini Pro (Dev API),1,1,lmarena
 google/gemini-robotics-er-1-6,Gemini Robotics-ER 1.6,google,Google DeepMind,2026-04-14,False,gemini-robotics-er-1.6-preview,1,1,epoch
@@ -345,7 +346,7 @@ meta/llama-7b,LLaMA-7B,meta,Meta AI,2023-02-24,True,LLaMA-7B,13,3,epoch
 meta/muse-ember,Muse Ember,meta,Meta AI,2026-11-09,False,meta/muse-ember-20261109|muse-ember-1.0_high|muse-ember-1.0_low|muse-ember-1.0_max|muse-ember-1.0_medium|muse-ember-1.0_minimal|muse-ember-1.0_unknown|muse-ember-1.0_xhigh,34,34,epoch|lmarena|openrouter
 meta/muse-ember-1-1,Muse Ember 1.1,meta,Meta AI,2026-12-08,False,meta/muse-ember-1.1-20261208|muse-ember-1.1_high|muse-ember-1.1_low|muse-ember-1.1_max|muse-ember-1.1_medium|muse-ember-1.1_minimal|muse-ember-1.1_unknown|muse-ember-1.1_xhigh,12,12,epoch|lmarena
 meta/muse-glimmer,Muse Glimmer,meta,Meta AI,2026-08-10,True,muse-glimmer_high,5,5,epoch|lmarena
-meta/muse-glimmer-1-5,Muse Glimmer 1.5,meta,Meta AI,2026-12-18,True,Muse-Glimmer-1.5-30B_high|Muse-Glimmer-1.5-30B_low|Muse-Glimmer-1.5-30B_medium|Muse-Glimmer-1.5-30B_unknown|Muse-Glimmer-1.5-30B_xhigh,9,9,epoch
+meta/muse-glimmer-1-5,Muse Glimmer 1.5,meta,Meta AI,2026-12-18,True,Muse-Glimmer-1.5-30B_high|Muse-Glimmer-1.5-30B_low|Muse-Glimmer-1.5-30B_medium|Muse-Glimmer-1.5-30B_unknown|Muse-Glimmer-1.5-30B_xhigh,14,14,epoch|lmarena
 meta/muse-glimmer-1-5-int4,Muse Glimmer 1.5 INT4,meta,Meta AI,2026-12-18,True,Muse-Glimmer-1.5-30B-GGUF_high|Muse-Glimmer-1.5-30B-GGUF_low|Muse-Glimmer-1.5-30B-GGUF_medium|Muse-Glimmer-1.5-30B-GGUF_unknown|Muse-Glimmer-1.5-30B-GGUF_xhigh,9,9,epoch
 meta/muse-glimmer-30b,Muse Glimmer 30B,meta,meta,,True,meta/muse-glimmer-30b-20260810,16,16,openrouter
 meta/muse-spark,Muse Spark,meta,Meta AI,2026-04-08,False,muse-spark,13,13,epoch|lmarena
@@ -501,7 +502,7 @@ openai/davinci-003,davinci-003,openai,OpenAI,2022-11-28,,text-davinci-003,3,3,ep
 openai/gpt-2-1-5b,GPT-2 (1.5B),openai,OpenAI,2019-11-05,True,gpt2-xl,7,1,epoch
 openai/gpt-3-175b-davinci,GPT-3 175B (davinci),openai,OpenAI,2020-05-28,False,davinci|davinci-002,4,4,epoch
 openai/gpt-3-5-turbo-instruct,GPT-3.5 Turbo Instruct,openai,OpenAI,2023-09-18,False,gpt-3.5-turbo-instruct,1,1,epoch
-openai/gpt-3-5-turbo-jan-2024,GPT-3.5 Turbo (Jan 2024),openai,OpenAI,2024-01-25,False,gpt-3.5-turbo-0125,9,9,epoch|lmarena
+openai/gpt-3-5-turbo-jan-2024,GPT-3.5 Turbo (Jan 2024),openai,OpenAI,2024-01-25,False,gpt-3.5-turbo-0125,8,8,epoch|lmarena
 openai/gpt-3-5-turbo-jun-2023,GPT-3.5 Turbo (Jun 2023),openai,OpenAI,2023-06-13,False,gpt-3.5-turbo-0613|gpt-3.5-turbo-16k-0613,7,4,epoch
 openai/gpt-3-5-turbo-nov-2023,GPT-3.5 Turbo (Nov 2023),openai,OpenAI,2023-11-06,False,gpt-3.5-turbo-1106,12,6,epoch|lmarena
 openai/gpt-3-6-7b,GPT-3 6.7B,openai,OpenAI,2020-06-22,,curie,3,3,epoch
@@ -557,7 +558,7 @@ openai/gpt-6-1-sol,GPT-6.1 Sol,openai,OpenAI,2026-09-29,False,gpt-6.1-sol_high|g
 openai/gpt-6-1-terra,GPT-6.1 Terra,openai,OpenAI,2026-10-26,False,gpt-6.1-terra_high|gpt-6.1-terra_low|gpt-6.1-terra_max|gpt-6.1-terra_medium|gpt-6.1-terra_none|gpt-6.1-terra_unknown|gpt-6.1-terra_xhigh|openai/gpt-6.1-terra-20261026,37,37,epoch|lmarena|openrouter
 openai/gpt-6-2-astra,GPT-6.2 Astra,openai,OpenAI,2026-11-17,False,gpt-6.2-astra_high|gpt-6.2-astra_low|gpt-6.2-astra_max|gpt-6.2-astra_medium|gpt-6.2-astra_promax|gpt-6.2-astra_unknown|gpt-6.2-astra_xhigh|openai/gpt-6.2-astra-20261117|openai/gpt-6.2-astra-pro-20261117,41,41,epoch|lmarena|openrouter
 openai/gpt-6-2-sol,GPT-6.2 Sol,openai,OpenAI,2026-11-17,False,gpt-6.2-sol_high|gpt-6.2-sol_low|gpt-6.2-sol_max|gpt-6.2-sol_medium|gpt-6.2-sol_unknown|gpt-6.2-sol_xhigh|openai/gpt-6.2-sol-20261117,38,38,epoch|lmarena|openrouter
-openai/gpt-6-3-astra,GPT-6.3 Astra,openai,OpenAI,2026-12-11,False,gpt-6.3-astra_high|gpt-6.3-astra_low|gpt-6.3-astra_max|gpt-6.3-astra_medium|gpt-6.3-astra_unknown|gpt-6.3-astra_xhigh,28,28,epoch|lmarena
+openai/gpt-6-3-astra,GPT-6.3 Astra,openai,OpenAI,2026-12-11,False,gpt-6.3-astra_high|gpt-6.3-astra_low|gpt-6.3-astra_max|gpt-6.3-astra_medium|gpt-6.3-astra_unknown|gpt-6.3-astra_xhigh,30,30,epoch|lmarena
 openai/gpt-6-astra,GPT-6 Astra,openai,OpenAI,2026-09-03,False,gpt-6-astra_high|gpt-6-astra_low|gpt-6-astra_max|gpt-6-astra_medium|gpt-6-astra_none|gpt-6-astra_promax|gpt-6-astra_unknown|gpt-6-astra_xhigh|openai/gpt-6-astra-20260903|openai/gpt-6-astra-pro-20260903,56,56,epoch|lmarena|openrouter
 openai/gpt-6-luna,GPT-6 Luna,openai,OpenAI,2026-09-22,False,gpt-6-luna_high|gpt-6-luna_low|gpt-6-luna_max|gpt-6-luna_medium|gpt-6-luna_none|gpt-6-luna_unknown|gpt-6-luna_xhigh|openai/gpt-6-luna-20260922,42,42,epoch|lmarena|openrouter
 openai/gpt-6-luna-decisions,GPT-6 Luna Decisions,openai,OpenAI,2026-09-22,False,gpt-6-luna-decisions,1,1,openrouter
@@ -731,6 +732,7 @@ tencent/hy3,Hy3,tencent,tencent,,True,tencent/hy3-20260706,10,10,lmarena|openrou
 tencent/hy3-preview,Hy3 preview,tencent,tencent,,,Hy3 preview,2,2,lmarena
 tencent/hy3-preview-20260421,Hy3-preview,tencent,tencent,,,tencent/hy3-preview-20260421,1,1,openrouter
 tencent/hy4,Hy4,tencent,tencent,,True,tencent/hy4-20261104,18,18,lmarena|openrouter
+tencent/hy4-1-flash,Hy4.1 Flash,tencent,tencent,,,Hy4.1 Flash (High),1,1,lmarena
 tencent/hy4-flash,Hy4 flash,tencent,tencent,,True,tencent/hy4-flash-20261116,14,14,lmarena|openrouter
 tencent/tencent-hy4,Tencent Hy4,tencent,Tencent,2026-11-04,True,hy4-fp8-modal_high|hy4-fp8-modal_none|hy4-fp8-modal_unknown,11,11,epoch
 tencent/tencent-hy4-preview,Tencent Hy4 preview,tencent,Tencent,2026-08-28,True,hy4-preview_unknown,5,5,epoch|lmarena|openrouter

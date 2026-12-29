@@ -103,7 +103,6 @@ epoch,GLM-5.3,z-ai/glm-5-3,group
 epoch,GLM-5.3-Flash,z-ai/glm-5-3-flash,group
 epoch,GLM-5.4,z-ai/glm-5-4,group
 epoch,GLaM (MoE),google/glam,registry
-epoch,GPT-3.5 Turbo (Jan 2024),openai/gpt-3-5-turbo-jan-2024,group
 epoch,GPT-3.5 Turbo (Jun 2023),openai/gpt-3-5-turbo-jun-2023,group
 epoch,GPT-3.5 Turbo (Nov 2023),openai/gpt-3-5-turbo-nov-2023,group
 epoch,GPT-4 (Jun 2023),openai/gpt-4-jun-2023,group
@@ -696,6 +695,11 @@ epoch,deepseek-v4.1-flash-1017_high,deepseek/deepseek-v4-1-flash-1017,registry
 epoch,deepseek-v4.1-flash-1017_low,deepseek/deepseek-v4-1-flash-1017,registry
 epoch,deepseek-v4.1-flash-1017_max,deepseek/deepseek-v4-1-flash-1017,registry
 epoch,deepseek-v4.1-flash-1017_none,deepseek/deepseek-v4-1-flash-1017,registry
+epoch,deepseek-v4.1-flash-1214_high,deepseek/deepseek-v4-1-flash-1214,registry
+epoch,deepseek-v4.1-flash-1214_low,deepseek/deepseek-v4-1-flash-1214,registry
+epoch,deepseek-v4.1-flash-1214_max,deepseek/deepseek-v4-1-flash-1214,registry
+epoch,deepseek-v4.1-flash-1214_none,deepseek/deepseek-v4-1-flash-1214,registry
+epoch,deepseek-v4.1-flash-1214_unknown,deepseek/deepseek-v4-1-flash-1214,registry
 epoch,deepseek-v4.1-flash_high,deepseek/deepseek-v4-1-flash,registry
 epoch,deepseek-v4.1-flash_low,deepseek/deepseek-v4-1-flash,registry
 epoch,deepseek-v4.1-flash_max,deepseek/deepseek-v4-1-flash,registry
@@ -1478,6 +1482,7 @@ lmarena,DeepSeek-V4-Pro,deepseek/deepseek-v4-pro,key
 lmarena,"DeepSeek-V4-Pro (High, 20260813)",deepseek/deepseek-v4-pro-0813,key
 lmarena,DeepSeek-V4-Pro Preview (High),deepseek/deepseek-v4-pro-preview,new
 lmarena,DeepSeek-V4.1-Flash-20261017 (Max),deepseek/deepseek-v4-1-flash-1017,key
+lmarena,DeepSeek-V4.1-Flash-20261214 (Max),deepseek/deepseek-v4-1-flash-1214,key
 lmarena,Devstral 2,mistralai/devstral-2,new
 lmarena,Devstral Medium (2507),mistralai/devstral-medium-2507,new
 lmarena,Diffbot-Small-XL,diffbot/diffbot-small-xl,new
@@ -1674,6 +1679,7 @@ lmarena,Hy3 preview,tencent/hy3-preview,new
 lmarena,Hy4,tencent/hy4,key
 lmarena,Hy4 Flash,tencent/hy4-flash,key
 lmarena,Hy4 preview,tencent/tencent-hy4-preview,key
+lmarena,Hy4.1 Flash (High),tencent/hy4-1-flash,new
 lmarena,INTELLECT-3,prime-intellect/intellect-3,new
 lmarena,Inkling,thinkingmachines/inkling,key
 lmarena,Inkling 2 Mini,thinkingmachines/inkling-2-mini,key
@@ -1776,6 +1782,7 @@ lmarena,Molmo 7B-D (0924),allenai/molmo-7b-d-0924,new
 lmarena,Muse Ember 1.0 (Max),meta/muse-ember,key
 lmarena,Muse Ember 1.1 (Max),meta/muse-ember-1-1,key
 lmarena,Muse Glimmer,meta/muse-glimmer,key
+lmarena,Muse Glimmer 1.5 (xhigh),meta/muse-glimmer-1-5,key
 lmarena,Muse Spark,meta/muse-spark,key
 lmarena,Muse Spark 1.1,meta/muse-spark-1-1,key
 lmarena,Muse Spark 1.2 (xHigh),meta/muse-spark-1-2,key

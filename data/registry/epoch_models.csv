@@ -520,6 +520,11 @@ epoch,deepseek-v4.1-flash-1017_max,DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 
 epoch,deepseek-v4.1-flash-1017_medium,DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 1017 (medium),DeepSeek,2026-10-17,Open weights (unrestricted)
 epoch,deepseek-v4.1-flash-1017_none,DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 1017 (none),DeepSeek,2026-10-17,Open weights (unrestricted)
 epoch,deepseek-v4.1-flash-1017_unknown,DeepSeek V4.1 Flash 1017,DeepSeek V4.1 Flash 1017 (unknown),DeepSeek,2026-10-17,Open weights (unrestricted)
+epoch,deepseek-v4.1-flash-1214_high,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (high),DeepSeek,2026-12-14,
+epoch,deepseek-v4.1-flash-1214_low,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (low),DeepSeek,2026-12-14,
+epoch,deepseek-v4.1-flash-1214_max,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (max),DeepSeek,2026-12-14,
+epoch,deepseek-v4.1-flash-1214_none,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (none),DeepSeek,2026-12-14,
+epoch,deepseek-v4.1-flash-1214_unknown,DeepSeek V4.1 Flash 1214,DeepSeek V4.1 Flash 1214 (unknown),DeepSeek,2026-12-14,
 epoch,deepseek-v4.1-flash_high,DeepSeek V4.1 Flash,DeepSeek V4.1 Flash (high),DeepSeek,2026-09-09,Open weights (unrestricted)
 epoch,deepseek-v4.1-flash_low,DeepSeek V4.1 Flash,DeepSeek V4.1 Flash (low),DeepSeek,2026-09-09,Open weights (unrestricted)
 epoch,deepseek-v4.1-flash_max,DeepSeek V4.1 Flash,DeepSeek V4.1 Flash (max),DeepSeek,2026-09-09,Open weights (unrestricted)
