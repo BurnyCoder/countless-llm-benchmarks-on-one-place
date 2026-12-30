@@ -1034,6 +1034,12 @@ epoch,kimi-k3.1-pro_low,Kimi K3.1 Pro,Kimi K3.1 Pro (low),Moonshot,2026-10-23,Op
 epoch,kimi-k3.1-pro_max,Kimi K3.1 Pro,Kimi K3.1 Pro (max),Moonshot,2026-10-23,Open weights (restricted use)
 epoch,kimi-k3.1-pro_unknown,Kimi K3.1 Pro,Kimi K3.1 Pro (unknown),Moonshot,2026-10-23,Open weights (restricted use)
 epoch,kimi-k3.1-pro_xhigh,Kimi K3.1 Pro,Kimi K3.1 Pro (xhigh),Moonshot,2026-10-23,Open weights (restricted use)
+epoch,kimi-k3.2-flash_high,Kimi K3.2 Flash,Kimi K3.2 Flash (high),Moonshot,2026-12-22,API access
+epoch,kimi-k3.2-flash_low,Kimi K3.2 Flash,Kimi K3.2 Flash (low),Moonshot,2026-12-22,API access
+epoch,kimi-k3.2-flash_max,Kimi K3.2 Flash,Kimi K3.2 Flash (max),Moonshot,2026-12-22,API access
+epoch,kimi-k3.2-flash_medium,Kimi K3.2 Flash,Kimi K3.2 Flash (medium),Moonshot,2026-12-22,API access
+epoch,kimi-k3.2-flash_unknown,Kimi K3.2 Flash,Kimi K3.2 Flash (unknown),Moonshot,2026-12-22,API access
+epoch,kimi-k3.2-flash_xhigh,Kimi K3.2 Flash,Kimi K3.2 Flash (xhigh),Moonshot,2026-12-22,API access
 epoch,kimi-k3_high,Kimi K3,Kimi K3 (high),Moonshot,2026-07-16,Open weights (non-commercial)
 epoch,kimi-k3_low,Kimi K3,Kimi K3 (low),Moonshot,2026-07-16,Open weights (non-commercial)
 epoch,kimi-k3_max,Kimi K3,Kimi K3 (max),Moonshot,2026-07-16,Open weights (non-commercial)

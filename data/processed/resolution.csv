@@ -53,6 +53,7 @@ epoch,DeepSeek V4 Flash 0731,deepseek/deepseek-v4-flash-0731,group
 epoch,DeepSeek V4 Pro 0813,deepseek/deepseek-v4-pro-0813,group
 epoch,DeepSeek V4.1 Flash,deepseek/deepseek-v4-1-flash,group
 epoch,DeepSeek V4.1 Flash 1017,deepseek/deepseek-v4-1-flash-1017,group
+epoch,DeepSeek V4.1 Flash 1214,deepseek/deepseek-v4-1-flash-1214,group
 epoch,DeepSeek-Coder-V2-Base,deepseek/deepseek-coder-v2-236b,registry
 epoch,DeepSeek-Coder-V2-Instruct,deepseek/deepseek-coder-v2-236b,registry
 epoch,DeepSeek-Coder-V2-Lite-Base,unknown/deepseek-coder-v2-lite-base,registry
@@ -153,7 +154,6 @@ epoch,Gemini 2.0 Pro,google/gemini-2-0-pro,group
 epoch,Gemini 2.5 Flash (Apr 2025),google/gemini-2-5-flash-apr-2025,group
 epoch,Gemini 2.5 Flash (Jun 2025),google/gemini-2-5-flash-jun-2025,group
 epoch,Gemini 2.5 Flash (May 2025),google/gemini-2-5-flash-may-2025,group
-epoch,Gemini 2.5 Flash (Sep 2025),google/gemini-2-5-flash-sep-2025,group
 epoch,Gemini 2.5 Flash-Lite (Jun 2025),google/gemini-2-5-flash-lite-jun-2025,group
 epoch,Gemini 2.5 Pro (Jun 2025),google/gemini-2-5-pro-jun-2025,group
 epoch,Gemini 2.5 Pro (Mar 2025),google/gemini-2-5-pro-mar-2025,group
@@ -269,6 +269,7 @@ epoch,Meta-Llama-3-70B,meta/llama-3-70b,registry
 epoch,Meta-Llama-3-70B-Instruct,meta/llama-3-70b,registry
 epoch,Meta-Llama-3-8B,meta/llama-3-8b,registry
 epoch,Meta-Llama-3-8B-Instruct,meta/llama-3-8b,registry
+epoch,MiMo-V2.6 Pro,xiaomi/mimo-v2-6-pro,group
 epoch,MiniCPM-V-2_6,unknown/minicpm-v-2-6,registry
 epoch,MiniCPM-o-2_6,unknown/minicpm-o-2-6,registry
 epoch,MiniMax-M1-80k,minimax/minimax-m1-80k,registry
@@ -1138,6 +1139,7 @@ epoch,kimi-k3.1-pro-together_max,moonshotai/kimi-k3-1-pro,registry
 epoch,kimi-k3.1-pro_max,moonshotai/kimi-k3-1-pro,registry
 epoch,kimi-k3.1-pro_unknown,moonshotai/kimi-k3-1-pro,registry
 epoch,kimi-k3.1-pro_xhigh,moonshotai/kimi-k3-1-pro,registry
+epoch,kimi-k3.2-flash_max,moonshotai/kimi-k3-2-flash,registry
 epoch,kimi-k3_high,moonshotai/kimi-k3,registry
 epoch,kimi-k3_low,moonshotai/kimi-k3,registry
 epoch,kimi-k3_max,moonshotai/kimi-k3,registry
@@ -1200,7 +1202,9 @@ epoch,mpt-7b,mosaicml/mpt-7b,registry
 epoch,muse-ember-1.0_max,meta/muse-ember,registry
 epoch,muse-ember-1.0_unknown,meta/muse-ember,registry
 epoch,muse-ember-1.0_xhigh,meta/muse-ember,registry
+epoch,muse-ember-1.1_high,meta/muse-ember-1-1,registry
 epoch,muse-ember-1.1_max,meta/muse-ember-1-1,registry
+epoch,muse-ember-1.1_xhigh,meta/muse-ember-1-1,registry
 epoch,muse-glimmer_high,meta/muse-glimmer,registry
 epoch,muse-spark,meta/muse-spark,registry
 epoch,muse-spark-1.1,meta/muse-spark-1-1,registry
@@ -1436,6 +1440,7 @@ lmarena,Claude Opus 5.5 (High),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.5 (Max),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.5 (Medium),anthropic/claude-opus-5-5,key
 lmarena,Claude Opus 5.6 (High),anthropic/claude-opus-5-6,key
+lmarena,Claude Opus 5.6 (Max),anthropic/claude-opus-5-6,key
 lmarena,Claude Opus 5.6 (Medium),anthropic/claude-opus-5-6,key
 lmarena,Claude Sonnet 4 (20250514),anthropic/claude-sonnet-4,key
 lmarena,"Claude Sonnet 4 (Thinking 32K, 20250514)",anthropic/claude-sonnet-4,key
@@ -1700,7 +1705,7 @@ lmarena,Kimi K2.6,moonshotai/kimi-k2-6,key
 lmarena,Kimi K2.7 Code,moonshotai/kimi-k2-7-code,key
 lmarena,Kimi K3 (Max),moonshotai/kimi-k3,key
 lmarena,Kimi K3.1 Pro (Max),moonshotai/kimi-k3-1-pro,key
-lmarena,Kimi K3.2 Flash (Max),moonshotai/kimi-k3-2-flash,new
+lmarena,Kimi K3.2 Flash (Max),moonshotai/kimi-k3-2-flash,key
 lmarena,Koala 13B,uc-berkeley/koala-13b,new
 lmarena,LLaMA 13B,meta/llama-13b,key
 lmarena,LLaVA 1.6 34B,llava/llava-1-6-34b,new

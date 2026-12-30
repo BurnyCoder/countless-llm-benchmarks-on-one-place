@@ -1,6 +1,6 @@
 {
   "epoch": {
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-30",
     "attribution": "Epoch AI, 'Capabilities & benchmarking', https://epoch.ai/benchmarks (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://epoch.ai/data/benchmark_data.zip",
@@ -9,11 +9,11 @@
     "forced": null,
     "homepage": "https://epoch.ai/benchmarks",
     "id": "epoch",
-    "last_attempt": "2026-12-29",
-    "last_success": "2026-12-29",
+    "last_attempt": "2026-12-30",
+    "last_success": "2026-12-30",
     "license": "CC-BY-4.0",
-    "n_benchmarks": 86,
-    "n_models": 1384,
+    "n_benchmarks": 87,
+    "n_models": 1388,
     "name": "Epoch AI Benchmarking Hub",
     "notes": {
       "skipped": {
@@ -26,13 +26,13 @@
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 7779,
+    "rows": 7959,
     "status": "ok",
     "terms_url": "https://epoch.ai/benchmarks/use-this-data",
     "tier": "A"
   },
   "lmarena": {
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "attribution": "LMArena, 'Arena Leaderboard Dataset', https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset (CC BY 4.0), as of {as_of}",
     "cadence": "daily",
     "data_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
@@ -41,11 +41,11 @@
     "forced": null,
     "homepage": "https://arena.ai/leaderboard",
     "id": "lmarena",
-    "last_attempt": "2026-12-29",
-    "last_success": "2026-12-29",
+    "last_attempt": "2026-12-30",
+    "last_success": "2026-12-30",
     "license": "CC-BY-4.0",
     "n_benchmarks": 6,
-    "n_models": 552,
+    "n_models": 553,
     "name": "LMArena (arena.ai) leaderboards",
     "notes": {
       "skipped": {
@@ -54,13 +54,13 @@
         "search": "0 non-overall or older rows (categories: later milestone)",
         "text_style_control": "11131 non-overall or older rows (categories: later milestone)",
         "vision_style_control": "1072 non-overall or older rows (categories: later milestone)",
-        "webdev": "597 non-overall or older rows (categories: later milestone)"
+        "webdev": "600 non-overall or older rows (categories: later milestone)"
       },
       "unmapped": {}
     },
     "redistribute": true,
     "requires_env": [],
-    "rows": 979,
+    "rows": 980,
     "status": "ok",
     "terms_url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
     "tier": "A"
@@ -74,7 +74,7 @@
     "error": "missing env: ['OPENROUTER_API_KEY']",
     "homepage": "https://openrouter.ai/rankings",
     "id": "openrouter",
-    "last_attempt": "2026-12-29",
+    "last_attempt": "2026-12-30",
     "last_success": "2026-12-09",
     "license": "CC-BY-4.0",
     "n_benchmarks": 31,
