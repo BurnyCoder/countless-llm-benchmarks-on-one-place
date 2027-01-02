@@ -412,7 +412,7 @@ mistralai/ministral-3-8b-2512,Ministral 3 8B 2512,mistralai,mistralai,,True,mist
 mistralai/ministral-3b,Ministral 3B,mistralai,Mistral AI,2024-10-16,False,Ministral-3B|ministral-3b-2410,2,2,epoch
 mistralai/ministral-8b,Ministral 8B,mistralai,Mistral AI,2024-10-16,True,Ministral-8B-Instruct-2410|ministral-8b-2410,4,4,epoch|lmarena
 mistralai/mistral-5-flash,Mistral 5 Flash,mistralai,mistral,,,Mistral 5 Flash (max),5,5,lmarena
-mistralai/mistral-5-flash-preview,Mistral 5 Flash Preview,mistralai,Mistral AI,2026-12-17,True,mistral-5-0-flash_high|mistral-5-0-flash_low|mistral-5-0-flash_max|mistral-5-0-flash_unknown,10,10,epoch
+mistralai/mistral-5-flash-preview,Mistral 5 Flash Preview,mistralai,Mistral AI,2026-12-17,True,mistral-5-0-flash_high|mistral-5-0-flash_low|mistral-5-0-flash_max|mistral-5-0-flash_unknown,11,11,epoch
 mistralai/mistral-5-nano,Mistral 5 Nano,mistralai,mistral,,,Mistral 5 Nano (max),5,5,lmarena
 mistralai/mistral-5-nano-preview,Mistral 5 Nano Preview,mistralai,Mistral AI,2026-12-17,True,mistral-5-0-nano_high|mistral-5-0-nano_low|mistral-5-0-nano_max|mistral-5-0-nano_unknown,9,9,epoch
 mistralai/mistral-7b-instruct,Mistral 7B Instruct,mistralai,mistral,,,Mistral 7B Instruct,1,1,lmarena
@@ -894,7 +894,7 @@ z-ai/glm-4-7-flash,glm-4.7-flash,z-ai,Z.ai (Zhipu AI),,True,glm-4.7-flash|glm-4.
 z-ai/glm-4-plus,GLM-4-Plus,z-ai,zai,,,GLM-4-Plus,1,1,lmarena
 z-ai/glm-4-plus-0111,GLM-4-Plus,z-ai,zai,,,GLM-4-Plus (0111),1,1,lmarena
 z-ai/glm-5,GLM-5,z-ai,Z.ai (Zhipu AI),2026-02-11,True,glm-5|z-ai/glm-5-20260211|zai-org/glm-5,27,27,epoch|lmarena|openrouter
-z-ai/glm-5-1,GLM-5.1,z-ai,Z.ai (Zhipu AI),2026-04-07,True,glm-5.1|glm-5.1_none|z-ai/glm-5.1-20260406,31,31,epoch|lmarena|openrouter
+z-ai/glm-5-1,GLM-5.1,z-ai,Z.ai (Zhipu AI),2026-04-07,True,glm-5.1|glm-5.1_none|z-ai/glm-5.1-20260406,32,32,epoch|lmarena|openrouter
 z-ai/glm-5-2,GLM-5.2,z-ai,Z.ai (Zhipu AI),2026-06-16,True,glm-5.2_high|glm-5.2_low|glm-5.2_max|glm-5.2_medium|glm-5.2_minimal|glm-5.2_none|glm-5.2_unknown|z-ai/glm-5.2-20260616,47,47,epoch|lmarena|openrouter
 z-ai/glm-5-3,GLM-5.3,z-ai,Z.ai (Zhipu AI),2026-08-14,True,glm-5.3_high|glm-5.3_low|glm-5.3_max|glm-5.3_unknown|z-ai/glm-5.3-20260816,46,46,epoch|lmarena|openrouter
 z-ai/glm-5-3-flash,GLM-5.3-Flash,z-ai,Z.ai (Zhipu AI),2026-08-20,True,glm-5.3-flash_high|glm-5.3-flash_low|glm-5.3-flash_max|glm-5.3-flash_unknown|z-ai/glm-5.3-flash-20260826,43,43,epoch|lmarena|openrouter
